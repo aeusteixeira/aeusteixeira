@@ -4,7 +4,7 @@
     No celular, app.js e apps.js nem são baixados (ver fim do index.html).
     App novo: acrescente em APPS (aqui ou pelos arquivos abaixo, via FONE.APPS) e em GRID ou DOCK.
     O endereço vira #id. Com quiet: true, notificações esperam a pessoa sair do app.
-    mobile-social.js: mensagens, notificações, chamada, conquistas. mobile-pou.js: o Pou. mobile-jogos.js: jogos. mobile-sons.js: sons.
+    mobile-social.js: mensagens, notificações, conquistas. mobile-pou.js: o Pou. mobile-jogos.js: jogos. mobile-sons.js: sons.
     mobile-central.js: central que desce do topo. mobile-apps.js: lista dos apps e pastas (código em
     mobile-xp.js e mobile-cartas.js, com os textos de dados.js, baixados só quando um deles abre).
 ══════════════════════════════════════ */
@@ -226,9 +226,9 @@
     function openSettings(el) {
         el.innerHTML = pad(`
             <h2>Papel de parede</h2><div class="f-group f-walls">${Object.keys(WALLS).filter(k => !k.startsWith('w-') || k === wall()).slice(-5).map(k => `<button data-w="${k}" aria-label="${WALLS[k][0]}" style="background-image:url('${WALLS[k][1]}')"></button>`).join('')}</div><div class="f-group" style="margin-top:10px">${row('#fotos/fundos', 'Mais papéis de parede')}</div>
-            <h2>Telefone</h2><div class="f-group"><button class="f-row" data-a="som" role="switch"><span><b>Sons</b><small>Mensagens, ligação, teclas e jogos</small></span><i class="f-switch"></i></button>
-                ${F.canBuzz ? '<button class="f-row" data-a="vibra" role="switch"><span><b>Vibrar</b><small>Mensagens, ligação e conquistas</small></span><i class="f-switch"></i></button>' : ''}
-                <button class="f-row" data-a="quieto" role="switch"><span><b>Não perturbe</b><small>Sem notificações nem chamadas</small></span><i class="f-switch"></i></button>
+            <h2>Telefone</h2><div class="f-group"><button class="f-row" data-a="som" role="switch"><span><b>Sons</b><small>Mensagens, teclas e jogos</small></span><i class="f-switch"></i></button>
+                ${F.canBuzz ? '<button class="f-row" data-a="vibra" role="switch"><span><b>Vibrar</b><small>Mensagens e conquistas</small></span><i class="f-switch"></i></button>' : ''}
+                <button class="f-row" data-a="quieto" role="switch"><span><b>Não perturbe</b><small>Sem notificações</small></span><i class="f-switch"></i></button>
                 <button class="f-row" data-a="lock"><span><b>Bloquear a tela</b></span></button>
                 ${navigator.share ? '<button class="f-row" data-a="share"><span><b>Compartilhar este site</b></span></button>' : ''}
                 <button class="f-row" data-a="xp"><span><b>Ver a versão de computador</b><small>É outro site, e fica pequeno aqui</small></span></button></div>
@@ -338,7 +338,7 @@
         openable: () => Object.keys(APPS).filter(k => APPS[k].open),
         current: () => (app ? parse() : ['', '']),
         /* dá para interromper a pessoa agora? */
-        free: () => !document.hidden && !$('.f-lock') && !$('.f-call') && !$('.f-central') && !$('.f-over') && F.online() && !$('.f-banner') && !(app && APPS[app.id].quiet) && store(local, 'mt_fone_quieto') !== '1',
+        free: () => !document.hidden && !$('.f-lock') && !$('.f-central') && !$('.f-over') && F.online() && !$('.f-banner') && !(app && APPS[app.id].quiet) && store(local, 'mt_fone_quieto') !== '1',
         badge(id, n) {
             const i = homeEl.querySelector(`[data-app="${id}"]`); if (!i) return;
             let b = i.querySelector('.f-badge'); if (!n) { if (b) b.remove(); return; }
@@ -346,5 +346,5 @@
             b.textContent = n; b.setAttribute('aria-label', n + (n === 1 ? ' novidade' : ' novidades'));
         }
     };
-    ['mobile-sons', 'mobile-central', 'conversas', 'ligacoes', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+    ['mobile-sons', 'mobile-central', 'conversas', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
 })();

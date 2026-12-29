@@ -57,7 +57,7 @@
 
     /* ── painel ── */
     function open() {
-        if (panel || root.querySelector('.f-lock, .f-call, .f-over')) return;
+        if (panel || root.querySelector('.f-lock, .f-over')) return;
         const old = root.querySelector('.f-banner'); if (old) old.remove();
         panel = document.createElement('div'); panel.className = 'f-central'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Central');
         panel.innerHTML = `<div class="f-tog">${T.filter(t => !t[4] || t[4]()).map(t => `<button data-t="${t[0]}"><i>${I[t[0]]}</i>${t[1]}</button>`).join('')}</div>

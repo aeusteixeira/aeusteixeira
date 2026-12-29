@@ -26,7 +26,6 @@
     });
     const SFX = {
         mensagem: () => { if (!msn) return tone([[880, 0, .12], [1175, .12, .2]], 'sine', .12); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = .45; s.buffer = msn; s.connect(g); g.connect(ac.destination); s.start(); },
-        toque: () => { tone([0, 1, 2, 3, 4, 5, 6, 7].map(i => [[988, 1319, 1175, 1319][i % 4], i * .13, .12]), 'square', .045); },
         abrir: () => tone([[1800, 0, .03], [900, .05, .05]], 'triangle', .14),
         foto: () => tone([[2400, 0, .02], [1300, .06, .03]], 'square', .06),
         tecla: () => tone([[1500, 0, .025]], 'triangle', .1),

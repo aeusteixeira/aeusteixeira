@@ -121,7 +121,7 @@ html.is-fone #fone {
 #fone .f-send { flex: none; display: flex; gap: 8px; padding: 7px 8px; background: linear-gradient(180deg, #c3cbd8, #99a5b8); border-top: 1px solid #7f8a9c; }
 #fone .f-send input { flex: 1; min-width: 0; height: 44px; padding: 0 15px; border: 1px solid #6b7688; border-radius: 22px; background: #fff; }
 #fone .f-send button { height: 44px; padding: 0 17px; border: 1px solid #173f86; border-radius: 22px; font-weight: bold; color: #fff; background: linear-gradient(180deg, #7ea6e4, #2a64c1); }
-#fone .f-pill { align-self: center; min-height: 44px; padding: 0 20px; border: 1px solid #6b7688; border-radius: 22px; background: #fff; flex: none; }
+
 .f-switch { flex: none; position: relative; width: 62px; height: 28px; border-radius: 14px; background: #b9bec7; box-shadow: inset 0 1px 4px rgba(0, 0, 0, .45); } #fone button.f-row[role=switch]::after { display: none; }
 .f-switch::after { content: ''; position: absolute; top: 1px; left: 1px; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(180deg, #fff, #d5d5d5); box-shadow: 0 0 2px #333; transition: transform .2s; } [aria-checked=true] .f-switch { background: #2a78e4; } [aria-checked=true] .f-switch::after { transform: translateX(34px); }
 
@@ -131,14 +131,14 @@ html.is-fone #fone {
 #fone .f-bopen { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 8px 4px 8px 9px; text-align: left; color: #fff; } .f-bopen > span:last-child { min-width: 0; } .f-bopen b { display: block; font-size: 15px; } .f-bopen small { display: block; font-size: 14px; }
 #fone .f-bx { width: 46px; font-size: 24px; color: #fff; }
 
-/* chamada */
-.f-call { position: absolute; inset: 24px 0 0; z-index: 7; display: flex; flex-direction: column; color: #fff; background: linear-gradient(180deg, #24452c, #0c1510); animation: fDrop .3s; }
-.f-call header { padding: 26px 12px 8px; text-align: center; } .f-call header b { display: block; font-size: 38px; font-weight: 300; line-height: 1.2; }
-.f-cmid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 12px 24px; } #fone .f-cmid .f-emo { width: 124px; height: 124px; font-size: 72px; border-radius: 22px; background: #2e7d32; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
-.f-cmid p small { display: block; margin-bottom: 4px; font-size: 15px; color: #a9d7b0; } #fone .f-call .f-mute { flex: .6; background: rgba(255, 255, 255, .16); } #fone .f-mute[aria-pressed=true] { color: #111; background: #fff; }
-.f-cmid p { min-height: 84px; max-width: 360px; font-size: 20px; text-align: center; }
-.f-call footer { display: flex; gap: 14px; padding: 18px 18px max(26px, env(safe-area-inset-bottom)); max-width: 460px; width: 100%; margin: 0 auto; } #fone .f-call footer button { flex: 1; min-height: 58px; border-radius: 13px; font-size: 19px; font-weight: bold; color: #fff; }
-#fone .f-no { background: linear-gradient(180deg, #e8635a, #a01a12); } #fone .f-yes { background: linear-gradient(180deg, #5fb84f, #1f7414); }
+
+
+ 
+ 
+  
+
+ 
+ 
 
 /* pou */
 .f-dockwrap { position: relative; }
@@ -204,7 +204,7 @@ html.is-fone #fone {
 .f-web { height: 100%; display: flex; flex-direction: column; background: #888; } .f-sheet { background: #fff; flex: 1; min-height: 0; overflow: auto; } .f-zoom { flex: none; display: flex; } #fone .f-zoom button { flex: 1; min-height: 46px; font-weight: bold; color: #fff; background: linear-gradient(180deg, #5b6574, #2c333e); } #fone .f-zoom [aria-pressed=true] { background: #1b5fc6; }
 /* documentos */
            
-.f-post { margin-bottom: 14px; } #fone .f-post h2 { margin: 4px 0 8px; } .f-notepad { min-height: 100%; display: flex; flex-direction: column; background: #fff7b8; } #fone .f-notepad textarea, .f-paper2 { flex: 1; width: 100%; padding: 14px 18px; border: 0; background: repeating-linear-gradient(180deg, transparent 0 27px, #d9cb74 27px 28px) local; font: 16px/28px 'Marker Felt', 'Segoe Print', 'Comic Sans MS', cursive; resize: none; color: #2b2510; } #fone .f-notepad textarea { min-height: 50vh; } .f-paper2 { white-space: pre-wrap; overflow-wrap: anywhere; background-position-y: 14px; }
+.f-post { margin-bottom: 14px; } #fone .f-post h2 { margin: 4px 0 8px; } .f-notepad { min-height: 100%; display: flex; flex-direction: column; background: #fff7b8; } #fone .f-notepad textarea, .f-paper2 { flex: 1; width: 100%; padding: 14px 18px; border: 0; background: repeating-linear-gradient(180deg, transparent 0 27px, #eadf9c 27px 28px) local; font: 17px/28px 'Helvetica Neue', Helvetica, Arial, sans-serif; resize: none; color: #1a1a1a; } #fone .f-notepad textarea { min-height: 50vh; } .f-paper2 { white-space: pre-wrap; overflow-wrap: anywhere; background-position-y: 14px; }
 #fone .f-notepad h2 { margin: 16px 16px 6px; color: #6b4a08; } #fone .f-new, #fone .f-del { min-height: 50px; padding: 0 16px; text-align: left; font-weight: bold; color: #7a4a00; background: #ffeb8a; } #fone .f-del { flex: none; text-align: center; color: #a01a12; } #fone .f-notelist a { display: block; padding: 11px 16px; border-bottom: 1px solid #d9cb74; color: #2b2510; } .f-notelist small { display: block; font-size: 14px; color: #6b5f2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* fotos e câmera */
 .f-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; } #fone .f-shots button { aspect-ratio: 1; padding: 0; overflow: hidden; background: #fff; } .f-shots button img { width: 100%; height: 100%; object-fit: cover; }  
@@ -264,7 +264,7 @@ html.is-fone #fone {
     .f-cam { flex-direction: row; } .f-cam > .f-wait { margin: auto; } .f-camode { display: none; } .f-cambar { flex-direction: column-reverse; padding: 10px 18px 62px; } .f-yt { flex-direction: row; } .f-ytv { width: 52%; align-self: center; } #fone .f-view button, #fone .f-view a { min-height: 40px; line-height: 40px; } .f-albums, .f-favs { max-width: 640px; margin-inline: auto; } .f-favs { grid-template-columns: repeat(4, 1fr); }
     .f-tog { grid-template-columns: repeat(9, 1fr) !important; } #fone .f-tog button { min-height: 60px; font-size: 11px; } .f-central > * { max-width: 800px; } #fone .f-folder { grid-template-columns: repeat(7, 1fr); max-width: 640px; }
     .f-pin { flex-direction: row; } .f-pin .f-screen { flex: 1; } .f-keys3 { width: 210px; flex-wrap: wrap; align-content: center; padding-right: 62px; } #fone .f-keys3 button { min-width: 60px; height: 56px; } .f-mc { flex-direction: row; } .f-mc .f-screen { width: 46%; } .f-mc > p { display: none; } .f-music { padding-right: 70px; } .f-disc { width: 90px; } .f-paint { flex-direction: row; } .f-inks { width: 130px; grid-template-columns: repeat(2, 1fr); align-content: start; overflow-y: auto; } .f-tools { width: 150px; grid-template-columns: 1fr; align-content: start; overflow-y: auto; padding-right: 62px; }  .f-msg { bottom: 20px; right: auto; width: 170px; } .f-cards { --w: 44px; padding-right: 6px; } .f-cards p { margin-bottom: 4px; } .f-top { margin-bottom: 6px; } .f-tab, .f-top { width: calc(var(--n) * 45px); margin-inline: auto; }
-    .f-walker { display: none; } .f-call header { padding: 6px; } .f-cmid { flex-direction: row; } #fone .f-cmid .f-emo { width: 70px; height: 70px; font-size: 40px; } .f-call footer { padding: 8px 18px; }
+    .f-walker { display: none; }    
     .f-pou { flex-direction: row; } .f-care { width: 330px; padding-right: 62px; align-content: center; } .f-blob { width: min(40%, 48vh); } #fone .f-send { padding-right: 66px; }
     .f-mines { flex-flow: row wrap; padding: 4px 62px 4px 6px; gap: 4px; } .f-mines p { width: 90px; flex-direction: column; } .f-modes { width: 100px; flex-direction: column; } .f-mines small { display: none; } .f-field9 { --s: min(calc((100vw - 290px) / var(--w)), calc((100dvh - 86px) / var(--h))); }
     .f-snake { flex-direction: row; } .f-snake p { flex-direction: column; width: auto; } .f-board { flex: none; height: 100%; } .f-asks { padding-right: 66px; }

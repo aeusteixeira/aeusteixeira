@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════
-    TELEFONE — mensagens, notificações, chamada e conquistas (ver src/mobile.js)
+    TELEFONE — mensagens, notificações e conquistas (ver src/mobile.js)
     Os textos dos amigos ficam em src/conversas.js, os mesmos do MSN do desktop.
 ══════════════════════════════════════ */
 (function () {
@@ -9,7 +9,7 @@
     /* ══ conquistas ══ */
     const WINS = [
         ['matheus', '💬', 'Puxou assunto', 'Fez uma pergunta pro Matheus'], ['galera', '🎮', 'Leu a briga toda', 'Ficou até o fim na conversa da Galera'],
-        ['kris', '📞', 'Atendeu a Kris', 'E ouviu a história do banco de dados'], ['pou', '🤎', 'Pai de Pou', 'Deixou o Pou limpo, cheio e feliz'],
+        ['pou', '🤎', 'Pai de Pou', 'Deixou o Pou limpo, cheio e feliz'],
         ['cobra', '🐍', 'Cobra criada', 'Fez 20 pontos na Cobrinha'], ['minado', '🚩', 'Terreno limpo', 'Venceu o Campo Minado'],
         ['mergulho', '🤿', 'Fôlego de mergulhador', 'Voltou à superfície com 60 pontos'], ['curriculo', '📄', 'Leu até o fim', 'Chegou ao final do currículo'],
         ['xp', '🪟', 'Voltou no tempo', 'Abriu a versão de computador'], ['paciencia', '🃏', 'Muita paciência', 'Venceu a Paciência'], ['freecell', '♠️', 'Tudo nas casas', 'Venceu o FreeCell'], ['pinball', '🕹️', 'Cadete espacial', 'Fez 5.000 pontos no Pinball'], ['minecraft', '⛏️', 'Mestre de obras', 'Mexeu em 20 blocos no Minecraft'],
@@ -24,7 +24,7 @@
     };
     function showWin() {
         if (!root || !queue.length) return;
-        if (root.querySelector('.f-banner, .f-call, .f-over, .f-central')) { setTimeout(showWin, 1500); return; }
+        if (root.querySelector('.f-banner, .f-over, .f-central')) { setTimeout(showWin, 1500); return; }
         const w = queue.shift(); F.sfx('conquista'); F.buzz(80); banner(`<span class="f-emo">${w[1]}</span>`, 'Conquista: ' + w[2], w[3], 'conquistas'); if (queue.length) setTimeout(showWin, 1500);
     }
     F.opened = id => {
@@ -61,15 +61,13 @@
     /* i: próxima fala do roteiro; r: próxima resposta */
     const state = { matheus: { log: [{ from: 'them', html: 'Oi! Aqui é o Matheus 👋' }, { from: 'them', html: 'Escolhe uma pergunta aí embaixo.' }], unread: true } };
     Object.keys(CONV).forEach(n => { state[id(n)] = { log: [CONV[n].roteiro[0]], i: 1, r: 0, unread: n === 'Galera' || n === 'Edmundo' }; });
-    /* Pepe, Velha e a Galera atendem na mesma chamada */
-    const callKey = n => (n === 'Velha' || n === 'Galera' ? 'pepe' : id(n));
     const badge = () => F.badge('mensagens', Object.values(state).filter(s => s.unread).length);
 
     function openMessages(el, sub) {
         if (sub !== 'matheus' && !byId(sub)) return openList(el);
         const s = state[sub], name = byId(sub), c = CONV[name], group = name === 'Galera';
         s.unread = false; badge();
-        el.innerHTML = `<div class="f-chat"><div class="f-log" aria-live="polite">${c ? (LIGACOES[callKey(name)] ? `<button class="f-pill">📞 Ligar${group ? ' pra Pepe e Velha' : ''}</button>` : '') : '<small>Respostas automáticas. Pra falar comigo de verdade, toca em "Bora conversar?"</small>'}</div>
+        el.innerHTML = `<div class="f-chat"><div class="f-log" aria-live="polite">${c ? '' : '<small>Respostas automáticas. Pra falar comigo de verdade, toca em "Bora conversar?"</small>'}</div>
             ${c ? `<form class="f-send"><input placeholder="Mensagem" aria-label="Mensagem" maxlength="200" autocomplete="off"><button>Enviar</button></form>` : `<div class="f-asks">${ASK.map((a, i) => `<button data-i="${i}">${a[0]}</button>`).join('')}</div>`}</div>`;
         const log = el.querySelector('.f-log'); let timer = 0, wait = [];
         const add = (cls, html) => { const b = document.createElement('div'); b.className = 'f-bub ' + cls; b.innerHTML = html; log.appendChild(b); log.scrollTop = log.scrollHeight; return b; };
@@ -86,7 +84,6 @@
         s.log.forEach(show);
         if (c) {
             timer = setTimeout(script, 900);
-            const call = log.querySelector('.f-pill'); if (call) call.onclick = () => ring(callKey(name), true);
             el.querySelector('form').onsubmit = e => {
                 e.preventDefault(); const f = e.target.querySelector('input'), t = f.value.trim(); if (!t) return; f.value = '';
                 quiet(); s.i = Infinity; push({ from: 'me', text: t }); if (!F.online()) { s.late = true; return note(); } /* a pessoa assumiu a conversa: o roteiro para */
@@ -120,41 +117,11 @@
         F.sfx('mensagem'); F.buzz([120, 80, 120]); banner(av(CONV[name]), m.who ? `${m.who} (${name})` : name, m.text, 'mensagens/' + k);
     }
 
-    /* ══ chamada da Kris ══ (falas tiradas da conversa dela e do Orkut) */
-    /* k: chave em LIGACOES; mine: foi o visitante que ligou */
-    function ring(k, mine) {
-        if (root.querySelector('.f-call')) return;
-        if (!F.online()) { banner('<span class="f-emo">📵</span>', 'Sem conexão', 'Ligue a rede para telefonar', F.central); return; }
-        const L = LIGACOES[k], name = byId(k), title = k === 'pepe' ? 'Pepe e Velha' : name; if (k === 'kris') store(session, 'mt_fone_ligou', '1');
-        const c = document.createElement('div'), stage = root.querySelector('.f-stage'), before = document.activeElement; let t = 0, clock = 0; c.className = 'f-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Chamada: ' + title);
-        c.innerHTML = `<header><b>${title}</b><span class="f-cstat">chamando…</span></header><div class="f-cmid">${av(CONV[name])}<p aria-live="polite"></p></div><footer>${mine ? '<button class="f-no">Desligar</button>' : '<button class="f-no">Recusar</button><button class="f-yes">Atender</button>'}</footer>`;
-        const au = new Audio(); au.preload = 'auto'; let bad = false; au.onerror = () => { bad = true; }; au.src = `src/sounds/ligacoes/${k}.mp3`;
-        const tone = () => { F.sfx('toque'); if (!mine) F.buzz([400, 200, 400]); }, tones = setInterval(tone, 2400); tone();
-        const $ = s => c.querySelector(s), hide = () => { if (document.hidden) end(); };
-        const end = msg => { clearTimeout(t); clearInterval(tones); clearInterval(clock); au.onerror = null; au.pause(); au.removeAttribute('src'); document.removeEventListener('visibilitychange', hide); document.removeEventListener('fone-rede', drop); if (!mine && F.vibra()) navigator.vibrate(0); c.remove(); stage.inert = false; if (before && before.isConnected) before.focus({ preventScroll: true }); if (msg) setTimeout(() => receive(name, { text: msg }), 900); };
-        const drop = e => { if (!e.detail) end(); };
-        const talk = () => {
-            clearTimeout(t); clearInterval(tones); const yes = $('.f-yes'); if (yes) yes.remove(); $('.f-no').textContent = 'Desligar'; $('.f-no').onclick = () => end(); $('.f-no').focus({ preventScroll: true });
-            const mute = document.createElement('button'); mute.className = 'f-mute'; mute.textContent = 'Mudo'; mute.setAttribute('aria-pressed', 'false'); mute.onclick = () => { au.muted = !au.muted; mute.setAttribute('aria-pressed', au.muted); }; $('footer').prepend(mute);
-            document.addEventListener('visibilitychange', hide); au.muted = false; try { au.currentTime = 0; } catch (e) { } const p = au.play(); if (p) p.catch(() => { bad = true; });
-            /* a legenda segue o áudio; sem áudio (bloqueado ou rede ruim) ela anda sozinha */
-            let pos = 0, idle = 0, last = -1, prev = performance.now();
-            const tick = () => {
-                const now = performance.now(), dt = (now - prev) / 1000; prev = now; if (!bad && au.currentTime > pos) { pos = au.currentTime; idle = 0; } else if (bad || (idle += dt) > 4) { pos += dt; if (!bad) { bad = true; au.pause(); } }
-                let i = 0; while (i + 1 < L.falas.length && L.falas[i + 1][2] <= pos + .1) i++; if (i !== last) { last = i; $('p').innerHTML = `<small>${L.falas[i][0]}</small>${esc(L.falas[i][1])}`; }
-                $('.f-cstat').textContent = '00:' + String(pos | 0).padStart(2, '0'); if (pos >= L.dura - .15) { if (k === 'kris') F.win('kris'); end(L.fim); }
-            }; clock = setInterval(tick, 100); tick();
-        };
-        root.appendChild(c); stage.inert = true; document.addEventListener('fone-rede', drop);
-        if (mine) { /* o iPhone só deixa tocar depois se o áudio começar no toque */ au.muted = true; const p = au.play(); if (p) p.then(() => { if ($('.f-cstat').textContent === 'chamando…') au.pause(); }, () => { }); $('.f-no').onclick = () => end(); $('.f-no').focus({ preventScroll: true }); t = setTimeout(talk, 2600); }
-        else { $('.f-yes').focus({ preventScroll: true }); t = setTimeout(() => end('te liguei e vc não atendeu 😤'), 20000); $('.f-no').onclick = () => end('recusou minha ligação?? 😤'); $('.f-yes').onclick = talk; }
-    }
-
     /* ══ coisas que acontecem sozinhas, uma vez por visita ══ [segundos depois da anterior, ação] */
     const EVENTS = [
         [14, () => receive('Edmundo', { text: 'te extraño mucho 🥺' })],
         [35, () => receive('Galera', { who: 'Velha', text: 'bora jogar antes q eu te reporte de vdd Pepe' })],
-        [40, () => { if (store(session, 'mt_fone_ligou') !== '1') ring('kris'); }],
+        [40, () => receive('Kris', { text: 'estagiário!!! saudade de vc' })],
         [50, () => receive('Carla', { text: 'mãe perguntou de vc' })],
         [45, () => { const n = F.pouNeeds && F.pouNeeds(); if (n && F.current()[0] !== 'pou') { F.sfx('mensagem'); banner('<span class="f-emo">🤎</span>', 'Pou', n, 'pou'); } }]
     ];
@@ -171,7 +138,7 @@
     F.start = r => {
         root = r; badge(); showWin(); events(); setTimeout(offerSound, 2500);
         /* voltou do modo avião: chega o que ficou esperando */
-        let gone = 0; document.addEventListener('fone-rede', e => { if (!e.detail) { gone = Date.now(); return; } if (Date.now() - gone < 2500 || store(session, 'mt_fone_voltou') === '1' || store(local, 'mt_fone_quieto') === '1') return; store(session, 'mt_fone_voltou', '1'); setTimeout(() => { receive('Pepe', { text: 'MATILDA cadê vc?? caiu a net??' }); setTimeout(() => receive('Kris', { text: 'tava onde?? te liguei 😤' }), 1600); }, 900); });
+        let gone = 0; document.addEventListener('fone-rede', e => { if (!e.detail) { gone = Date.now(); return; } if (Date.now() - gone < 2500 || store(session, 'mt_fone_voltou') === '1' || store(local, 'mt_fone_quieto') === '1') return; store(session, 'mt_fone_voltou', '1'); setTimeout(() => { receive('Pepe', { text: 'MATILDA cadê vc?? caiu a net??' }); setTimeout(() => receive('Kris', { text: 'tava onde?? te chamei e nada 😤' }), 1600); }, 900); });
         if (!F.pouWalker) return;
         const w = document.createElement('a'); w.className = 'f-walker'; w.href = '#pou'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i>' + F.pouWalker() + '</i>'; root.querySelector('.f-dockwrap').prepend(w);
     };
