@@ -96,7 +96,7 @@
             if (!boom) F.sfx('tecla'); if (boom) end('lost'); else if (cells.every(c => c.open || c.mine)) end('won');
         };
         const mark = i => { if (state === 'lost' || state === 'won' || cells[i].open) return; cells[i].flag = !cells[i].flag; F.sfx('tecla'); paint(i); info(); };
-        board.onpointerdown = e => { const b = e.target.closest('[data-i]'); long = false; clearTimeout(press); if (b) press = setTimeout(() => { long = true; mark(+b.dataset.i); if (navigator.vibrate) navigator.vibrate(30); }, 380); };
+        board.onpointerdown = e => { const b = e.target.closest('[data-i]'); long = false; clearTimeout(press); if (b) press = setTimeout(() => { long = true; mark(+b.dataset.i); F.buzz(30); }, 380); };
         board.onpointerup = board.onpointercancel = board.onpointerleave = () => clearTimeout(press);
         board.oncontextmenu = e => e.preventDefault();
         board.onclick = e => { const b = e.target.closest('[data-i]'); if (!b || long) { long = false; return; } (flag && !cells[b.dataset.i].open ? mark : open)(+b.dataset.i); };
@@ -160,7 +160,7 @@
                 if (o.off) return; o.x += o.v * dt; if (o.x < 16 || o.x > W - 16) { o.v *= -1; o.x = Math.max(16, Math.min(W - 16, o.x)); }
                 if (Math.hypot(o.x - d.x, o.y - d.y) > o.r + 13) return;
                 if (o.t !== 'agua') F.sfx('ponto'); if (o.t === 'ouro') { d.loot += o.p; o.off = true; } else if (o.t === 'ar') { d.air = Math.min(100, d.air + 18); o.off = true; }
-                else if (d.hit <= 0) { d.air -= 16; d.hit = 1.2; F.sfx('dano'); if (navigator.vibrate) navigator.vibrate(40); }
+                else if (d.hit <= 0) { d.air -= 16; d.hit = 1.2; F.sfx('dano'); F.buzz(40); }
             });
             hud(); draw();
             if (d.air <= 0) return finish(false); if (d.deep && d.y <= TOP + 2) return finish(true);

@@ -4,7 +4,9 @@
     No celular, app.js e apps.js nem são baixados (ver fim do index.html).
     App novo: acrescente em APPS (aqui ou pelos arquivos abaixo, via FONE.APPS) e em GRID ou DOCK.
     O endereço vira #id. Com quiet: true, notificações esperam a pessoa sair do app.
-    mobile-social.js: mensagens, notificações, chamada, conquistas e Rocky. mobile-jogos.js: jogos. mobile-sons.js: sons.
+    mobile-social.js: mensagens, notificações, chamada, conquistas. mobile-pou.js: o Pou. mobile-jogos.js: jogos. mobile-sons.js: sons.
+    mobile-central.js: central que desce do topo. mobile-apps.js: apps vindos do Windows e pastas (código em
+    mobile-xp.js e mobile-cartas.js, com os textos de dados.js, baixados só quando um deles abre).
 ══════════════════════════════════════ */
 (function () {
     const KEY = 'mt_force_desktop';
@@ -45,6 +47,9 @@
     const tags = l => `<ul class="f-group f-tags">${l.map(t => `<li>${t}</li>`).join('')}</ul>`;
     const pad = (h, cls) => `<div class="${cls || ''}"><div class="f-pad">${h}</div></div>`;
     const WALLS = { bliss: ['Colinas', 'src/img/wallpapper-mobile.webp'], azul: ['Azul', 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-azul-800x600.jpg'], outono: ['Outono', 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-autumn-800x600.jpg'], lua: ['Deserto', 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-red-moon-desert-800x600.jpg'] };
+
+    /* fundo escolhido no app Fotos */
+    try { const w = JSON.parse(store(local, 'mt_fone_fundo_img')); if (Array.isArray(w) && /^w-[\w-]+$/.test(w[0]) && /^src\/img\/wallpapers\/[\w-]+\.jpg$/.test(w[2])) WALLS[w[0]] = [w[1], w[2]]; } catch (e) { }
 
     const ICON = {
         pessoa: svg('<circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-6 4-8.500 9-8.500s9 2.500 9 8.500z"/>'),
@@ -144,7 +149,7 @@
             <a class="f-btn" href="${LINKEDIN}" ${ext}>Ver no LinkedIn</a>`); return () => { el.onscroll = null; }; } }
     };
     /* se um dos arquivos extras não carregar, os apps dele somem e o resto funciona */
-    const GRID = ['sobre', 'orkut', 'rocky', 'conquistas', 'mergulho', 'minado', 'cobrinha', 'calculadora', 'listas', 'linkedin', 'github', 'xp', 'ajustes'];
+    const GRID = ['sobre', 'orkut', 'twitter', 'email', 'musica', 'fotos', 'camera', 'documentos', 'blog', 'notas', 'relogio', 'pou', 'jogos', 'internet', 'utilitarios', 'conquistas', 'ajustes'];
     const DOCK = ['contato', 'mensagens', 'curriculo', 'projetos'];
 
     /* ── Orkut: lê o conteúdo do Orkut do desktop, que já está no index.html ── */
@@ -154,13 +159,21 @@
         const txt = (r, s) => { const n = r.querySelector(s); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
         const lines = n => esc(n.innerHTML.replace(/\s+/g, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim()).replace(/\n/g, '<br>');
         const av = n => { const i = n.querySelector('img'); return `<div class="f-av" style="background:${esc(n.style.background)}">${i ? `<img src="${esc(i.getAttribute('src'))}" alt="">` : esc(n.textContent.trim())}</div>`; };
+        const SK = 'mt_orkut_scraps_v1', mine = () => { try { const l = JSON.parse(store(local, SK)); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+        const scrap = s => `<div class="f-scrap"><div class="f-av" style="background:#315699">${esc((s.name || '?')[0].toUpperCase())}</div><div><b>${esc(s.name)}</b> <small>${esc(s.date)}</small><br>${esc(s.text)}</div></div>`;
         el.innerHTML = pad(`
             <div class="f-who"><img src="src/img/matheus-240.webp" alt="Foto de Matheus Teixeira"><div><b>${esc(txt(src, '.ok-profile-name'))}</b>${lines(src.querySelector('.ok-user-info')).split('<br>').slice(0, 2).join('<br>')}</div></div>
             <div class="f-seg">${['social', 'profissional', 'pessoal'].map(t => `<button data-t="${t}">${t}</button>`).join('')}</div>
             <div class="f-group f-info"></div>
-            <h2>Recados</h2><div class="f-group">${all('#ok-scraps .ok-scrap').map(s => `<div class="f-scrap">${av(s.querySelector('.ok-scrap-av'))}<div><b>${esc(txt(s, '.ok-scrap-author'))}</b> <small>${esc(txt(s, '.ok-scrap-date'))}</small><br>${lines(s.querySelector('.ok-scrap-text'))}</div></div>`).join('')}</div>
+            <h2>Deixe um recado</h2><form><div class="f-group"><input class="f-field" placeholder="Seu nome" aria-label="Seu nome" maxlength="40"><textarea class="f-field" rows="2" placeholder="Seu recado" aria-label="Seu recado" maxlength="500" required></textarea></div><button class="f-btn">Publicar recado</button><p class="f-hint">Fica salvo só neste aparelho.</p></form>
+            <h2>Recados</h2><div class="f-group f-scraps">${mine().map(scrap).join('')}${all('#ok-scraps .ok-scrap').map(s => `<div class="f-scrap">${av(s.querySelector('.ok-scrap-av'))}<div><b>${esc(txt(s, '.ok-scrap-author'))}</b> <small>${esc(txt(s, '.ok-scrap-date'))}</small><br>${lines(s.querySelector('.ok-scrap-text'))}</div></div>`).join('')}</div>
             <h2>Depoimentos</h2><div class="f-group">${all('.ok-depoimento').map(s => `<div class="f-scrap">${av(s.querySelector('.ok-depo-av'))}<div><b>${esc(txt(s, '.ok-depo-author'))}</b> <small>${esc(txt(s, '.ok-depo-date'))}</small><br>${lines(s.querySelector('.ok-depo-text'))}</div></div>`).join('')}</div>
-            <h2>Comunidades</h2><div class="f-group">${all('.ok-rcomm').map(s => `<div class="f-scrap">${av(s.querySelector('.ok-rcomm-ico'))}<div><b>${esc(txt(s, '.ok-rcomm-name'))}</b><br><small>${esc(txt(s, '.ok-rcomm-count'))}</small></div></div>`).join('')}</div>`, 'f-orkut');
+            <h2>Comunidades</h2><div class="f-group">${all('.ok-rcomm').map(s => `<a class="f-scrap f-go" href="#orkut/${(/orkutComm\('(\w+)'/.exec(s.getAttribute('onclick') || '') || [])[1] || ''}">${av(s.querySelector('.ok-rcomm-ico'))}<div><b>${esc(txt(s, '.ok-rcomm-name'))}</b><br><small>${esc(txt(s, '.ok-rcomm-count'))}</small></div></a>`).join('')}</div>`, 'f-orkut');
+        el.querySelector('form').onsubmit = e => {
+            e.preventDefault(); const [n, t] = e.target.querySelectorAll('.f-field'), v = t.value.trim(); if (!v) return;
+            const d = new Date(), s = { name: n.value.trim() || 'Visitante anônimo', text: v, date: d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
+            store(local, SK, JSON.stringify([s, ...mine()].slice(0, 50))); el.querySelector('.f-scraps').insertAdjacentHTML('afterbegin', scrap(s)); e.target.reset(); F.sfx('mensagem');
+        };
         const tab = t => {
             el.querySelectorAll('.f-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
             el.querySelector('.f-info').innerHTML = all('#ok-tab-' + t + ' tr').map(r => `<div class="f-dl"><small>${esc(txt(r, '.ok-info-label'))}</small>${lines(r.querySelector('.ok-info-value'))}</div>`).join('');
@@ -212,19 +225,25 @@
     /* ── Ajustes ── */
     function openSettings(el) {
         el.innerHTML = pad(`
-            <h2>Papel de parede</h2><div class="f-group f-walls">${Object.keys(WALLS).map(k => `<button data-w="${k}" aria-label="${WALLS[k][0]}" style="background-image:url('${WALLS[k][1]}')"></button>`).join('')}</div>
+            <h2>Papel de parede</h2><div class="f-group f-walls">${Object.keys(WALLS).filter(k => !k.startsWith('w-') || k === wall()).slice(-5).map(k => `<button data-w="${k}" aria-label="${WALLS[k][0]}" style="background-image:url('${WALLS[k][1]}')"></button>`).join('')}</div><div class="f-group" style="margin-top:10px">${row('#fotos/fundos', 'Mais papéis de parede')}</div>
             <h2>Telefone</h2><div class="f-group"><button class="f-row" data-a="som" role="switch"><span><b>Sons</b><small>Mensagens, ligação, teclas e jogos</small></span><i class="f-switch"></i></button>
+                ${F.canBuzz ? '<button class="f-row" data-a="vibra" role="switch"><span><b>Vibrar</b><small>Mensagens, ligação e conquistas</small></span><i class="f-switch"></i></button>' : ''}
                 <button class="f-row" data-a="quieto" role="switch"><span><b>Não perturbe</b><small>Sem notificações nem chamadas</small></span><i class="f-switch"></i></button>
                 <button class="f-row" data-a="lock"><span><b>Bloquear a tela</b></span></button>
                 ${navigator.share ? '<button class="f-row" data-a="share"><span><b>Compartilhar este site</b></span></button>' : ''}
                 <button class="f-row" data-a="xp"><span><b>Abrir o Windows XP completo</b><small>Feito pra computador, fica pequeno aqui</small></span></button></div>
-            <h2>Sobre</h2><div class="f-group f-text">Feito por Matheus Teixeira em HTML, CSS e JavaScript puro.</div>`);
-        const mark = () => { el.querySelector('[data-a=som]').setAttribute('aria-checked', !!F.sound()); el.querySelector('[data-a=quieto]').setAttribute('aria-checked', store(local, 'mt_fone_quieto') === '1'); el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wall())); };
+            <h2>Protetor de tela</h2><div class="f-group">${[['estrelas', 'Campo estelar'], ['canos', 'Canos 3D'], ['matrix', 'Matrix']].map(s => `<button class="f-row" data-s="${s[0]}"><span><b>${s[1]}</b></span></button>`).join('')}</div>
+            <h2>Mais</h2><div class="f-group">${F.installed() ? '' : '<button class="f-row" data-a="cheia"><span><b>Tela cheia</b><small>Esconde a barra do navegador</small></span></button>'}<button class="f-row" data-a="central"><span><b>Central</b><small>Também abre tocando na barra do topo</small></span></button>${row('#ajustes/impressora', 'Impressora', 'Offline')}${row('#ajustes/sistema', 'Sobre o telefone')}</div>`);
+        const mark = () => { el.querySelector('[data-a=som]').setAttribute('aria-checked', !!F.sound()); const vb = el.querySelector('[data-a=vibra]'); if (vb) vb.setAttribute('aria-checked', F.vibra()); el.querySelector('[data-a=quieto]').setAttribute('aria-checked', store(local, 'mt_fone_quieto') === '1'); el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wall())); };
         el.onclick = e => {
-            const b = e.target.closest('[data-w],[data-a]'); if (!b) return;
+            const b = e.target.closest('[data-w],[data-a],[data-s]'); if (!b) return;
+            if (b.dataset.s) return F.saver(b.dataset.s);
             if (b.dataset.w) { store(local, 'mt_fone_fundo', b.dataset.w); paint(); mark(); }
             else if (b.dataset.a === 'lock') { go(''); lock(); }
             else if (b.dataset.a === 'som') { F.sound(!F.sound()); mark(); }
+            else if (b.dataset.a === 'vibra') { F.vibra(!F.vibra()); mark(); }
+            else if (b.dataset.a === 'cheia') F.full();
+            else if (b.dataset.a === 'central') F.central();
             else if (b.dataset.a === 'quieto') { store(local, 'mt_fone_quieto', store(local, 'mt_fone_quieto') === '1' ? null : '1'); mark(); }
             else if (b.dataset.a === 'xp') APPS.xp.run();
             else navigator.share({ title: 'Matheus Teixeira', url: 'https://matheusteixeira.com.br/' }).catch(() => { });
@@ -260,7 +279,7 @@
             if (old) old.el.remove();
             el = document.createElement('section'); el.className = 'f-app';
             el.innerHTML = '<div class="f-nav"><button class="f-back">Voltar</button><h1></h1></div><main class="f-main" tabindex="-1"></main><div class="f-homebar"><button class="f-homebtn" aria-label="Tela inicial"></button></div>';
-            const i = homeEl.querySelector(`[data-app="${id}"] .f-tile`), s = $('.f-stage').getBoundingClientRect();
+            const i = homeEl.querySelector(`[data-app="${id}"] .f-tile`) || homeEl.querySelector(`[data-app="${a.folder}"] .f-tile`), s = $('.f-stage').getBoundingClientRect();
             if (i) { const r = i.getBoundingClientRect(); el.style.transformOrigin = `${r.left + r.width / 2 - s.left}px ${r.top + r.height / 2 - s.top}px`; }
             el.querySelector('.f-homebtn').onclick = () => go('');
             $('.f-stage').appendChild(el);
@@ -268,7 +287,7 @@
         }
         const main = el.querySelector('.f-main'), back = el.querySelector('.f-back');
         el.querySelector('h1').textContent = (a.title && a.title(sub)) || a.name;
-        back.hidden = !sub; back.onclick = () => go(id);
+        const up = sub ? (a.up ? a.up(sub) : id) : a.folder || ''; back.hidden = !up; back.onclick = () => go(up);
         app = { id, el, clean: null };
         const fill = () => { if (app && app.el === el) { app.clean = a.open(main, sub) || null; main.scrollTop = 0; } };
         if (a.needsDom && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill, { once: true }); else fill();
@@ -298,13 +317,12 @@
     /* chamado pelo index.html logo depois do <div id="fone"> */
     window.foneStart = function () {
         root = document.getElementById('fone');
-        const icon = id => { const a = APPS[id]; return `<a class="f-icon" data-app="${id}" ${a.href ? `href="${a.href}" ${ext}` : `href="#${id}"`}>${tile(a)}${a.name}</a>`; };
-        root.innerHTML = `<div class="f-status"><span>MT 3G</span><time class="f-clock"></time><span class="f-bat" aria-hidden="true"><i></i></span></div>
+        root.innerHTML = `<div class="f-status" role="button" tabindex="0" aria-label="Abrir a central"><span class="f-net"></span><time class="f-clock"></time><span class="f-bat" aria-hidden="true"></span></div>
             <div class="f-stage"><div class="f-home"><nav class="f-grid" aria-label="Aplicativos">${GRID.filter(k => APPS[k]).map(icon).join('')}</nav>
                 <div class="f-dockwrap"><nav class="f-dock" aria-label="Principais">${DOCK.filter(k => APPS[k]).map(icon).join('')}</nav></div></div></div>`;
         homeEl = $('.f-home');
         homeEl.addEventListener('click', e => { const i = e.target.closest('[data-app]'); if (i && APPS[i.dataset.app].run) { e.preventDefault(); APPS[i.dataset.app].run(); } });
-        paint(); clock(); setInterval(clock, 10000);
+        paint(); clock(); setInterval(clock, 10000); F.initCentral(root);
         window.addEventListener('hashchange', sync); window.addEventListener('popstate', sync);
         /* link direto (#curriculo) pula a tela bloqueada */
         if (!parse()[0] && store(session, 'mt_fone_aberto') !== '1') lock();
@@ -313,13 +331,16 @@
     };
 
     /* ── o que os outros arquivos do celular usam ── */
+    const icon = id => { const a = APPS[id]; return `<a class="f-icon" data-app="${id}" ${a.href ? `href="${a.href}" ${ext}` : `href="#${id}"`}>${tile(a)}${a.name}</a>`; };
     const F = window.FONE = {
+        iconOf: icon, lock, log: [], recent: [], initCentral() { }, central() { }, online: () => true, buzz() { }, vibra: () => false, vibraAsked: () => true, saver() { }, play() { }, full() { }, installed: () => true,
+        setWall(k, name, src) { WALLS[k] = [name, src]; store(local, 'mt_fone_fundo', k); store(local, 'mt_fone_fundo_img', JSON.stringify([k, name, src])); paint(); },
         APPS, ICON, G, svg, esc, row, tile, pad, ext, go, session, local, store, EMAIL, LINKEDIN,
         win() { }, opened() { }, start() { }, sfx() { }, sound() { }, soundAsked: () => true,
         openable: () => Object.keys(APPS).filter(k => APPS[k].open),
         current: () => (app ? parse() : ['', '']),
         /* dá para interromper a pessoa agora? */
-        free: () => !document.hidden && !$('.f-lock') && !$('.f-call') && !$('.f-banner') && !(app && APPS[app.id].quiet) && store(local, 'mt_fone_quieto') !== '1',
+        free: () => !document.hidden && !$('.f-lock') && !$('.f-call') && !$('.f-central') && !$('.f-over') && F.online() && !$('.f-banner') && !(app && APPS[app.id].quiet) && store(local, 'mt_fone_quieto') !== '1',
         badge(id, n) {
             const i = homeEl.querySelector(`[data-app="${id}"]`); if (!i) return;
             let b = i.querySelector('.f-badge'); if (!n) { if (b) b.remove(); return; }
@@ -327,5 +348,5 @@
             b.textContent = n; b.setAttribute('aria-label', n + (n === 1 ? ' novidade' : ' novidades'));
         }
     };
-    ['mobile-sons', 'conversas', 'mobile-social', 'mobile-jogos'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+    ['mobile-sons', 'mobile-central', 'conversas', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
 })();

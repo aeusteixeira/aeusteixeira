@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════
-    TELEFONE — mensagens, notificações, chamada, conquistas e Rocky (ver src/mobile.js)
+    TELEFONE — mensagens, notificações, chamada e conquistas (ver src/mobile.js)
     Os textos dos amigos ficam em src/conversas.js, os mesmos do MSN do desktop.
 ══════════════════════════════════════ */
 (function () {
@@ -9,10 +9,12 @@
     /* ══ conquistas ══ */
     const WINS = [
         ['matheus', '💬', 'Puxou assunto', 'Fez uma pergunta pro Matheus'], ['galera', '🎮', 'Leu a briga toda', 'Ficou até o fim na conversa da Galera'],
-        ['kris', '📞', 'Atendeu a Kris', 'E ouviu a história do banco de dados'], ['rocky', '🐶', 'Melhor amigo', 'Deixou o Rocky feliz da vida'],
+        ['kris', '📞', 'Atendeu a Kris', 'E ouviu a história do banco de dados'], ['pou', '🤎', 'Pai de Pou', 'Deixou o Pou limpo, cheio e feliz'],
         ['cobra', '🐍', 'Cobra criada', 'Fez 20 pontos na Cobrinha'], ['minado', '🚩', 'Terreno limpo', 'Venceu o Campo Minado'],
         ['mergulho', '🤿', 'Fôlego de mergulhador', 'Voltou à superfície com 60 pontos'], ['curriculo', '📄', 'Leu até o fim', 'Chegou ao final do currículo'],
-        ['xp', '🪟', 'Voltou no tempo', 'Abriu o Windows XP completo'], ['tudo', '🧭', 'Explorador', 'Abriu todos os aplicativos']
+        ['xp', '🪟', 'Voltou no tempo', 'Abriu o Windows XP completo'], ['paciencia', '🃏', 'Muita paciência', 'Venceu a Paciência'], ['freecell', '♠️', 'Tudo nas casas', 'Venceu o FreeCell'], ['pinball', '🕹️', 'Cadete espacial', 'Fez 5.000 pontos no Pinball'], ['minecraft', '⛏️', 'Mestre de obras', 'Mexeu em 20 blocos no Minecraft'],
+        ['virus', '💀', 'Hacker de Nova Iguaçu', 'Viu o virus.bat até o fim'], ['hacker', '🟢', 'Pílula vermelha', 'Digitou matrix no Prompt'], ['musica', '🎸', 'O rock acabou?', 'Deu play na música'], ['instalador', '☑️', 'Leu antes de avançar', 'Desmarcou a barra de ferramentas'],
+        ['tudo', '🧭', 'Explorador', 'Abriu todos os aplicativos']
     ];
     const read = k => { try { const v = JSON.parse(store(local, k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
     const queue = [];
@@ -22,12 +24,13 @@
     };
     function showWin() {
         if (!root || !queue.length) return;
-        if (root.querySelector('.f-banner, .f-call')) { setTimeout(showWin, 1500); return; }
-        const w = queue.shift(); F.sfx('conquista'); banner(`<span class="f-emo">${w[1]}</span>`, 'Conquista: ' + w[2], w[3], 'conquistas'); if (queue.length) setTimeout(showWin, 1500);
+        if (root.querySelector('.f-banner, .f-call, .f-over, .f-central')) { setTimeout(showWin, 1500); return; }
+        const w = queue.shift(); F.sfx('conquista'); F.buzz(80); banner(`<span class="f-emo">${w[1]}</span>`, 'Conquista: ' + w[2], w[3], 'conquistas'); if (queue.length) setTimeout(showWin, 1500);
     }
     F.opened = id => {
+        F.recent = [id, ...F.recent.filter(k => k !== id)].slice(0, 12);
         const seen = read('mt_fone_vistos'); if (!seen.includes(id)) { seen.push(id); store(local, 'mt_fone_vistos', JSON.stringify(seen)); }
-        if (F.openable().every(k => seen.includes(k))) F.win('tudo');
+        if (F.openable().every(k => APPS[k].folderOf || seen.includes(k))) F.win('tudo');
     };
     APPS.conquistas = { name: 'Conquistas', icon: svg('<path d="M6 2h12v2h4v3c0 3-2 5-4.500 5.300A6 6 0 0 1 13 15.900V19h4v3H7v-3h4v-3.100a6 6 0 0 1-4.500-3.600C4 12 2 10 2 7V4h4zm-2 4v1c0 1.600.800 2.700 2 3.100V6zm14 0v4.100c1.200-.400 2-1.500 2-3.100V6z"/>'), color: G('#ffcf5a', '#c97a00'), open: el => {
         const have = read('mt_fone_conquistas');
@@ -36,7 +39,9 @@
 
     /* ══ notificação no topo ══ */
     function banner(icon, title, text, hash) {
+        if (typeof hash === 'string') { F.log.unshift({ icon, title, text, hash, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) }); F.log.length = Math.min(F.log.length, 20); }
         const old = root.querySelector('.f-banner'); if (old) old.remove();
+        if (root.querySelector('.f-central')) return;
         const b = document.createElement('div'); b.className = 'f-banner'; b.setAttribute('role', 'status');
         b.innerHTML = `<button class="f-bopen">${icon}<span><b>${esc(title)}</b><small>${esc(text)}</small></span></button><button class="f-bx" aria-label="Fechar notificação">×</button>`;
         const end = () => { if (!b.isConnected || b.classList.contains('is-out')) return; b.classList.add('is-out'); setTimeout(() => b.remove(), 260); };
@@ -72,6 +77,7 @@
         const quiet = () => { clearTimeout(timer); timer = 0; const t = log.querySelector('.f-dots'); if (t) t.remove(); };
         const say = (m, ms, then) => { if (m.from !== 'me') add('f-dots', '<i></i><i></i><i></i>').setAttribute('aria-hidden', 'true'); timer = setTimeout(() => { quiet(); push(m); if (m.from !== 'me') F.sfx('mensagem'); then(); }, ms); };
         const script = () => {
+            if (!F.online()) return; /* sem rede ninguém digita */
             const m = c.roteiro[s.i]; if (!m) { if (group && s.i === c.roteiro.length) F.win('galera'); return; }
             say(m, Math.min(1900, m.d) * .8, () => { s.i++; script(); });
         };
@@ -82,10 +88,16 @@
             const call = log.querySelector('.f-pill'); if (call) call.onclick = ringKris;
             el.querySelector('form').onsubmit = e => {
                 e.preventDefault(); const f = e.target.querySelector('input'), t = f.value.trim(); if (!t) return; f.value = '';
-                quiet(); s.i = Infinity; push({ from: 'me', text: t }); /* a pessoa assumiu a conversa: o roteiro para */
-                const a = c.respostas[s.r++ % c.respostas.length]; say(typeof a === 'string' ? { from: 'them', text: a } : { from: 'them', who: a.who, text: a.text }, 700 + Math.random() * 700, () => { });
+                quiet(); s.i = Infinity; push({ from: 'me', text: t }); if (!F.online()) { s.late = true; return note(); } /* a pessoa assumiu a conversa: o roteiro para */
+                reply();
             };
-            return quiet;
+            const reply = () => {
+                s.late = false; const a = c.respostas[s.r++ % c.respostas.length]; say(typeof a === 'string' ? { from: 'them', text: a } : { from: 'them', who: a.who, text: a.text }, 700 + Math.random() * 700, () => { });
+            };
+            const note = () => { let n = log.querySelector('.f-nonet'); if (F.online()) { if (n) n.remove(); return; } if (!n) { n = document.createElement('small'); n.className = 'f-nonet'; } n.textContent = s.late ? 'Sem conexão. Sua mensagem vai quando a rede voltar.' : 'Sem conexão. ' + name + ' aparece offline.'; log.appendChild(n); log.scrollTop = log.scrollHeight; };
+            const onNet = () => { quiet(); note(); if (!F.online()) return; if (s.late) reply(); else timer = setTimeout(script, 900); };
+            document.addEventListener('fone-rede', onNet); note(); if (s.late && F.online()) { quiet(); reply(); }
+            return () => { quiet(); document.removeEventListener('fone-rede', onNet); };
         }
         el.querySelector('.f-asks').onclick = e => {
             const b = e.target.closest('button'); if (!b) return;
@@ -104,18 +116,19 @@
     function receive(name, m) {
         const k = id(name), s = state[k], [a, b] = F.current(); if (a === 'mensagens' && b === k) return;
         if (s.i !== Infinity) { s.log.push({ from: 'them', ...m }); s.unread = true; badge(); if (a === 'mensagens' && !b) openList(root.querySelector('.f-main')); }
-        F.sfx('mensagem'); banner(av(CONV[name]), m.who ? `${m.who} (${name})` : name, m.text, 'mensagens/' + k);
+        F.sfx('mensagem'); F.buzz([120, 80, 120]); banner(av(CONV[name]), m.who ? `${m.who} (${name})` : name, m.text, 'mensagens/' + k);
     }
 
     /* ══ chamada da Kris ══ (falas tiradas da conversa dela e do Orkut) */
     const VOICE = ['ESTAGIÁRIO!! Tá vivo??', 'Lembra do teu segundo dia de estágio, quando vc derrubou o banco de dev?', 'KKKKK eu quase te mandei embora naquele dia.', 'Vc era o pior estagiário do mundo.', 'Agora é o melhor dev que eu conheço. Orgulho de vc, garoto. ♥'];
     function ringKris() {
         if (root.querySelector('.f-call')) return;
+        if (!F.online()) { banner('<span class="f-emo">📵</span>', 'Sem conexão', 'Ligue a rede para telefonar', F.central); return; }
         store(session, 'mt_fone_ligou', '1');
         const c = document.createElement('div'), stage = root.querySelector('.f-stage'), before = document.activeElement; let t = 0, clock = 0, sec = 0; c.className = 'f-call'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Chamada da Kris');
         c.innerHTML = `<header><b>Kris</b><span class="f-cstat">chamando…</span></header><div class="f-cmid"><span class="f-emo">🐍</span><p aria-live="polite"></p></div><footer><button class="f-no">Recusar</button><button class="f-yes">Atender</button></footer>`;
-        const ring = setInterval(() => F.sfx('toque'), 2400); F.sfx('toque');
-        const $ = s => c.querySelector(s), end = msg => { clearTimeout(t); clearInterval(ring); clearInterval(clock); c.remove(); stage.inert = false; if (before && before.isConnected) before.focus({ preventScroll: true }); if (msg) setTimeout(() => receive('Kris', { text: msg }), 900); };
+        const ring = setInterval(() => { F.sfx('toque'); F.buzz([400, 200, 400]); }, 2400); F.sfx('toque'); F.buzz([400, 200, 400]);
+        const $ = s => c.querySelector(s), end = msg => { clearTimeout(t); clearInterval(ring); clearInterval(clock); if (F.vibra()) navigator.vibrate(0); c.remove(); stage.inert = false; if (before && before.isConnected) before.focus({ preventScroll: true }); if (msg) setTimeout(() => receive('Kris', { text: msg }), 900); };
         root.appendChild(c); stage.inert = true; $('.f-yes').focus({ preventScroll: true });
         t = setTimeout(() => end('te liguei e vc não atendeu 😤'), 20000);
         $('.f-no').onclick = () => end('recusou minha ligação?? 😤');
@@ -126,42 +139,13 @@
         };
     }
 
-    /* ══ Rocky ══ quadros tirados do Microsoft Agent: [célula, ms] */
-    const RK = {"parado":[[0,1450],[1,130],[2,130],[3,130],[4,130],[5,130],[2,130],[6,330],[0,330]],"olha":[[7,90],[8,100],[9,100],[10,100],[11,600],[12,100],[13,100],[14,100],[7,90]],"come":[[7,90],[15,100],[16,100],[17,100],[18,100],[19,100],[20,100],[21,100],[22,100],[23,130],[24,100],[25,100],[26,130],[27,160],[28,130],[29,130],[30,90],[31,100],[32,90],[33,130],[34,90],[35,100],[36,500],[37,100],[38,100],[39,100],[40,100],[41,100],[42,100],[43,100],[44,160],[45,100],[46,130],[47,100],[48,130],[25,100],[26,130],[27,160],[49,130],[50,100],[51,100],[52,160],[53,130],[54,130],[55,100],[56,100],[57,100],[58,100],[7,90]],"carinho":[[7,80],[59,100],[60,100],[61,100],[62,100],[63,100],[64,100],[65,100],[66,100],[67,100],[68,100],[69,100],[70,100],[61,100],[60,100],[59,100],[71,100],[72,100],[73,100],[74,100],[75,100],[76,100],[77,100],[78,100],[79,100],[80,100],[81,100],[82,100],[83,100],[84,100],[85,100],[86,100],[87,100],[88,100],[7,100]],"dorme":[[7,90],[89,130],[90,130],[91,130],[92,100],[93,100],[94,100],[95,100],[96,1600],[97,130],[98,130],[96,1600],[99,130],[100,130],[98,130],[99,130],[100,130],[98,130],[99,130],[100,130],[98,130],[99,130],[100,130],[96,1600],[97,200],[101,130],[102,1600],[97,200],[102,1600],[97,200],[103,130],[104,1600],[97,200],[96,1600],[97,130],[105,130],[106,130],[91,130],[90,130],[89,130],[7,90]]};
-    const PET = 'mt_fone_rocky', NEED = [['c', 'Comida', '🦴 Dar comida'], ['k', 'Carinho', '❤️ Fazer carinho'], ['p', 'Passeio', '🐾 Passear']];
-    const pet = () => {
-        let p; try { p = JSON.parse(store(local, PET)); } catch (e) { }
-        if (!p || !(p.t > 0) || NEED.some(n => typeof p[n[0]] !== 'number')) p = { c: 40, k: 45, p: 35, t: Date.now() };
-        const h = Math.max(0, Date.now() - p.t) / 36e5; NEED.forEach(n => { p[n[0]] = Math.max(5, p[n[0]] - h * 5); }); p.t = Date.now(); return p; /* cai 5 por hora */
-    };
-    APPS.rocky = { name: 'Rocky', icon: svg('<ellipse cx="6" cy="10" rx="2.300" ry="3"/><ellipse cx="18" cy="10" rx="2.300" ry="3"/><ellipse cx="9.500" cy="5.500" rx="2.200" ry="3"/><ellipse cx="14.500" cy="5.500" rx="2.200" ry="3"/><path d="M12 11c-3 0-6 3.500-6 6.500 0 2 1.500 3 3 3 1.200 0 2-.500 3-.500s1.800.500 3 .500c1.500 0 3-1 3-3 0-3-3-6.500-6-6.500z"/>'), color: G('#ffb866', '#b85a12'), open: el => {
-        el.innerHTML = `<div class="f-rocky"><div class="f-yard"><p role="status"></p><div class="f-dog"></div></div><div class="f-care">${NEED.map(n => `<div class="f-need"><span>${n[1]}</span><div role="img"><i></i></div></div>`).join('')}<div class="f-acts">${NEED.map((n, i) => `<button data-i="${i}">${n[2]}</button>`).join('')}</div></div></div>`;
-        const $ = s => el.querySelector(s), dog = $('.f-dog'); let t = 0, busy = false, calm = 0;
-        const say = x => { $('.f-yard p').textContent = x; };
-        const bars = () => { const p = pet(); el.querySelectorAll('.f-need [role=img]').forEach((b, i) => { const v = Math.round(p[NEED[i][0]]); b.setAttribute('aria-label', v + '%'); b.firstChild.style.width = v + '%'; b.firstChild.style.background = v < 35 ? '#e0563f' : v < 70 ? '#f0b429' : '#5cb531'; }); return p; };
-        const cell = n => { dog.style.backgroundPosition = `${-(n % 12) * 124}px ${-(n / 12 | 0) * 93}px`; };
-        const run = (name, then) => { let i = 0; (function step() { const f = RK[name][i++]; if (!f) return then(); cell(f[0]); t = setTimeout(step, f[1]); })(); };
-        const idle = () => { busy = false; el.querySelectorAll('.f-acts button').forEach(b => { b.disabled = false; }); cell(RK.parado[0][0]); t = setTimeout(() => { calm++; if (calm > 5) { calm = 0; say('Zzz...'); run('dorme', () => { say('Bocejo... oi!'); idle(); }); } else run(calm % 2 ? 'parado' : 'olha', idle); }, 1600); };
-        const DO = [() => { say('Nham! Disquete é meu favorito.'); run('come', done); }, () => { say('Au au! Mais, mais!'); run('carinho', done); }, () => { say('Bora! Bora! Bora!'); el.firstChild.classList.add('is-walk'); t = setTimeout(() => { el.firstChild.classList.remove('is-walk'); done(); }, 4200); }];
-        let act = 0;
-        const done = () => { const p = pet(); p[NEED[act][0]] = Math.min(100, p[NEED[act][0]] + 32); store(local, PET, JSON.stringify(p)); bars(); if (NEED.every(n => p[n[0]] >= 85)) { say('Melhor dia da minha vida! 🐾'); F.win('rocky'); } idle(); };
-        $('.f-acts').onclick = e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; calm = 0; act = +b.dataset.i; clearTimeout(t); el.querySelectorAll('.f-acts button').forEach(x => { x.disabled = true; }); DO[act](); };
-        const p = bars(); store(local, PET, JSON.stringify(p)); const low = NEED.slice().sort((a, b) => p[a[0]] - p[b[0]])[0];
-        /* os botões só liberam com o desenho carregado; em rede lenta o Rocky não some no meio da ação */
-        const acts = el.querySelectorAll('.f-acts button'), img = new Image(); let gone = false;
-        busy = true; acts.forEach(b => { b.disabled = true; }); say('Peraí, tô chegando...');
-        img.onload = img.onerror = () => { if (gone) return; hello(); idle(); }; img.src = 'src/img/rocky-fone.png';
-        const hello = () => say(p[low[0]] < 60 ? { c: 'Tô com fome... 🦴', k: 'Cadê meu carinho?', p: 'Bora dar uma volta?' }[low[0]] : 'Au au! Que bom te ver!');
-        return () => { gone = true; clearTimeout(t); };
-    } };
-
     /* ══ coisas que acontecem sozinhas, uma vez por visita ══ [segundos depois da anterior, ação] */
     const EVENTS = [
         [14, () => receive('Edmundo', { text: 'te extraño mucho 🥺' })],
         [35, () => receive('Galera', { who: 'Velha', text: 'bora jogar antes q eu te reporte de vdd Pepe' })],
         [40, () => { if (store(session, 'mt_fone_ligou') !== '1') ringKris(); }],
         [50, () => receive('Carla', { text: 'mãe perguntou de vc' })],
-        [45, () => { if (F.current()[0] !== 'rocky' && pet().c < 60) banner('<span class="f-emo">🐶</span>', 'Rocky', 'Tô com fome... 🦴', 'rocky'); }]
+        [45, () => { const n = F.pouNeeds && F.pouNeeds(); if (n && F.current()[0] !== 'pou') { F.sfx('mensagem'); banner('<span class="f-emo">🤎</span>', 'Pou', n, 'pou'); } }]
     ];
     function events() {
         const n = parseInt(store(session, 'mt_fone_evento'), 10) || 0, e = EVENTS[n]; if (!e) return;
@@ -171,10 +155,13 @@
     function offerSound() {
         if (F.soundAsked()) return;
         if (!F.free() || F.current()[0]) { setTimeout(offerSound, 2500); return; }
-        F.sound(false); banner('<span class="f-emo">🔈</span>', 'Este telefone tem sons', 'Toque aqui para ligar', () => F.sound(true));
+        F.sound(false); banner('<span class="f-emo">🔈</span>', F.canBuzz ? 'Este telefone toca e vibra' : 'Este telefone tem sons', 'Toque aqui para ligar', () => F.sound(true));
     }
     F.start = r => {
         root = r; badge(); showWin(); events(); setTimeout(offerSound, 2500);
-        const w = document.createElement('a'); w.className = 'f-walker'; w.href = '#rocky'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i></i>'; root.querySelector('.f-dockwrap').prepend(w);
+        /* voltou do modo avião: chega o que ficou esperando */
+        let gone = 0; document.addEventListener('fone-rede', e => { if (!e.detail) { gone = Date.now(); return; } if (Date.now() - gone < 2500 || store(session, 'mt_fone_voltou') === '1' || store(local, 'mt_fone_quieto') === '1') return; store(session, 'mt_fone_voltou', '1'); setTimeout(() => { receive('Pepe', { text: 'MATILDA cadê vc?? caiu a net??' }); setTimeout(() => receive('Kris', { text: 'tava onde?? te liguei 😤' }), 1600); }, 900); });
+        if (!F.pouWalker) return;
+        const w = document.createElement('a'); w.className = 'f-walker'; w.href = '#pou'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i>' + F.pouWalker() + '</i>'; root.querySelector('.f-dockwrap').prepend(w);
     };
 })();

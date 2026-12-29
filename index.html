@@ -127,6 +127,11 @@
   <link rel="stylesheet" href="src/app.css">
   <link rel="stylesheet" href="src/luna.css">
   <link rel="stylesheet" href="src/mobile.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="src/img/app-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Matheus">
   <script src="src/mobile.js"></script>
 
   <!-- ============================================================
@@ -5678,7 +5683,7 @@ pause</pre>
 
     <script>
       /* o desktop so e baixado fora do celular; document.write mantem a ordem e o DOMContentLoaded */
-      if (!window.MT_MOBILE) ['rocky-anims', 'conversas', 'app', 'apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+      if (!window.MT_MOBILE) ['rocky-anims', 'conversas', 'dados', 'app', 'pinball', 'minecraft', 'apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
     </script>
 </body>
 

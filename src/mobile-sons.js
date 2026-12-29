@@ -26,7 +26,7 @@
     });
     const SFX = {
         mensagem: () => { if (!msn) return tone([[880, 0, .12], [1175, .12, .2]], 'sine', .12); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = .45; s.buffer = msn; s.connect(g); g.connect(ac.destination); s.start(); },
-        toque: () => { tone([0, 1, 2, 3, 4, 5, 6, 7].map(i => [[988, 1319, 1175, 1319][i % 4], i * .13, .12]), 'square', .045); if (navigator.vibrate) navigator.vibrate([400, 200, 400]); },
+        toque: () => { tone([0, 1, 2, 3, 4, 5, 6, 7].map(i => [[988, 1319, 1175, 1319][i % 4], i * .13, .12]), 'square', .045); },
         abrir: () => tone([[1800, 0, .03], [900, .05, .05]], 'triangle', .14),
         tecla: () => tone([[1500, 0, .025]], 'triangle', .1),
         ponto: () => tone([[784, 0, .07], [1047, .06, .09]], 'square', .04),
@@ -36,6 +36,8 @@
         conquista: () => tone([[1047, 0, .15], [1568, .1, .4]], 'sine', .13)
     };
     F.sfx = name => { if (!on() || !ac || ac.state !== 'running' || document.hidden) return; try { SFX[name](); F.lastSfx = name; } catch (e) { } };
-    F.sound = v => { if (v === undefined) return on(); F.store(F.local, KEY, v ? '1' : '0'); if (v) { wake(); setTimeout(() => F.sfx('conquista'), 120); } };
+    /* arquivos de som, só se os sons estiverem ligados */
+    F.play = (src, vol) => { if (!on()) return; try { const a = new Audio(src); a.volume = vol; a.play().catch(() => { }); } catch (e) { } };
+    F.sound = v => { if (v === undefined) return on(); F.store(F.local, KEY, v ? '1' : '0'); if (v) { if (F.canBuzz && !F.vibraAsked()) F.vibra(true); wake(); setTimeout(() => F.sfx('conquista'), 120); } };
     F.soundAsked = () => F.store(F.local, KEY) !== null;
 })();
