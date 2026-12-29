@@ -13,13 +13,13 @@
         const run = () => F.need(files).then(() => { if (!dead) { el.innerHTML = ''; clean = F.XP[name](el, sub) || null; el.scrollTop = 0; const h = el.parentNode && el.parentNode.querySelector('.f-nav h1'), t = APPS[name] && APPS[name].title && APPS[name].title(sub); if (h && t) h.textContent = t; /* alguns títulos só existem depois de carregar */ } }, () => { if (!dead) { el.innerHTML = '<div class="f-wait"><p>Não deu para carregar.</p><button class="f-btn">Tentar de novo</button></div>'; el.querySelector('button').onclick = run; } });
         run(); return () => { dead = true; if (clean) clean(); el.onclick = null; };
     };
-    const xp = ['dados', 'mobile-xp'], add = (id, name, icon, color, o) => { APPS[id] = Object.assign({ name, icon, color, needsDom: true, open: lazy(id, xp) }, o || {}); };
+    const xp = ['dados', 'tocador', 'mobile-xp'], add = (id, name, icon, color, o) => { APPS[id] = Object.assign({ name, icon, color, needsDom: true, open: lazy(id, xp) }, o || {}); };
 
     add('twitter', 'Twitter', F.svg('<path d="M22 5.900c-.700.300-1.500.500-2.300.600.800-.500 1.500-1.300 1.800-2.200-.800.500-1.700.800-2.600 1a4.100 4.100 0 0 0-7 3.700A11.600 11.600 0 0 1 3.400 4.700a4.100 4.100 0 0 0 1.300 5.500c-.700 0-1.300-.200-1.900-.500 0 2 1.400 3.700 3.300 4-.600.200-1.200.200-1.900.100.500 1.600 2 2.800 3.800 2.800A8.300 8.300 0 0 1 2 18.300a11.600 11.600 0 0 0 17.900-10.300c.800-.600 1.500-1.300 2.100-2.100z"/>'), G('#7ed1f5', '#1a8fc9'));
     add('email', 'E-mail', F.svg('<path d="M2 4h20v16h-3V9l-7 5.500L5 9v11H2z"/>'), G('#f5716a', '#b3201b'));
     add('navegador', 'Navegador', F.svg('<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm5 3l-7 3-3 7 7-3zm-5 4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>'), G('#6fb7f7', '#1a5fc4'));
     add('youtube', 'YouTube', F.svg('<path fill-rule="evenodd" d="M4 5h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm6 3.500v7l6-3.500z"/>'), G('#f2635b', '#a80f0f'), { quiet: true });
-    add('musica', 'Música', F.svg('<path d="M8 4l12-2v14a3.500 3 0 1 1-2.500-2.900V7L10.500 8.200V18.500A3.500 3 0 1 1 8 15.600z"/>'), G('#ffa14a', '#d9480f'));
+    add('musica', 'Música', F.svg('<path d="M8 4l12-2v14a3.500 3 0 1 1-2.500-2.900V7L10.500 8.200V18.500A3.500 3 0 1 1 8 15.600z"/>'), G('#ffa14a', '#d9480f'), { quiet: true });
     add('fotos', 'Fotos', F.svg('<path fill-rule="evenodd" d="M2 4h20v16H2zm2 2v9.500l4.500-5 4 4.500 2.500-2.500 5 5V6zm12 1.500a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/>'), G('#8fd36b', '#2f8a2b'), { title: s => ({ rolo: 'Rolo da câmera', minhas: 'Minhas fotos', fundos: 'Papéis de parede' }[s]) });
     add('camera', 'Câmera', F.svg('<path fill-rule="evenodd" d="M8 4h8l1.500 3H22v13H2V7h4.500zm4 4.500a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/>'), G('#b9c0ca', '#4a525e'), { quiet: true });
     add('blog', 'Blog', F.svg('<path d="M4 4a16 16 0 0 1 16 16h-4A12 12 0 0 0 4 8zm0 7a9 9 0 0 1 9 9H9a5 5 0 0 0-5-5zm2.500 4.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/>'), G('#ffb04d', '#d25d00'));

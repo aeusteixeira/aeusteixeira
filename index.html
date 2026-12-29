@@ -3830,15 +3830,17 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
           <div class="wmp-sidebar-logo-txt">Windows<br>Media Player</div>
         </div>
         <div class="wmp-nav-section">
-          <div class="wmp-nav-item wmp-active" id="wmp-nav-nowplaying" onclick="wmpNavSel('nowplaying')">Now Playing
-          </div>
-          <div class="wmp-nav-item" id="wmp-nav-library" onclick="wmpNavSel('library')">Media Library</div>
-          <div class="wmp-nav-sep"></div>
           <div class="wmp-nav-label">Playlist</div>
-          <div class="wmp-nav-item sub wmp-active" id="wmp-nav-allmusic" onclick="wmpNavSel('allmusic')">Toda a Música
-          </div>
-          <div class="wmp-nav-item sub" id="wmp-nav-albums" onclick="wmpNavSel('albums')">Álbuns</div>
-          <div class="wmp-nav-item sub" id="wmp-nav-artists" onclick="wmpNavSel('artists')">Artistas</div>
+          <div class="wmp-nav-item wmp-active" id="wmp-nav-allmusic" onclick="wmpNavSel('allmusic')">Toda a Música</div>
+          <div class="wmp-nav-sep"></div>
+          <div class="wmp-nav-label">Moptop</div>
+          <div class="wmp-nav-item sub" id="wmp-nav-moptop" onclick="wmpNavSel('moptop')">Moptop</div>
+          <div class="wmp-nav-item sub" id="wmp-nav-comportar" onclick="wmpNavSel('comportar')">Como Se Comportar</div>
+          <div class="wmp-nav-item sub" id="wmp-nav-longday" onclick="wmpNavSel('longday')">Long Day</div>
+          <div class="wmp-nav-sep"></div>
+          <div class="wmp-nav-label">Pop</div>
+          <div class="wmp-nav-item sub" id="wmp-nav-onedirection" onclick="wmpNavSel('onedirection')">One Direction</div>
+          <div class="wmp-nav-item sub" id="wmp-nav-epoca" onclick="wmpNavSel('epoca')">Da época</div>
         </div>
       </div>
       <!-- Main -->
@@ -3847,6 +3849,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
           <div class="wmp-tb-btn" id="wmp-btn-shuf" onclick="wmpToggleShuffle()">🔀 Aleatório</div>
           <div class="wmp-tb-btn" id="wmp-btn-rep" onclick="wmpToggleRepeat()">🔁 Repetir</div>
         </div>
+        <div class="wmp-tela" id="wmp-tela"></div>
         <div class="wmp-col-headers">
           <div class="wmp-col-hd wmp-pl-num">#</div>
           <div class="wmp-col-hd" style="flex:3">Título</div>
@@ -3854,7 +3857,6 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
           <div class="wmp-col-hd" style="width:50px">Dur.</div>
         </div>
         <div class="wmp-playlist" id="wmp-playlist"></div>
-        <canvas id="wmp-viz" class="wmp-viz-canvas"></canvas>
       </div>
     </div>
     <!-- Transport -->
@@ -5683,7 +5685,7 @@ pause</pre>
 
     <script>
       /* o desktop so e baixado fora do celular; document.write mantem a ordem e o DOMContentLoaded */
-      if (!window.MT_MOBILE) ['rocky-anims', 'conversas', 'dados', 'app', 'pinball', 'minecraft', 'apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+      if (!window.MT_MOBILE) ['rocky-anims', 'conversas', 'dados', 'tocador', 'app', 'pinball', 'minecraft', 'apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
     </script>
 </body>
 

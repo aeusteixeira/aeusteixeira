@@ -101,16 +101,49 @@
         return () => { el.onclick = null; };
     });
 
-    /* ── Música: continua tocando ao sair do app ── */
-    const au = new Audio(); au.preload = 'none'; let cur = 0; const load = i => { cur = (i + wmpTracks.length) % wmpTracks.length; au.src = encodeURI(wmpTracks[cur].file); };
-    XP.musica = el => {
-        const t = s => (isFinite(s) ? `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}` : '0:00'); if (!au.src) load(0);
-        el.innerHTML = `<div class="f-music"><div class="f-disc" aria-hidden="true">♫</div><b></b><span></span><input type="range" min="0" max="1000" value="0" aria-label="Posição"><div class="f-times"><small>0:00</small><small>0:00</small></div><div class="f-ctl"><button data-p="-1" aria-label="Anterior">⏮</button><button data-p="0" class="f-pp"></button><button data-p="1" aria-label="Próxima">⏭</button></div><small>A música continua tocando se você sair do app.</small></div>`;
-        const $ = s => el.querySelector(s), r = $('input'), draw = () => { const k = wmpTracks[cur], m = el.querySelectorAll('.f-times small'); $('b').textContent = k.title; $('span').textContent = k.artist; $('.f-pp').textContent = au.paused ? '▶' : '❚❚'; $('.f-pp').setAttribute('aria-label', au.paused ? 'Tocar' : 'Pausar'); $('.f-disc').classList.toggle('is-on', !au.paused); m[0].textContent = t(au.currentTime); m[1].textContent = t(au.duration); if (au.duration) r.value = au.currentTime / au.duration * 1000; };
-        const ev = ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended']; ev.forEach(n => au.addEventListener(n, draw)); r.oninput = () => { if (au.duration) au.currentTime = r.value / 1000 * au.duration; };
-        $('.f-ctl').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p !== '0') { load(cur + +b.dataset.p); au.play().catch(() => { }); } else au.paused ? au.play().then(() => F.win('musica'), () => { }) : au.pause(); };
-        draw(); return () => ev.forEach(n => au.removeEventListener(n, draw));
-    };
+    /* ── Música: um iPod clássico. Girar a roda anda na lista, o botão do meio escolhe, MENU volta para os discos ── */
+    XP.musica = needNet(el => {
+        const t = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`, ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+        let alb = null, now = DISCOS[0], n = 0, sel = 0, bad = 0, drag = false, wait = 0;
+        el.innerHTML = `<div class="f-ipod"><div class="f-ips"><div class="f-ctv"></div><div class="f-cnow"><b></b><span></span><div><small>0:00</small><input type="range" min="0" max="1000" value="0" aria-label="Posição"><small></small></div></div><div class="f-clist"></div></div>
+            <div class="f-wheel"><button data-k="menu">MENU</button><button data-k="prev" aria-label="Anterior">${ic('M3 6h2.500v12H3zM13.500 6v12L6 12zM21.500 6v12L14 12z')}</button><button data-k="next" aria-label="Próxima">${ic('M18.500 6H21v12h-2.500zM10.500 6v12l7.500-6zM2.500 6v12l7.500-6z')}</button><button data-k="pp" class="f-pp">${ic('M3 5v14l10-7zM15 6h2.500v12H15zM19 6h2.500v12H19z')}</button><button data-k="ok" class="f-wok" aria-label="Escolher"></button></div></div>`;
+        const $ = s => el.querySelector(s), r = $('input'), W = $('.f-wheel'), L = $('.f-clist'), tm = el.querySelectorAll('.f-cnow small'), say = m => { $('.f-cnow span').textContent = m; };
+        const list = () => {
+            L.innerHTML = alb ? `<p>${esc(alb.nome)}</p>` + alb.faixas.map((f, i) => `<button data-i="${i}">${alb === now && i === n ? '<i>♪</i>' : `<i>${i + 1}</i>`}<b>${esc(f[0])}${f[3] ? `<small>${esc(f[3])}</small>` : ''}</b><small>${t(f[2])}</small></button>`).join('') : '<p>Discos</p>' + DISCOS.map((a, i) => `<button data-i="${i}" class="f-calb"><img src="${a.capa}" alt=""><b>${esc(a.nome)}<small>${a.ano} · ${a.faixas.length} músicas</small></b></button>`).join('');
+            mark();
+        };
+        const mark = () => { const b = L.querySelectorAll('button'); b.forEach((e, i) => e.classList.toggle('is-sel', i === sel)); const e = b[sel]; if (e) { const y = e.offsetTop - L.offsetTop; if (y < L.scrollTop + 26) L.scrollTop = y - 26; else if (y + e.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = y + e.offsetHeight - L.clientHeight; } };
+        const info = () => { $('.f-cnow b').textContent = now.faixas[n][0]; say(who()); tm[0].textContent = '0:00'; tm[1].textContent = t(now.faixas[n][2]); r.value = 0; };
+        const who = () => { const f = now.faixas[n]; return f[3] || (now.nome === now.artista ? now.nome + ', ' + now.ano : now.artista + ' · ' + now.nome); };
+        const icon = on => $('.f-pp').setAttribute('aria-label', on ? 'Pausar' : 'Tocar');
+        /* no iPhone, às vezes, o primeiro toque precisa ser no próprio vídeo */
+        const nudge = () => { clearTimeout(wait); wait = setTimeout(() => { if (!T.tocando()) say('Toque no vídeo para começar'); }, 4000); };
+        const T = tocador($('.f-ctv'), (ev, d) => {
+            if (ev === 'semrede') say('Não deu para falar com o YouTube'); else if (ev === 'erro') { clearTimeout(wait); say('Essa faixa não pode tocar aqui'); if (++bad < 3) wait = setTimeout(() => step(1), 1500); }
+            else if (ev === 'estado') { icon(d === 1 || d === 3); if (d === 1) { bad = 0; clearTimeout(wait); say(who()); F.win('musica'); } if (d === 0) step(1); }
+        });
+        const play = i => { n = i; if (alb === now) sel = i; info(); list(); T.toca(now.faixas[n][1]); nudge(); };
+        const step = d => play((n + d + now.faixas.length) % now.faixas.length);
+        const pick = i => { if (alb) { now = alb; play(i); } else { alb = DISCOS[i]; sel = alb === now ? n : 0; list(); } };
+        const key = k => {
+            if (k === 'menu') { if (alb) { sel = DISCOS.indexOf(alb); alb = null; list(); } } else if (k === 'ok') pick(sel); else if (k === 'prev') step(-1); else if (k === 'next') step(1);
+            else if (T.tocando()) T.pausa(); else { T.segue(); nudge(); }
+        };
+        /* roda: cada 24 graus anda uma linha */
+        let a0 = null, sum = 0, spun = 0; const ang = e => { const b = W.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+        W.onpointerdown = e => { a0 = e.target.closest('.f-wok') ? null : ang(e); sum = 0; spun = 0; };
+        W.onpointermove = e => {
+            if (a0 === null) return; const a = ang(e); let d = a - a0; if (d > 180) d -= 360; if (d < -180) d += 360; a0 = a; sum += d;
+            while (Math.abs(sum) >= 24) { const s = Math.sign(sum), m = L.querySelectorAll('button').length; sum -= 24 * s; spun = Date.now(); const v = Math.max(0, Math.min(m - 1, sel + s)); if (v !== sel) { sel = v; mark(); F.sfx('tecla'); } }
+        };
+        const off = () => { a0 = null; }; W.onpointerup = W.onpointercancel = off; window.addEventListener('pointerup', off);
+        el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { if (Date.now() - spun > 300) key(b.dataset.k); } else if (b.dataset.i) { sel = +b.dataset.i; pick(sel); } };
+        r.oninput = () => { drag = true; }; r.onchange = () => { drag = false; T.vai(r.value / 1000 * (T.dura() || now.faixas[n][2])); };
+        const clock = setInterval(() => { if (!T.tocando()) return; const s = T.tempo(), z = T.dura(); tm[0].textContent = t(s); if (z) { tm[1].textContent = t(z); if (!drag) r.value = s / z * 1000; } }, 500);
+        icon(false); const w = F.tocar; F.tocar = null; /* play do widget da tela inicial */
+        if (w) { alb = now = DISCOS.find(a => a.id === w[0]); play(w[1]); } else { info(); list(); T.prepara(now.faixas[0][1]); }
+        return () => { clearInterval(clock); clearTimeout(wait); window.removeEventListener('pointerup', off); T.fim(); el.onclick = null; };
+    });
 
     /* ── Fotos: o que a câmera tira aparece no rolo, só enquanto o site está aberto ── */
     const W = 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-', WP = { ascent: 'Montanha', autumn: 'Outono', azul: 'Mar', crystal: 'Cristal', follow: 'Peixes', friend: 'Amigo', home: 'Casa', radiance: 'Lua', 'red-moon-desert': 'Deserto', stonehenge: 'Stonehenge', tulips: 'Tulipas', wind: 'Dunas' };

@@ -5,7 +5,7 @@
     App novo: acrescente em APPS (aqui ou pelos arquivos abaixo, via FONE.APPS) e em GRID ou DOCK.
     O endereço vira #id. Com quiet: true, notificações esperam a pessoa sair do app.
     mobile-social.js: mensagens, notificações, conquistas. mobile-pou.js: o Pou. mobile-jogos.js: jogos. mobile-sons.js: sons.
-    mobile-central.js: central que desce do topo. mobile-apps.js: lista dos apps e pastas (código em
+    mobile-central.js: central que desce do topo. mobile-widgets.js: widgets da tela inicial. mobile-apps.js: lista dos apps e pastas (código em
     mobile-xp.js e mobile-cartas.js, com os textos de dados.js, baixados só quando um deles abre).
 ══════════════════════════════════════ */
 (function () {
@@ -316,9 +316,9 @@
     window.foneStart = function () {
         root = document.getElementById('fone');
         root.innerHTML = `<div class="f-status" role="button" tabindex="0" aria-label="Abrir a central"><span class="f-net"></span><time class="f-clock"></time><span class="f-bat" aria-hidden="true"></span></div>
-            <div class="f-stage"><div class="f-home"><nav class="f-grid" aria-label="Aplicativos">${GRID.filter(k => APPS[k]).map(icon).join('')}</nav>
+            <div class="f-stage"><div class="f-home"><div class="f-wids"></div><nav class="f-grid" aria-label="Aplicativos">${GRID.filter(k => APPS[k]).map(icon).join('')}</nav>
                 <div class="f-dockwrap"><nav class="f-dock" aria-label="Principais">${DOCK.filter(k => APPS[k]).map(icon).join('')}</nav></div></div></div>`;
-        homeEl = $('.f-home');
+        homeEl = $('.f-home'); if (F.widgets) F.widgets($('.f-wids'));
         homeEl.addEventListener('click', e => { const i = e.target.closest('[data-app]'); if (i && APPS[i.dataset.app].run) { e.preventDefault(); APPS[i.dataset.app].run(); } });
         paint(); clock(); setInterval(clock, 10000); F.initCentral(root);
         window.addEventListener('hashchange', sync); window.addEventListener('popstate', sync);
@@ -346,5 +346,5 @@
             b.textContent = n; b.setAttribute('aria-label', n + (n === 1 ? ' novidade' : ' novidades'));
         }
     };
-    ['mobile-sons', 'mobile-central', 'conversas', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+    ['mobile-sons', 'mobile-central', 'conversas', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps', 'mobile-widgets'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
 })();

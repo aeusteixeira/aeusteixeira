@@ -374,11 +374,13 @@ function closeWin(id) {
     recyclebin.push({ id, ico: meta.ico, lbl: meta.lbl, time: new Date().toLocaleTimeString() });
     updateRecycleBin();
     w.style.display = 'none';
+    if (id === 'wmp') wmpPause();
     removeTbItem(id);
     if (id === 'win-taskmgr' && tmUpdateTimer) { clearInterval(tmUpdateTimer); tmUpdateTimer = null; }
 }
 function minimizeWin(id) {
     sndMinimize();
+    if (id === 'wmp') wmpPause(); /* o vídeo não toca escondido */
     const w = document.getElementById(id);
     if (!w) return;
     let _done = false;
@@ -1138,168 +1140,77 @@ function msnNotifClick() {
 /* ══════════════════════════════════════
     WINDOWS MEDIA PLAYER
 ══════════════════════════════════════ */
-// Adicione faixas no array abaixo após colocar arquivos em src/music/
-// Formato: { file:'src/music/nome.mp3', title:'Título', artist:'Artista', dur:'3:45' }
+// As faixas ficam em src/dados.js (DISCOS) e tocam pelo player do YouTube (src/tocador.js)
+let wmpT = null, wmpIdx = -1, wmpPlaying = false, wmpShuffle = false, wmpRepeat = false, wmpAlbum = '', wmpTimer = null, wmpBad = 0;
+const wmpFmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const wmpStatus = t => { document.getElementById('wmp-status').textContent = t; };
 
-let wmpAudio = new Audio(), wmpIdx = -1, wmpPlaying = false, wmpShuffle = false, wmpRepeat = false;
-let wmpCtx = null, wmpAnalyser = null, wmpAudioSrc = null, wmpVizRaf = null;
-wmpAudio.volume = 0.7;
-
-function wmpInitAudioCtx() {
-    if (wmpCtx) return;
-    try {
-    wmpCtx = new AudioContext();
-    wmpAnalyser = wmpCtx.createAnalyser();
-    wmpAnalyser.fftSize = 128;
-    wmpAudioSrc = wmpCtx.createMediaElementSource(wmpAudio);
-    wmpAudioSrc.connect(wmpAnalyser);
-    wmpAnalyser.connect(wmpCtx.destination);
-    } catch (e) { wmpCtx = null; }
-}
-const WMP_VIZ_H = 72;
-function wmpStartViz() {
-    const cv = document.getElementById('wmp-viz');
-    if (!cv) return;
-    cv.style.display = 'block';
-    if (wmpVizRaf) cancelAnimationFrame(wmpVizRaf);
-    function draw() {
-    wmpVizRaf = requestAnimationFrame(draw);
-    const W = cv.offsetWidth || 470;
-    if (cv.width !== W) cv.width = W;
-    cv.height = WMP_VIZ_H;
-    const ctx = cv.getContext('2d'), H = WMP_VIZ_H;
-    ctx.fillStyle = '#040810'; ctx.fillRect(0, 0, W, H);
-    if (!wmpAnalyser) {
-        const n = 32, bw = W / n;
-        for (let i = 0; i < n; i++) {
-        const h = (0.2 + 0.8 * Math.abs(Math.sin(Date.now() / 400 + i * 0.5))) * (H * 0.85);
-        const g = ctx.createLinearGradient(0, H, 0, H - h);
-        g.addColorStop(0, '#1244a8'); g.addColorStop(0.6, '#2878e0'); g.addColorStop(1, '#50b8ff');
-        ctx.fillStyle = g; ctx.fillRect(i * bw + 1, H - h, bw - 2, h);
+function wmpOpenPlayer() {
+    if (wmpT) return;
+    wmpT = tocador(document.getElementById('wmp-tela'), (ev, d) => {
+        if (ev === 'pronto') wmpT.volume(+document.getElementById('wmp-vol').value);
+        else if (ev === 'semrede') { wmpStatus('Sem conexão com o YouTube'); wmpT = null; document.getElementById('wmp-tela').textContent = ''; }
+        else if (ev === 'erro') { wmpStatus('Essa faixa não pode tocar aqui'); if (++wmpBad < 3) setTimeout(wmpNext, 1500); }
+        else if (d === 0) { if (wmpRepeat) wmpPlay(); else wmpNext(); }
+        else {
+            wmpPlaying = d === 1 || d === 3; document.getElementById('wmp-playbtn').textContent = wmpPlaying ? '⏸' : '▶';
+            if (d === 1) wmpBad = 0; if (wmpIdx >= 0) wmpStatus(d === 3 ? 'Carregando…' : d === 1 ? 'Reproduzindo: ' + wmpTracks[wmpIdx].title : d === 2 ? 'Pausado' : 'Pronto');
         }
-        return;
-    }
-    const buf = new Uint8Array(wmpAnalyser.frequencyBinCount);
-    wmpAnalyser.getByteFrequencyData(buf);
-    const n = buf.length, bw = W / n;
-    for (let i = 0; i < n; i++) {
-        const h = (buf[i] / 255) * H * 0.92;
-        if (h < 1) continue;
-        const g = ctx.createLinearGradient(0, H, 0, H - h);
-        g.addColorStop(0, '#0e3888'); g.addColorStop(0.55, '#2878e0'); g.addColorStop(1, '#60c8ff');
-        ctx.fillStyle = g; ctx.fillRect(i * bw + 1, H - h, bw - 2, h);
-    }
-    }
-    draw();
+    });
+    clearInterval(wmpTimer); wmpTimer = setInterval(() => {
+        if (!wmpT || !wmpPlaying) return; const t = wmpT.tempo(), n = wmpT.dura();
+        document.getElementById('wmp-cur').textContent = wmpFmt(t); if (n) { document.getElementById('wmp-dur').textContent = wmpFmt(n); document.getElementById('wmp-seek').value = t / n * 100; }
+    }, 500);
 }
-function wmpStopViz() {
-    if (wmpVizRaf) { cancelAnimationFrame(wmpVizRaf); wmpVizRaf = null; }
-    const cv = document.getElementById('wmp-viz');
-    if (cv) cv.style.display = 'none';
-}
-
 function toggleWMP() {
     const w = document.getElementById('wmp');
-    if (w.style.display === 'none' || w.style.display === '') { openWindow('wmp'); wmpRender(); }
+    if (w.style.display === 'none' || w.style.display === '') { openWindow('wmp'); wmpRender(); wmpOpenPlayer(); if (wmpIdx < 0) wmpLoad(0); }
     else minimizeWin('wmp');
 }
 function wmpRender() {
-    const pl = document.getElementById('wmp-playlist'); if (!pl) return; pl.innerHTML = '';
-    if (!wmpTracks.length) {
-    pl.innerHTML = '<div class="wmp-empty-msg">Nenhuma faixa encontrada.<br>Adicione arquivos MP3 em <strong>src/music/</strong><br>e registre-os no array <strong>wmpTracks</strong><br>no topo do bloco JavaScript.</div>';
-    return;
-    }
+    const pl = document.getElementById('wmp-playlist'); if (!pl) return; pl.innerHTML = ''; let last = null;
     wmpTracks.forEach((t, i) => {
-    const r = document.createElement('div');
-    r.className = 'wmp-pl-row' + (i === wmpIdx ? ' wmp-playing' : '');
-    r.id = 'wmpr-' + i;
-    r.ondblclick = () => { wmpLoad(i); wmpPlay(); };
-    r.onclick = () => wmpSelRow(i);
-    r.innerHTML = `<div class="wmp-pl-cell wmp-pl-num">${i + 1}</div><div class="wmp-pl-cell" style="flex:3">${t.title}</div><div class="wmp-pl-cell" style="flex:2">${t.artist || '—'}</div><div class="wmp-pl-cell" style="width:50px">${t.dur || '—'}</div>`;
-    pl.appendChild(r);
+        if (wmpAlbum && t.album.id !== wmpAlbum) return;
+        if (t.album !== last) { last = t.album; const h = document.createElement('div'); h.className = 'wmp-pl-album'; h.innerHTML = `<img src="${last.capa}" alt=""><b>${last.nome}</b><span>${last.artista}, ${last.ano}</span>`; pl.appendChild(h); }
+        const r = document.createElement('div'); r.className = 'wmp-pl-row' + (i === wmpIdx ? ' wmp-playing' : ''); r.id = 'wmpr-' + i;
+        r.ondblclick = () => wmpLoad(i, true); r.onclick = () => wmpSelRow(i);
+        r.innerHTML = `<div class="wmp-pl-cell wmp-pl-num">${t.album.faixas.findIndex(f => f[1] === t.yt) + 1}</div><div class="wmp-pl-cell" style="flex:3">${t.title}</div><div class="wmp-pl-cell" style="flex:2">${t.artist}</div><div class="wmp-pl-cell" style="width:50px">${wmpFmt(t.secs)}</div>`;
+        pl.appendChild(r);
     });
 }
 function wmpSelRow(i) {
     document.querySelectorAll('.wmp-pl-row').forEach(r => r.classList.remove('wmp-selected'));
     const r = document.getElementById('wmpr-' + i); if (r) r.classList.add('wmp-selected');
 }
-function wmpLoad(i) {
+/* go: já sai tocando */
+function wmpLoad(i, go) {
     if (i < 0 || i >= wmpTracks.length) return;
-    wmpIdx = i; const t = wmpTracks[i];
-    wmpAudio.src = t.file; wmpAudio.load();
-    document.getElementById('wmp-now').textContent = t.title + (t.artist ? ' — ' + t.artist : '');
+    wmpIdx = i; const t = wmpTracks[i]; if (wmpT) wmpT[go ? 'toca' : 'prepara'](t.yt);
+    document.getElementById('wmp-now').textContent = t.title + ' — ' + t.artist;
     document.getElementById('wmp-title-txt').textContent = t.title + ' — Windows Media Player';
-    document.getElementById('wmp-cur').textContent = '0:00';
-    document.getElementById('wmp-dur').textContent = t.dur || '0:00';
-    document.getElementById('wmp-seek').value = 0;
-    document.getElementById('wmp-status').textContent = 'Carregando…';
-    document.querySelectorAll('.wmp-pl-row').forEach((r, j) => { r.classList.toggle('wmp-playing', j === i); r.classList.remove('wmp-selected'); });
+    document.getElementById('wmp-cur').textContent = '0:00'; document.getElementById('wmp-dur').textContent = wmpFmt(t.secs); document.getElementById('wmp-seek').value = 0;
+    document.querySelectorAll('.wmp-pl-row').forEach(r => { r.classList.toggle('wmp-playing', r.id === 'wmpr-' + i); r.classList.remove('wmp-selected'); });
 }
-function wmpPlay() {
-    if (!wmpTracks.length) return;
-    if (wmpIdx < 0) wmpLoad(0);
-    wmpInitAudioCtx();
-    if (wmpCtx && wmpCtx.state === 'suspended') wmpCtx.resume();
-    wmpAudio.play().then(() => {
-    wmpPlaying = true;
-    document.getElementById('wmp-playbtn').textContent = '⏸';
-    document.getElementById('wmp-status').textContent = 'A reproduzir: ' + wmpTracks[wmpIdx].title;
-    wmpStartViz();
-    }).catch(e => document.getElementById('wmp-status').textContent = 'Erro: ' + e.message);
+function wmpPlay() { wmpOpenPlayer(); if (wmpIdx < 0) wmpLoad(0); if (wmpT) wmpT.segue(); }
+function wmpPause() { if (wmpT) wmpT.pausa(); }
+function wmpTogglePlay() { if (wmpPlaying) wmpPause(); else wmpPlay(); }
+function wmpStop() { wmpPause(); if (wmpT) wmpT.vai(0); document.getElementById('wmp-seek').value = 0; document.getElementById('wmp-cur').textContent = '0:00'; }
+function wmpStep(d) {
+    const l = wmpTracks.map((t, i) => i).filter(i => !wmpAlbum || wmpTracks[i].album.id === wmpAlbum), k = l.indexOf(wmpIdx);
+    wmpLoad(wmpShuffle ? l[Math.floor(Math.random() * l.length)] : l[k < 0 ? 0 : (k + d + l.length) % l.length], true);
 }
-function wmpPause() {
-    wmpAudio.pause(); wmpPlaying = false;
-    document.getElementById('wmp-playbtn').textContent = '▶';
-    document.getElementById('wmp-status').textContent = 'Pausado';
-    wmpStopViz();
-}
-function wmpTogglePlay() { if (wmpTracks.length === 0) return; if (wmpPlaying) wmpPause(); else wmpPlay(); }
-function wmpStop() {
-    wmpAudio.pause(); wmpAudio.currentTime = 0; wmpPlaying = false;
-    document.getElementById('wmp-playbtn').textContent = '▶';
-    document.getElementById('wmp-seek').value = 0;
-    document.getElementById('wmp-cur').textContent = '0:00';
-    document.getElementById('wmp-status').textContent = 'Parado';
-    wmpStopViz();
-}
-function wmpPrev() {
-    if (!wmpTracks.length) return;
-    const i = wmpShuffle ? Math.floor(Math.random() * wmpTracks.length) : (wmpIdx - 1 + wmpTracks.length) % wmpTracks.length;
-    wmpLoad(i); if (wmpPlaying) wmpPlay();
-}
-function wmpNext() {
-    if (!wmpTracks.length) return;
-    const i = wmpShuffle ? Math.floor(Math.random() * wmpTracks.length) : (wmpIdx + 1) % wmpTracks.length;
-    wmpLoad(i); if (wmpPlaying) wmpPlay();
-}
-function wmpRew() { wmpAudio.currentTime = Math.max(0, wmpAudio.currentTime - 10); }
-function wmpFwd() { if (wmpAudio.duration) wmpAudio.currentTime = Math.min(wmpAudio.duration, wmpAudio.currentTime + 10); }
-function wmpOnSeek(v) { if (wmpAudio.duration) wmpAudio.currentTime = (v / 100) * wmpAudio.duration; }
-function wmpSetVol(v) { wmpAudio.volume = v / 100; }
+function wmpPrev() { wmpStep(-1); }
+function wmpNext() { wmpStep(1); }
+function wmpRew() { if (wmpT) wmpT.vai(Math.max(0, wmpT.tempo() - 10)); }
+function wmpFwd() { if (wmpT) wmpT.vai(wmpT.tempo() + 10); }
+function wmpOnSeek(v) { if (wmpT) wmpT.vai(v / 100 * wmpT.dura()); }
+function wmpSetVol(v) { if (wmpT) wmpT.volume(+v); }
 function wmpToggleShuffle() { wmpShuffle = !wmpShuffle; document.getElementById('wmp-btn-shuf').classList.toggle('wmp-on', wmpShuffle); }
-function wmpToggleRepeat() { wmpRepeat = !wmpRepeat; wmpAudio.loop = wmpRepeat; document.getElementById('wmp-btn-rep').classList.toggle('wmp-on', wmpRepeat); }
+function wmpToggleRepeat() { wmpRepeat = !wmpRepeat; document.getElementById('wmp-btn-rep').classList.toggle('wmp-on', wmpRepeat); }
 function wmpNavSel(s) {
-    document.querySelectorAll('.wmp-nav-item').forEach(el => el.classList.remove('wmp-active'));
-    const el = document.getElementById('wmp-nav-' + s); if (el) el.classList.add('wmp-active');
+    document.querySelectorAll('.wmp-nav-item').forEach(el => el.classList.toggle('wmp-active', el.id === 'wmp-nav-' + s));
+    wmpAlbum = DISCOS.some(a => a.id === s) ? s : ''; wmpRender();
 }
-wmpAudio.addEventListener('timeupdate', () => {
-    if (!wmpAudio.duration) return;
-    const p = (wmpAudio.currentTime / wmpAudio.duration) * 100;
-    document.getElementById('wmp-seek').value = p;
-    const m = Math.floor(wmpAudio.currentTime / 60), s = Math.floor(wmpAudio.currentTime % 60);
-    document.getElementById('wmp-cur').textContent = `${m}:${String(s).padStart(2, '0')}`;
-});
-wmpAudio.addEventListener('loadedmetadata', () => {
-    const m = Math.floor(wmpAudio.duration / 60), s = Math.floor(wmpAudio.duration % 60);
-    document.getElementById('wmp-dur').textContent = `${m}:${String(s).padStart(2, '0')}`;
-    document.getElementById('wmp-status').textContent = 'Pronto';
-});
-wmpAudio.addEventListener('ended', () => {
-    if (!wmpRepeat) {
-    if (wmpIdx < wmpTracks.length - 1) wmpNext();
-    else { wmpPlaying = false; document.getElementById('wmp-playbtn').textContent = '▶'; document.getElementById('wmp-status').textContent = 'Fim da playlist'; }
-    }
-});
 
 /* ══════════════════════════════════════
     CAMPO MINADO

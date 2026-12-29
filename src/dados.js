@@ -4,9 +4,80 @@
 ══════════════════════════════════════ */
 
 /* ── música ── */
-const wmpTracks = [
-    { file: 'src/music/Moptop - O Rock Acabou.mp3', title: 'O Rock Acabou', artist: 'Moptop', dur: '' },
+/* ── Música: discos com vídeos dos canais oficiais (YouTube). Faixa: [título, id do vídeo, segundos, artista se for outro] ── */
+const DISCOS = [
+    { id: 'moptop', nome: 'Moptop', artista: 'Moptop', ano: 2006, capa: 'https://i.ytimg.com/vi/C6hoND0RUaQ/mqdefault.jpg', faixas: [
+        ["Uma Chance", "C6hoND0RUaQ", 240],
+        ["Paris", "RhXKOJhe7NI", 228],
+        ["O Rock Acabou", "ECCJqVtWGNc", 215],
+        ["Ninguém Pra Te Esquecer", "wNIToAzSrnM", 214],
+        ["Bem Melhor", "HYwR-3HQliM", 179],
+        ["Moonrock", "-Oaizk6jFAk", 235],
+        ["Sempre Igual", "edQ3XUrVLmc", 171],
+        ["Tão Certo", "4C1vhA3QgSM", 225],
+        ["Melhor Nem Vir", "Wy8If3cSe9A", 188],
+        ["Lugar Qualquer", "vW_JnbB7xqY", 223],
+        ["Seja Até O Fim", "TmSq0IPBZ6M", 213],
+        ["Leve Demais", "Ynst7bJBKQU", 209]
+    ] },
+    { id: 'comportar', nome: 'Como Se Comportar', artista: 'Moptop', ano: 2008, capa: 'https://i.ytimg.com/vi/Byrwx0l2Etc/mqdefault.jpg', faixas: [
+        ["Aonde Quer Chegar?", "u4ZSCx1fM8M", 170],
+        ["Contramão", "Byrwx0l2Etc", 239],
+        ["Como Se Comportar", "kTvk1xTv3e0", 192],
+        ["Desapego", "63AJEizb4a0", 245],
+        ["Eu Avisei", "LHqhpCdkgCA", 203],
+        ["Bom Par", "3cB0JO5Q7dM", 210],
+        ["Malcuidado", "nbMOT4Ud2l8", 197],
+        ["Beijo De Filme", "9d4-FfW7KPA", 253],
+        ["Adeus", "TykcsXiguHA", 218],
+        ["2046", "LRsjtLZF0t8", 197],
+        ["História Pra Contar", "oiHDVp6u2B8", 190],
+        ["Bonanza", "br9ZjnWneQE", 256]
+    ] },
+    { id: 'longday', nome: 'Long Day', artista: 'Moptop', ano: 2025, capa: 'https://i.ytimg.com/vi/bFyTahURtpY/mqdefault.jpg', faixas: [
+        ["Last Time", "hkstpGOQGhw", 245],
+        ["Ghosts", "5ZoBAUKWRAU", 247],
+        ["Long Day", "bFyTahURtpY", 169],
+        ["On Your Side", "SBTS0qRh_Eo", 204],
+        ["Fear", "EH8PW3oN608", 312],
+        ["Falling", "f86vzU0ylJY", 219],
+        ["Running", "ZEzNVIeFWM0", 243],
+        ["Tightrope", "NJEY061-lkY", 275],
+        ["Glow", "ta4oHJj2lV4", 265],
+        ["One in a Million", "ExjQW0--JrE", 299]
+    ] },
+    { id: 'onedirection', nome: 'One Direction', artista: 'One Direction', ano: '2011 a 2015', capa: 'https://i.ytimg.com/vi/QJO3ROT-A4E/mqdefault.jpg', faixas: [
+        ["What Makes You Beautiful", "QJO3ROT-A4E", 207],
+        ["One Thing", "Y1xs_xPb46M", 198],
+        ["Live While We're Young", "AbPED9bisSc", 198],
+        ["Little Things", "xGPeNN9S0Fg", 218],
+        ["Kiss You", "T4cdfRohhcg", 190],
+        ["Best Song Ever", "o_v9MY_FMcw", 373],
+        ["Story of My Life", "W-TE_Ys4iwM", 248],
+        ["Midnight Memories", "bkx9kCdaaMg", 201],
+        ["You & I", "_kqQDCxRCzM", 245],
+        ["Steal My Girl", "UpsKGvPjAgw", 319],
+        ["Night Changes", "syFZfO_wfMQ", 241],
+        ["Drag Me Down", "Jwgf3wmiA04", 192],
+        ["Perfect", "Ho32Oh6b4jc", 229],
+        ["History", "yjmp8CoZBIo", 196]
+    ] },
+    { id: 'epoca', nome: 'Da época', artista: 'Vários', ano: '2008 a 2014', capa: 'https://i.ytimg.com/vi/fWNaR-rxAic/mqdefault.jpg', faixas: [
+        ["Baby", "kffacxfA7G4", 220, "Justin Bieber"],
+        ["S.O.S.", "EbBGkqll8lI", 155, "Jonas Brothers"],
+        ["Give Your Heart a Break", "1zfzka5VwRc", 216, "Demi Lovato"],
+        ["Glad You Came", "2ggzxInyzVE", 203, "The Wanted"],
+        ["Wings", "cOQDsmEqVt8", 220, "Little Mix"],
+        ["She Looks So Perfect", "X2BYmmTI04I", 219, "5 Seconds of Summer"],
+        ["Call Me Maybe", "fWNaR-rxAic", 200, "Carly Rae Jepsen"],
+        ["Boyfriend", "jUOdO5dqPeU", 222, "Big Time Rush"],
+        ["Love You Like a Love Song", "EgT_us6AsDg", 221, "Selena Gomez"],
+        ["Party in the U.S.A.", "M11SvDtPBhA", 208, "Miley Cyrus"],
+        ["Recomeçar", "8C5NTA7Y6tg", 203, "Restart"],
+        ["Garota Radical", "SjU4u6C-eaA", 191, "Cine"]
+    ] }
 ];
+const wmpTracks = DISCOS.flatMap(a => a.faixas.map(f => ({ title: f[0], yt: f[1], secs: f[2], artist: f[3] || a.artista, album: a })));
 
 /* ── processos ── */
 const tmProcesses = [
