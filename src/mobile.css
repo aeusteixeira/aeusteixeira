@@ -1,0 +1,91 @@
+/* ═══ POCKET PC — versão de celular (ver src/mobile.js) ═══ */
+#pda { display: none; }
+html.is-pda body > :not(#pda) { display: none !important; } /* desktop, widgets, avisos */
+html.is-pda #pda {
+    display: flex; flex-direction: column; position: fixed; inset: 0; height: 100vh; height: 100dvh;
+    background: #fff; color: #1b1b1b; font: 16px/1.5 Tahoma, Verdana, 'Segoe UI', sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+#pda button, #pda a { font: inherit; color: inherit; -webkit-tap-highlight-color: rgba(49, 106, 197, .25); }
+#pda button { background: none; border: 0; cursor: pointer; }
+#pda :focus-visible { outline: 2px dotted #e07800; outline-offset: -3px; }
+
+/* barra de cima */
+.pda-top, .pda-soft {
+    flex: none; display: flex; align-items: center; color: #fff;
+    background: linear-gradient(180deg, #5a94ea 0%, #2a62c8 12%, #1c4cab 88%, #123680 100%);
+}
+#pda .pda-start { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; color: #fff; font-weight: bold; min-width: 0; flex: 1; text-align: left; }
+.pda-start img { width: 22px; height: 22px; flex: none; }
+.pda-start span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pda-tray { display: flex; align-items: center; gap: 10px; padding-right: 14px; font-weight: bold; }
+.pda-signal { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.pda-signal i { width: 3px; background: #fff; }
+.pda-signal i:nth-child(1) { height: 4px; } .pda-signal i:nth-child(2) { height: 7px; }
+.pda-signal i:nth-child(3) { height: 10px; } .pda-signal i:nth-child(4) { height: 14px; }
+
+/* menu Iniciar */
+.pda-menu {
+    position: absolute; z-index: 3; top: 48px; left: 0; width: min(290px, 86vw); max-height: calc(100% - 96px); overflow-y: auto;
+    background: #fff; border: 1px solid #123680; box-shadow: 3px 3px 8px rgba(0, 0, 0, .45);
+}
+.pda-menu[hidden], .pda-shade[hidden] { display: none; }
+.pda-shade { position: absolute; inset: 0; z-index: 2; }
+#pda .pda-menu a, #pda .pda-menu button {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; text-align: left; text-decoration: none;
+}
+.pda-menu img { width: 24px; height: 24px; }
+.pda-menu [aria-current] { background: #dbe7fb; font-weight: bold; }
+.pda-menu a:active, .pda-menu button:active { background: #316ac5; color: #fff !important; }
+.pda-menu hr { border: 0; border-top: 1px solid #b9c6dd; }
+
+/* miolo */
+.pda-view { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; outline: none; }
+.pda-in { max-width: 620px; margin: 0 auto; padding: 16px 16px 28px; }
+
+/* tela Hoje */
+.pda-view.is-hoje { background: #6ea1e6 url('img/wallpapper-mobile.webp') center bottom / cover; }
+.is-hoje .pda-in { padding: 0; }
+.pda-date { padding: 12px 16px; font-weight: bold; color: #fff; text-shadow: 0 1px 3px #0b2c66, 0 0 2px #0b2c66; }
+.pda-date::first-letter { text-transform: uppercase; }
+.pda-owner { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: rgba(255, 255, 255, .92); border-block: 1px solid #7f9fd3; }
+.pda-owner img { width: 84px; height: 84px; border: 2px solid #fff; outline: 1px solid #7f9fd3; flex: none; }
+.pda-owner h1 { font-size: 20px; line-height: 1.2; color: #123680; }
+.pda-owner p { font-size: 15px; line-height: 1.4; margin-top: 4px; }
+#pda .pda-row {
+    display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 9px 16px; text-decoration: none;
+    background: rgba(255, 255, 255, .86); border-bottom: 1px solid #a9bfe3;
+}
+.pda-row:active { background: #cfe0fb !important; }
+.pda-row > img { width: 32px; height: 32px; flex: none; }
+.pda-row b { display: block; color: #123680; line-height: 1.3; }
+.pda-row small { display: block; font-size: 14px; line-height: 1.35; color: #3c4658; overflow-wrap: anywhere; }
+
+/* telas internas */
+#pda h2 { font-size: 20px; line-height: 1.25; color: #123680; padding-bottom: 6px; margin-bottom: 12px; border-bottom: 2px solid #e07800; }
+#pda h3 { font-size: 16px; color: #123680; margin: 24px 0 8px; padding-bottom: 3px; border-bottom: 1px solid #b9c6dd; }
+.pda-in > p { margin-bottom: 12px; }
+.pda-quote { padding: 10px 14px; background: #ffffe1; border: 1px solid #d8cf8c; font-style: italic; }
+.pda-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.pda-tags li { padding: 2px 9px; font-size: 14px; background: #ece9d8; border: 1px solid #aca899; }
+.pda-item { padding: 12px 0; border-bottom: 1px solid #d5dced; }
+.pda-item b { display: block; line-height: 1.3; }
+.pda-item small { display: block; font-size: 14px; color: #505b70; }
+.pda-item p { font-size: 15px; margin-top: 4px; }
+.pda-item.is-main { padding: 14px; background: #eef4ff; border: 1px solid #7f9fd3; }
+.pda-item ul { margin: 8px 0 0 20px; font-size: 15px; }
+#pda .pda-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 12px; padding: 0 20px; text-decoration: none;
+    color: #111; background: linear-gradient(180deg, #fff, #ece9d8 85%, #d6d0bd); border: 1px solid #123680; border-radius: 3px;
+}
+#pda .pda-btn:active { background: #d6d0bd; }
+.pda-list { margin: 0 -16px; border-top: 1px solid #a9bfe3; }
+
+/* teclas de baixo */
+.pda-soft { padding-bottom: env(safe-area-inset-bottom); }
+#pda .pda-soft > * { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; color: #fff; font-weight: bold; text-decoration: none; }
+.pda-soft > * + * { border-left: 1px solid rgba(255, 255, 255, .35) !important; }
+.pda-soft > :active { background: rgba(255, 255, 255, .2) !important; }
+
+/* volta do desktop forçado no celular */
+#pda-back { position: fixed; z-index: 99999; left: 50%; bottom: 44px; transform: translateX(-50%); padding: 12px 22px; font: bold 18px Tahoma, sans-serif; color: #fff; background: #1c4cab; border: 2px solid #fff; border-radius: 6px; }

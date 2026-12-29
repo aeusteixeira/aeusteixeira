@@ -126,6 +126,8 @@
 
   <link rel="stylesheet" href="src/app.css">
   <link rel="stylesheet" href="src/luna.css">
+  <link rel="stylesheet" href="src/mobile.css">
+  <script src="src/mobile.js"></script>
 
   <!-- ============================================================
        GOOGLE ANALYTICS
@@ -141,21 +143,14 @@
 
 <body>
 
-  <!-- MOBILE WARNING -->
-  <div id="mobile-warn">
-    <div class="mw-icon">🖥️</div>
-    <div class="mw-title">Esse site foi feito pro computador</div>
-    <div class="mw-text">A experiência completa funciona melhor em uma tela maior. Mas se quiser continuar, vire o
-      celular na horizontal.</div>
-    <div class="mw-rotate">📱</div>
-    <button class="mw-btn" onclick="document.getElementById('mobile-warn').style.display='none'">Continuar mesmo
-      assim</button>
-  </div>
+  <!-- CELULAR: Pocket PC (src/mobile.js) -->
+  <div id="pda"></div>
+  <script>if (window.MT_MOBILE) pdaStart();</script>
 
   <!-- POST (BIOS) -->
   <div id="post">
     <div class="post-ami">
-      <img src="src/img/system/American_Megatrends_logo.svg" alt="American Megatrends" class="post-ami-logo">
+      <img loading="lazy" src="src/img/system/American_Megatrends_logo.svg" alt="American Megatrends" class="post-ami-logo">
       <div class="post-dim">www.ami.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Copyright (C) 2017 American
         Megatrends, Inc.</div>
     </div>
@@ -169,14 +164,14 @@
     <div class="wc-body">
       <div class="wc-glow"></div>
       <div class="wc-left">
-        <img src="src/img/xp-full-logo.png" alt="Windows XP" class="wc-logo">
+        <img loading="lazy" src="src/img/xp-full-logo.png" alt="Windows XP" class="wc-logo">
         <div class="wc-msg">Para começar, clique no seu nome de usuário</div>
       </div>
       <div class="wc-divider"></div>
       <div class="wc-right">
         <div class="wc-user" id="wc-user-btn"
           onclick="sndClick();document.getElementById('welcome').style.display='none';enterDesktop();">
-          <div class="wc-avatar"><img src="src/img/matheus.jpg" alt="Matheus Teixeira"></div>
+          <div class="wc-avatar"><img loading="lazy" src="src/img/matheus.jpg" alt="Matheus Teixeira"></div>
           <div class="wc-user-info">
             <div class="wc-name">Matheus Teixeira</div>
           </div>
@@ -184,7 +179,7 @@
       </div>
     </div>
     <div class="wc-bar-bottom">
-      <div class="wc-shutdown" onclick="doShutdown()"><img src="src/img/system/desligar.ico" alt="Desligar"
+      <div class="wc-shutdown" onclick="doShutdown()"><img loading="lazy" src="src/img/system/desligar.ico" alt="Desligar"
           class="wc-sd-ico"> Desligar computador</div>
       <div class="wc-bottom-hint">Depois de fazer logon, você pode adicionar ou alterar contas.<br>Basta ir ao Painel de
         controle e clicar em Contas de usuário.</div>
@@ -196,40 +191,40 @@
 
     <div class="desktop-icons">
       <div class="d-icon" data-tip="Google Chrome" ondblclick="openWindow('win-about')">
-        <div class="d-icon-img"><img src="src/img/system/chrome-icon.png" alt="Chrome" style="width:32px;height:32px;">
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/chrome-icon.png" alt="Chrome" style="width:32px;height:32px;">
         </div>
         <div class="d-icon-lbl">Google Chrome</div>
       </div>
       <div class="d-icon" data-tip="Currículo — WordPad" ondblclick="openWindow('win-cv')">
-        <div class="d-icon-img"><img src="src/img/system/wordpad.webp" alt="CV" style="width:32px;height:32px;"></div>
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/wordpad.webp" alt="CV" style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">Curriculo.rtf</div>
       </div>
       <div class="d-icon" data-tip="Windows Media Player" ondblclick="toggleWMP()">
-        <div class="d-icon-img"><img src="src/img/system/media-player-icon.png" alt="WMP"
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/media-player-icon.png" alt="WMP"
             style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">Media Player</div>
       </div>
       <div class="d-icon" data-tip="Lixeira" ondblclick="openWindow('win-recycle')">
-        <div class="d-icon-img" id="recycle-ico"><img src="src/img/system/lixeira-icon.webp" alt="Lixeira"
+        <div class="d-icon-img" id="recycle-ico"><img loading="lazy" src="src/img/system/lixeira-icon.webp" alt="Lixeira"
             style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">Lixeira</div>
       </div>
       <div class="d-icon" data-tip="error.exe" ondblclick="openErrorExe()">
-        <div class="d-icon-img"><img src="src/img/system/error.png" alt="error.exe" style="width:32px;height:32px;"></div>
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/error.png" alt="error.exe" style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">error.exe</div>
       </div>
       <div class="d-icon" data-tip="Sobre o Matheus" ondblclick="openWindow('win-sobre-matheus')">
-        <div class="d-icon-img"><img src="src/img/system/bloco-de-notas-icon.png" alt="Notepad"
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png" alt="Notepad"
             style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">sobre_o_matheus.txt</div>
       </div>
       <div class="d-icon" data-tip="NÃO ABRA ISSO" ondblclick="runVirusBat()">
-        <div class="d-icon-img"><img src="src/img/system/file-bat.ico" alt="virus.bat" style="width:32px;height:32px;">
+        <div class="d-icon-img"><img loading="lazy" src="src/img/system/file-bat.ico" alt="virus.bat" style="width:32px;height:32px;">
         </div>
         <div class="d-icon-lbl">virus.bat</div>
       </div>
       <div class="d-icon" data-tip="Minecraft — Windows Edition" ondblclick="openWindow('win-minecraft')">
-        <div class="d-icon-img"><img src="src/img/minecfrat.webp" alt="Minecraft" style="width:32px;height:32px;"></div>
+        <div class="d-icon-img"><img loading="lazy" src="src/img/minecfrat.webp" alt="Minecraft" style="width:32px;height:32px;"></div>
         <div class="d-icon-lbl">Minecraft.exe</div>
       </div>
     </div>
@@ -237,7 +232,7 @@
     <!-- WINDOW: CHROME -->
     <div class="xp-win" id="win-about" style="width:800px;height:560px;top:30px;left:80px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-about')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/chrome-icon.png" alt=""
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/chrome-icon.png" alt=""
             style="width:16px;height:16px;vertical-align:middle;"></span>
         <span class="xp-titlebar-txt" id="chrome-title-txt">Matheus Teixeira — Google Chrome</span>
         <div class="xp-wbtns">
@@ -274,17 +269,17 @@
           <span class="chrome-tab-x" onclick="event.stopPropagation();closeTab(4)">✕</span>
         </div>
         <div class="chrome-tab" id="ctab-5" onclick="chromeTab(5)">
-          <span class="chrome-tab-fav"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Orkut_Logo_2.png" style="height:12px"></span>
+          <span class="chrome-tab-fav"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Orkut_Logo_2.png" style="height:12px"></span>
           <span class="chrome-tab-lbl">Orkut - Matheus Teixeira</span>
           <span class="chrome-tab-x" onclick="event.stopPropagation();closeTab(5)">✕</span>
         </div>
         <div class="chrome-tab" id="ctab-6" onclick="chromeTab(6)">
-          <span class="chrome-tab-fav"><img src="https://www.youtube.com/s/desktop/95ad1c51/img/favicon.ico" style="width:12px;height:12px;"></span>
+          <span class="chrome-tab-fav"><img loading="lazy" src="https://www.youtube.com/s/desktop/95ad1c51/img/favicon.ico" style="width:12px;height:12px;"></span>
           <span class="chrome-tab-lbl">Viniccius13 — YouTube</span>
           <span class="chrome-tab-x" onclick="event.stopPropagation();closeTab(6)">✕</span>
         </div>
         <div class="chrome-tab" id="ctab-7" onclick="chromeTab(7)">
-          <span class="chrome-tab-fav"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" style="width:12px;height:12px;vertical-align:middle;"></span>
+          <span class="chrome-tab-fav"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" style="width:12px;height:12px;vertical-align:middle;"></span>
           <span class="chrome-tab-lbl">Matheus (@Matheus__1D) on Twitter</span>
           <span class="chrome-tab-x" onclick="event.stopPropagation();closeTab(7)">✕</span>
         </div>
@@ -343,25 +338,25 @@
       <!-- Chrome Bookmarks Bar -->
       <div class="chrome-bookmarks">
         <span class="chrome-bm"
-          onclick="sndClick();showNotif('🌐 iCarly','iCarly.com — o site que mudou tudo. Foi aqui que eu decidi: quero fazer sites.')"><img
+          onclick="sndClick();showNotif('🌐 iCarly','iCarly.com — o site que mudou tudo. Foi aqui que eu decidi: quero fazer sites.')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">iCarly.com</span>
         <span class="chrome-bm"
-          onclick="sndClick();showNotif('🎸 One Direction','onedirectionmusic.com — meu blog da banda. Um dos maiores do Brasil na época!')"><img
+          onclick="sndClick();showNotif('🎸 One Direction','onedirectionmusic.com — meu blog da banda. Um dos maiores do Brasil na época!')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">1D Blog</span>
         <span class="chrome-bm"
-          onclick="sndClick();showNotif('🔧 Mestre Oficina','mestreoficina.com.br — meu SaaS pra gestão de oficinas mecânicas')"><img
+          onclick="sndClick();showNotif('🔧 Mestre Oficina','mestreoficina.com.br — meu SaaS pra gestão de oficinas mecânicas')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">Mestre Oficina</span>
         <span class="chrome-bm"
-          onclick="sndClick();showNotif('📖 PHP','Apostila de PHP e MySQL — o livro que minha mãe me deu. Mudou minha vida.')"><img
+          onclick="sndClick();showNotif('📖 PHP','Apostila de PHP e MySQL — o livro que minha mãe me deu. Mudou minha vida.')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">Apostila PHP</span>
-        <span class="chrome-bm" onclick="sndClick();showNotif('💼 LinkedIn','linkedin.com/in/aeusteixeira')"><img
+        <span class="chrome-bm" onclick="sndClick();window.open('https://linkedin.com/in/aeusteixeira','_blank','noopener')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">LinkedIn</span>
-        <span class="chrome-bm" onclick="sndClick();window.open('site.html','_blank')"><img
+        <span class="chrome-bm" onclick="sndClick();chromeNavigate('matheusteixeira.com.br');gtaNav('inicio')"><img loading="lazy"
             src="src/img/system/estrela-favorito.ico"
             style="width:12px;height:12px;vertical-align:middle;margin-right:2px;">🌐 Site Institucional</span>
       </div>
@@ -423,7 +418,7 @@
               <!-- LEFT SIDEBAR -->
               <div class="gta-left">
                 <div class="gta-photo-box">
-                  <img src="src/img/matheus.jpg" alt="Matheus Teixeira — Desenvolvedor">
+                  <img loading="lazy" src="src/img/matheus.jpg" alt="Matheus Teixeira — Desenvolvedor">
                   <div class="gta-photo-cap">Matheus Teixeira<br><i>Dev em ação!</i><br>📷 Clique para ampliar!</div>
                 </div>
 
@@ -516,8 +511,8 @@
                   <div class="gta-xp-row">
                     <div class="gta-xp-ico">🔧</div>
                     <div>
-                      <div class="gta-xp-co">MESTRE OFICINA — Fundador &amp; Desenvolvedor</div>
-                      <div class="gta-xp-role">Dez 2025 – Presente &nbsp;·&nbsp; SaaS para Oficinas Mecânicas</div>
+                      <div class="gta-xp-co">MESTRE OFICINA — Fundador &amp; CTO</div>
+                      <div class="gta-xp-role">Out 2025 – Presente &nbsp;·&nbsp; SaaS para Oficinas Mecânicas</div>
                       <div class="gta-xp-desc">SaaS desenvolvido do zero para gestão de oficinas mecânicas. Arquitetura,
                         banco de dados, integração com API do WhatsApp, emissão de NF-e em 945+ municípios, automações
                         com n8n, filas assíncronas e pipeline CI/CD com testes automatizados.</div>
@@ -637,48 +632,6 @@
                       <div class="gta-xp-desc">Sistema de gestao desenvolvido durante a BPO Innova para controle de
                         clientes, contratos, SLAs e demandas operacionais do BPO. Integrado aos robos do Orquestrador.
                       </div>
-                    </div>
-                  </div>
-                  <div class="gta-section-hd">🛠️ FERRAMENTAS ONLINE</div>
-                  <div class="gta-xp-row" style="cursor:pointer;"
-                    onclick="window.open('https://conversor-img.matheusteixeira.com.br','_blank')">
-                    <div class="gta-xp-ico">🖼️</div>
-                    <div>
-                      <div class="gta-xp-co">Conversor de Imagens</div>
-                      <div class="gta-xp-role">Ferramenta web &nbsp;·&nbsp; conversor-img.matheusteixeira.com.br</div>
-                      <div class="gta-xp-desc">Converte imagens entre formatos direto no navegador, sem upload para
-                        servidor. Rapido, simples e privado.</div>
-                    </div>
-                  </div>
-                  <div class="gta-xp-row" style="cursor:pointer;"
-                    onclick="window.open('https://wpp-editor.matheusteixeira.com.br','_blank')">
-                    <div class="gta-xp-ico">💬</div>
-                    <div>
-                      <div class="gta-xp-co">Editor de Mensagens WhatsApp</div>
-                      <div class="gta-xp-role">Ferramenta web &nbsp;·&nbsp; wpp-editor.matheusteixeira.com.br</div>
-                      <div class="gta-xp-desc">Editor visual para formatar mensagens com negrito, italico e outros
-                        recursos do WhatsApp antes de enviar.</div>
-                    </div>
-                  </div>
-                  <div class="gta-xp-row" style="cursor:pointer;"
-                    onclick="window.open('https://conversor-txt.matheusteixeira.com.br','_blank')">
-                    <div class="gta-xp-ico">📄</div>
-                    <div>
-                      <div class="gta-xp-co">Conversor de Texto</div>
-                      <div class="gta-xp-role">Ferramenta web &nbsp;·&nbsp; conversor-txt.matheusteixeira.com.br</div>
-                      <div class="gta-xp-desc">Transforma texto entre maiusculas, minusculas, snake_case, camelCase e
-                        outros formatos com um clique.</div>
-                    </div>
-                  </div>
-                  <div class="gta-xp-row" style="cursor:pointer;"
-                    onclick="window.open('https://conversor-unidades.matheusteixeira.com.br','_blank')">
-                    <div class="gta-xp-ico">📐</div>
-                    <div>
-                      <div class="gta-xp-co">Conversor de Unidades</div>
-                      <div class="gta-xp-role">Ferramenta web &nbsp;·&nbsp; conversor-unidades.matheusteixeira.com.br
-                      </div>
-                      <div class="gta-xp-desc">Conversor de medidas, peso, temperatura, velocidade e outras unidades.
-                        Util no dia a dia de qualquer dev.</div>
                     </div>
                   </div>
                 </div>
@@ -909,7 +862,7 @@
               <nav class="gm2-nav">
                 <div class="gm2-ni gm2-ni-active" id="gm2-nav-inbox" onclick="gmShowFolder('inbox')">📥 <span>Caixa de
                     entrada</span> <span class="gm2-badge" id="gm2-unread-ct">4</span></div>
-                <div class="gm2-ni" onclick="gmShowFolder('starred')"><img src="src/img/system/estrela-favorito.ico"
+                <div class="gm2-ni" onclick="gmShowFolder('starred')"><img loading="lazy" src="src/img/system/estrela-favorito.ico"
                     style="width:12px;height:12px;vertical-align:middle;margin-right:2px;"><span>Com estrela</span>
                 </div>
                 <div class="gm2-ni" onclick="sndClick()">⏰ <span>Adiados</span></div>
@@ -1000,7 +953,7 @@
             <div
               style="width:650px;background:#fff;position:relative;padding:40px 70px;margin:0 auto;min-height:100%;box-sizing:border-box;">
               <div>
-                <img src="https://pudim.com.br/pudim.jpg" alt="" style="max-width:100%;display:block;">
+                <img loading="lazy" src="https://pudim.com.br/pudim.jpg" alt="" style="max-width:100%;display:block;">
               </div>
               <div style="margin-top:5px;">
                 <a href="mailto:pudim@pudim.com.br"
@@ -1180,7 +1133,7 @@
           <!-- Header azul com logo -->
           <div class="ok-header">
             <div class="ok-header-left">
-              <img src="src/img/system/orkut-logo.png" alt="orkut" class="ok-logo-img">
+              <img loading="lazy" src="src/img/system/orkut-logo.png" alt="orkut" class="ok-logo-img">
               <div class="ok-nav">
                 <a href="#" onclick="orkutHome();return false" class="active">Início</a>
                 <a href="#" onclick="orkutHome();return false">Perfil</a>
@@ -1204,7 +1157,7 @@
             <!-- COLUNA ESQUERDA: foto + info + ações -->
             <div class="ok-col-left">
               <div class="ok-photo-box">
-                <div class="ok-photo"><img src="src/img/matheus.jpg" alt="Matheus"
+                <div class="ok-photo"><img loading="lazy" src="src/img/matheus.jpg" alt="Matheus"
                     style="width:100%;height:100%;object-fit:cover;border-radius:2px;"></div>
               </div>
               <div class="ok-user-info">
@@ -1324,60 +1277,75 @@
               <table class="ok-info-table ok-tab-content" id="ok-tab-profissional" style="display:none;">
                 <tr>
                   <td class="ok-info-label">cargo:</td>
-                  <td class="ok-info-value"><b>Desenvolvedor Back-End Pleno</b></td>
-                </tr>
-                <tr>
-                  <td class="ok-info-label">empresa atual:</td>
-                  <td class="ok-info-value"><span style="color:#315699">MUPER</span> — desde 07/2024</td>
+                  <td class="ok-info-value"><b>Fundador &amp; CTO</b></td>
                 </tr>
                 <tr class="ok-info-highlight">
-                  <td class="ok-info-label">projeto próprio:</td>
-                  <td class="ok-info-value"><b>Mestre Oficina</b> — SaaS para gestão de oficinas mecânicas (Fundador)
-                  </td>
+                  <td class="ok-info-label">empresa atual:</td>
+                  <td class="ok-info-value"><span style="color:#315699">Mestre Oficina</span> — desde 10/2025</td>
+                </tr>
+                <tr>
+                  <td class="ok-info-label">o que é:</td>
+                  <td class="ok-info-value">SaaS de gestão e digitalização para oficinas automotivas, que fundei e desenvolvi do zero</td>
+                </tr>
+                <tr class="ok-info-highlight">
+                  <td class="ok-info-label">o que faço lá:</td>
+                  <td class="ok-info-value">visão técnica do produto, arquitetura, desenvolvimento, integrações (WhatsApp e fiscal), automações, infraestrutura e roadmap</td>
+                </tr>
+                <tr>
+                  <td class="ok-info-label">sobre o trabalho:</td>
+                  <td class="ok-info-value"><i>"Escrever código é a parte fácil. O difícil é entender o problema certo."</i></td>
+                </tr>
+                <tr class="ok-info-highlight">
+                  <td class="ok-info-label">tempo de estrada:</td>
+                  <td class="ok-info-value">mais de 8 anos, principalmente com PHP e Laravel. Já passei por ERP de construção civil, telefonia, transporte rodoviário (ANTT), fiscal, financeiro e logística marítima</td>
                 </tr>
                 <tr>
                   <td class="ok-info-label">stack principal:</td>
-                  <td class="ok-info-value">PHP, Laravel, MySQL, Docker, Python, n8n</td>
+                  <td class="ok-info-value">PHP, Laravel, Livewire, MySQL, Docker, Python, n8n, GitHub Actions</td>
                 </tr>
                 <tr class="ok-info-highlight">
                   <td class="ok-info-label">também mexo com:</td>
                   <td class="ok-info-value">React, Vue, Next.js, Node.js, PostgreSQL, MongoDB</td>
                 </tr>
                 <tr>
-                  <td class="ok-info-label">cloud:</td>
-                  <td class="ok-info-value">AWS (estudando), Kubernetes (estudando)</td>
+                  <td class="ok-info-label">infra e cloud:</td>
+                  <td class="ok-info-value">servidores VPS, CI/CD, filas; AWS e Kubernetes (estudando)</td>
                 </tr>
                 <tr class="ok-info-highlight">
-                  <td class="ok-info-label">formação:</td>
-                  <td class="ok-info-value">ADS — Estácio de Sá (2023)<br>Pós-grad Cloud Computing — Gran (em andamento)
-                  </td>
+                  <td class="ok-info-label">consultoria:</td>
+                  <td class="ok-info-value">back-end PHP/Laravel, APIs e integrações, automações com n8n, IA aplicada a processos e produtos, arquitetura e revisão técnica</td>
                 </tr>
                 <tr>
                   <td class="ok-info-label">experiência:</td>
-                  <td class="ok-info-value">
-                    SC Brasil (estágio, 2018) →<br>
-                    CEBRAT Educação (2019-2020) →<br>
-                    BPO Innova Jr → Pleno (2020-2024) →<br>
-                    Agilizza (2023-2024) →<br>
-                    MUPER (2024-atual)
-                  </td>
+                  <td class="ok-info-value">SC Brasil — estágio (10/2017 – 10/2018) →<br>
+                    CEBRAT Educação — Dev PHP Júnior (05/2019 – 07/2020) →<br>
+                    BPO Innova Brasil — Dev PHP Júnior → Pleno (10/2020 – 03/2024) →<br>
+                    Agilizza — Dev PHP Pleno (06/2023 – 08/2024) →<br>
+                    MUPER — Dev PHP Pleno (08/2024 – 10/2025) →<br>
+                    <b>Mestre Oficina — Fundador &amp; CTO (10/2025 – atual)</b></td>
                 </tr>
                 <tr class="ok-info-highlight">
                   <td class="ok-info-label">ensino:</td>
-                  <td class="ok-info-value">Instrutor de PHP e MySQL — SENAC (2023-2024)</td>
+                  <td class="ok-info-value">Professor temporário de Lógica de Programação, PHP e MySQL — Senac RJ (11/2023 – 02/2024)</td>
                 </tr>
                 <tr>
-                  <td class="ok-info-label">certificações:</td>
-                  <td class="ok-info-value">CISCO IT Essentials, Scrum Fundamentals, Cyber Security Foundation</td>
+                  <td class="ok-info-label">formação:</td>
+                  <td class="ok-info-value">Arquitetura e Projetos de Cloud Computing — Gran Faculdade (2024)<br>
+                    Análise e Desenvolvimento de Sistemas — Estácio (2020 – 2023)<br>
+                    Técnico em Informática — Senac RJ (2017 – 2018)<br>
+                    Técnico em Manutenção e Suporte em Informática — SENAI (2017)</td>
                 </tr>
                 <tr class="ok-info-highlight">
+                  <td class="ok-info-label">certificações:</td>
+                  <td class="ok-info-value">Introduction to Cybersecurity, Scrum Fundamentals Certified, CISCO IT Essentials</td>
+                </tr>
+                <tr>
                   <td class="ok-info-label">comunidade:</td>
                   <td class="ok-info-value">Palestrante e participante ativo no PHPSP, PHP Rio e Hack in Rio</td>
                 </tr>
-                <tr>
+                <tr class="ok-info-highlight">
                   <td class="ok-info-label">objetivo:</td>
-                  <td class="ok-info-value">Continuar evoluindo em arquitetura de software, cloud e liderança técnica
-                  </td>
+                  <td class="ok-info-value">construir tecnologia com propósito claro: a solução mais simples que realmente funcione e acompanhe o crescimento do negócio</td>
                 </tr>
               </table>
 
@@ -1618,7 +1586,7 @@
                 <div class="ok-right-title">comunidades dele (23)</div>
                 <div class="ok-right-communities">
                   <div class="ok-rcomm" onclick="orkutComm('acordar')">
-                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img src="src/img/orkut/acordar.jpg" alt=""></div>
+                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img loading="lazy" src="src/img/orkut/acordar.jpg" alt=""></div>
                     <div>
                       <div class="ok-rcomm-name">Eu odeio acordar cedo</div>
                       <div class="ok-rcomm-count">(238.419)</div>
@@ -1667,14 +1635,14 @@
                     </div>
                   </div>
                   <div class="ok-rcomm" onclick="orkutComm('shampoo')">
-                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img src="src/img/orkut/shampoo.jpg" alt=""></div>
+                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img loading="lazy" src="src/img/orkut/shampoo.jpg" alt=""></div>
                     <div>
                       <div class="ok-rcomm-name">Eu leio shampoo no banho</div>
                       <div class="ok-rcomm-count">(189.442)</div>
                     </div>
                   </div>
                   <div class="ok-rcomm" onclick="orkutComm('php')">
-                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img src="src/img/orkut/php.png" alt=""></div>
+                    <div class="ok-rcomm-ico ok-rcomm-ico-img"><img loading="lazy" src="src/img/orkut/php.png" alt=""></div>
                     <div>
                       <div class="ok-rcomm-name">PHP é a melhor linguagem (e tá tudo bem)</div>
                       <div class="ok-rcomm-count">(34.890)</div>
@@ -1724,12 +1692,12 @@
               <div class="yt-main">
                 <!-- Player -->
                 <div class="yt-player-wrap">
-                  <iframe class="yt-player" src="https://www.youtube.com/embed/aWzKb071D9o?si=hBwavMJ0FjlOf5Z6" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe class="yt-player" data-src="https://www.youtube.com/embed/aWzKb071D9o?si=hBwavMJ0FjlOf5Z6" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <!-- Video info -->
                 <h1 class="yt-title">Em busca da casa automática #1? - Minecraft Aventura</h1>
                 <div class="yt-channel-row">
-                  <img class="yt-channel-avatar" src="https://yt3.googleusercontent.com/ytc/AIdro_kGcfUpuODYvsgElJeKoWiBZ0wnyFhko9dFGcOsgiFBna4=s160-c-k-c0x00ffffff-no-rj" alt="">
+                  <img loading="lazy" class="yt-channel-avatar" src="https://yt3.googleusercontent.com/ytc/AIdro_kGcfUpuODYvsgElJeKoWiBZ0wnyFhko9dFGcOsgiFBna4=s160-c-k-c0x00ffffff-no-rj" alt="">
                   <div class="yt-channel-info">
                     <span class="yt-channel-name">Viniccius13</span>
                     <span class="yt-channel-subs">Inscrito ✔</span>
@@ -1791,7 +1759,7 @@
               <div class="yt-sidebar">
                 <div class="yt-sidebar-title">Sugestões</div>
                 <div class="yt-related">
-                  <img class="yt-related-thumb" src="https://i.ytimg.com/vi/l3y3shHkKmA/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBgxL6NBGTG49lCFSdQSTL2CEleMQ" alt="">
+                  <img loading="lazy" class="yt-related-thumb" src="https://i.ytimg.com/vi/l3y3shHkKmA/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBgxL6NBGTG49lCFSdQSTL2CEleMQ" alt="">
                   <div class="yt-related-info">
                     <div class="yt-related-name">Achei redstone! - Minecraft Em busca da casa automática #2</div>
                     <div class="yt-related-channel">Viniccius13</div>
@@ -1799,7 +1767,7 @@
                   </div>
                 </div>
                 <div class="yt-related">
-                  <img class="yt-related-thumb" src="https://i.ytimg.com/vi/Q1B2UF3Wm_E/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAHBlE8yN44yVQBddR3svv3iLNrcQ" alt="">
+                  <img loading="lazy" class="yt-related-thumb" src="https://i.ytimg.com/vi/Q1B2UF3Wm_E/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAHBlE8yN44yVQBddR3svv3iLNrcQ" alt="">
                   <div class="yt-related-info">
                     <div class="yt-related-name">Matador de Ghasts - Minecraft Em busca da casa automática #3</div>
                     <div class="yt-related-channel">Viniccius13</div>
@@ -1807,7 +1775,7 @@
                   </div>
                 </div>
                 <div class="yt-related">
-                  <img class="yt-related-thumb" src="https://i.ytimg.com/vi/1eNowGnLgjo/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLATtMawbr3-ekpnBcEwR9MQamKnjA" alt="">
+                  <img loading="lazy" class="yt-related-thumb" src="https://i.ytimg.com/vi/1eNowGnLgjo/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLATtMawbr3-ekpnBcEwR9MQamKnjA" alt="">
                   <div class="yt-related-info">
                     <div class="yt-related-name">Os cavaleiros da redstone - Minecraft Em busca da casa automática #4</div>
                     <div class="yt-related-channel">Viniccius13</div>
@@ -1838,7 +1806,7 @@
                   <span class="tw-topnav-item tw-topnav-hash"># Descobrir</span>
                   <span class="tw-topnav-item"><svg class="tw-gico" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>Eu</span>
                 </div>
-                <div class="tw-topbird"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter"></div>
+                <div class="tw-topbird"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter"></div>
                 <div class="tw-topright">
                   <div class="tw-search"><input type="text" placeholder="Buscar" readonly><span class="tw-search-ico"><svg class="tw-gico" viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></span></div>
                   <span class="tw-top-ico" title="Mensagens"><svg class="tw-gico" viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm.9 2L12 12l8.1-5H3.9z"/></svg></span>
@@ -1943,7 +1911,7 @@
               <div class="hist-item"><span class="hist-time">14:32</span><span class="hist-favicon">🌐</span><span
                   class="hist-url">matheusteixeira.com.br</span><span class="hist-label">Matheus Teixeira —
                   Portfólio</span></div>
-              <div class="hist-item"><span class="hist-time">14:30</span><span class="hist-favicon"><img
+              <div class="hist-item"><span class="hist-time">14:30</span><span class="hist-favicon"><img loading="lazy"
                     src="src/img/system/orkut-logo.png"
                     style="width:14px;height:14px;vertical-align:middle"></span><span
                   class="hist-url">orkut.com.br</span><span class="hist-label">Orkut - Matheus Teixeira</span></div>
@@ -2031,7 +1999,7 @@
     <!-- WINDOW: BLOG -->
     <div class="xp-win" id="win-blog" style="width:620px;top:60px;left:180px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-blog')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span><span class="xp-titlebar-txt">Blog &
           Pensamentos</span>
         <div class="xp-wbtns">
@@ -2108,7 +2076,7 @@
     <!-- WINDOW: PROJECTS -->
     <div class="xp-win" id="win-projects" style="width:560px;top:80px;left:200px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-projects')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/pasta-vazia.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/pasta-vazia.ico"
             style="width:16px;height:16px;vertical-align:middle"></span><span class="xp-titlebar-txt">Meus Projetos —
           Windows Explorer</span>
         <div class="xp-wbtns">
@@ -2147,7 +2115,7 @@
             <div style="font-size:10px;color:#556">PHP, MySQL</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'MUPER — Sistemas fiscais SEFAZ (Laravel, n8n)')">
-            <div class="xp-file-name"><span>⚡</span> MUPER (atual)</div>
+            <div class="xp-file-name"><span>⚡</span> MUPER</div>
             <div style="font-size:11px;color:#556">Fiscal / ERP</div>
             <div style="font-size:10px;color:#556">Sistemas SEFAZ</div>
             <div style="font-size:10px;color:#556">Laravel, n8n</div>
@@ -2254,7 +2222,7 @@
     <!-- WINDOW: SYSTEM PROPERTIES -->
     <div class="xp-win" id="win-sysprop" style="width:420px;top:80px;left:260px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-sysprop')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meu-computador.webp"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meu-computador.webp"
             style="width:16px;height:16px"></span><span class="xp-titlebar-txt">Propriedades do Sistema</span>
         <div class="xp-wbtns">
           <div class="xp-wbtn wmin" onclick="minimizeWin('win-sysprop')">_</div>
@@ -2341,7 +2309,7 @@
     <!-- WINDOW: NOTEPAD -->
     <div class="xp-win" id="win-notepad" style="width:500px;top:100px;left:200px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-notepad')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px"></span><span class="xp-titlebar-txt" id="notepad-title">Sem título — Bloco de
           Notas</span>
         <div class="xp-wbtns">
@@ -2369,7 +2337,7 @@
     <!-- WINDOW: RECYCLE BIN -->
     <div class="xp-win" id="win-recycle" style="width:480px;top:110px;left:220px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-recycle')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/lixeira-icon.webp"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/lixeira-icon.webp"
             style="width:16px;height:16px"></span><span class="xp-titlebar-txt">Lixeira</span>
         <div class="xp-wbtns">
           <div class="xp-wbtn wmin" onclick="minimizeWin('win-recycle')">_</div>
@@ -2446,7 +2414,7 @@
     <!-- WINDOW: MS PAINT -->
     <div class="xp-win" id="win-paint" style="width:600px;height:460px;top:50px;left:100px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-paint')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/paint.webp" style="width:16px;height:16px"></span>
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/paint.webp" style="width:16px;height:16px"></span>
         <span class="xp-titlebar-txt" id="paint-title">Sem título — Paint</span>
         <div class="xp-wbtns">
           <div class="xp-wbtn wmin" onclick="minimizeWin('win-paint')">_</div>
@@ -2499,7 +2467,7 @@
     <!-- MSN CHAT WINDOW -->
     <div id="msn-chat" style="display:none;top:60px;right:270px;">
       <div class="msn-chat-title" onmousedown="startDrag(event,'msn-chat')">
-        <img src="src/img/system/msn-icon.ico" style="width:16px;height:16px">
+        <img loading="lazy" src="src/img/system/msn-icon.ico" style="width:16px;height:16px">
         <div class="msn-chat-title-txt" id="msn-chat-title-txt">Pablo - Conversa</div>
         <div class="msn-wbtns">
           <div class="msn-wbtn" onclick="msnCloseChat()">_</div>
@@ -2530,7 +2498,7 @@
         <div class="msn-chat-avpanel">
           <div class="msn-chat-av-box" id="msn-chat-contact-av"><span id="msn-chat-av-ico">😎</span></div>
           <div class="msn-chat-av-lbl" id="msn-chat-av-name">Pablo</div>
-          <div class="msn-chat-av-box" style="margin-top:4px;"><img src="src/img/matheus.jpg" alt="Eu"></div>
+          <div class="msn-chat-av-box" style="margin-top:4px;"><img loading="lazy" src="src/img/matheus.jpg" alt="Eu"></div>
           <div class="msn-chat-av-lbl">Eu</div>
         </div>
       </div>
@@ -2558,7 +2526,7 @@
     <div id="msn" style="display:none;top:60px;right:20px;">
       <!-- Title bar -->
       <div class="msn-title" onmousedown="startDrag(event,'msn')">
-        <img src="src/img/system/msn-icon.ico" style="width:16px;height:16px">
+        <img loading="lazy" src="src/img/system/msn-icon.ico" style="width:16px;height:16px">
         <div class="msn-title-txt">MSN Messenger</div>
         <div class="msn-wbtns">
           <div class="msn-wbtn" onclick="minimizeWin('msn')">_</div>
@@ -2567,7 +2535,7 @@
       </div>
       <!-- User header -->
       <div class="msn-header">
-        <div class="msn-avatar"><img src="src/img/matheus.jpg" alt="Matheus"></div>
+        <div class="msn-avatar"><img loading="lazy" src="src/img/matheus.jpg" alt="Matheus"></div>
         <div class="msn-user-info">
           <div class="msn-user-name">Matheus Teixeira</div>
           <div class="msn-user-msg">🎵 One Direction - What Makes You Beautiful</div>
@@ -2680,7 +2648,7 @@
     <!-- MSN WEBCAM -->
     <div id="msn-webcam" style="display:none;">
       <div class="msn-wc-title" onmousedown="startDragEl(event,'msn-webcam')">
-        <img src="src/img/system/msn-icon.ico" style="width:14px;height:14px">
+        <img loading="lazy" src="src/img/system/msn-icon.ico" style="width:14px;height:14px">
         <span>MSN Webcam — <span id="msn-wc-name">Visitante</span></span>
         <div class="msn-wbtns">
           <div class="msn-wbtn wcls" onclick="msnCloseWebcam()">✕</div>
@@ -2704,7 +2672,7 @@
     <!-- WINDOW: MEUS DOCUMENTOS -->
     <div class="xp-win" id="win-mydocs" style="width:620px;height:460px;top:50px;left:120px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-mydocs')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt" id="mydocs-title-txt">Meus Documentos</span>
         <div class="xp-wbtns">
@@ -2754,7 +2722,7 @@
     <!-- WINDOW: CARTA DE APRESENTAÇÃO (WordPad) -->
     <div class="xp-win" id="win-carta-edmundo" style="width:580px;top:70px;left:160px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-carta-edmundo')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Carta_Apresentacao.rtf — WordPad</span>
         <div class="xp-wbtns">
@@ -2841,7 +2809,7 @@
     <!-- WINDOW: DOWNLOADS (Explorer) -->
     <div class="xp-win" id="win-downloads" style="width:580px;height:380px;top:80px;left:140px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-downloads')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Downloads — Windows Explorer</span>
         <div class="xp-wbtns">
@@ -2866,7 +2834,7 @@
           <div class="xp-file"
             onclick="selFile(this,'KaZaA_3.2.7_setup.exe — Saudades de baixar música e vir vírus junto')"
             ondblclick="openInstaller('KaZaA')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> KaZaA_3.2.7_setup.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">4.8 MB</div>
@@ -2874,7 +2842,7 @@
           </div>
           <div class="xp-file" onclick="selFile(this,'eMule_0.50a_installer.exe — 3 dias pra baixar um filme em 700MB')"
             ondblclick="openInstaller('eMule')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> eMule_0.50a_installer.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">3.2 MB</div>
@@ -2882,7 +2850,7 @@
           </div>
           <div class="xp-file" onclick="selFile(this,'Nero_Burning_ROM_7.exe — Pra gravar CD de MP3 pro carro do pai')"
             ondblclick="openInstaller('Nero')">
-            <div class="xp-file-name"><span><img src="src/img/system/cd-dvd.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/cd-dvd.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> Nero_Burning_ROM_7.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">38 MB</div>
@@ -2890,14 +2858,14 @@
           </div>
           <div class="xp-file" onclick="selFile(this,'winamp_5.66_final_build.exe — It really whips the llama\'s ass!')"
             ondblclick="openInstaller('winamp')">
-            <div class="xp-file-name"><span><img src="src/img/system/musica-icon.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/musica-icon.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> winamp_5.66_final_build.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">7.4 MB</div>
             <div style="font-size:10px;color:#556">12/03/2007</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'cs_1.6_maps_dust2_pack.zip — FIRE IN THE HOLE')">
-            <div class="xp-file-name"><span><img src="src/img/system/arquivo-bloqueado.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/arquivo-bloqueado.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> cs_1.6_maps_dust2_pack.zip</div>
             <div style="font-size:11px;color:#556">Arquivo ZIP</div>
             <div style="font-size:10px;color:#556">183 MB</div>
@@ -2906,7 +2874,7 @@
           <div class="xp-file"
             onclick="selFile(this,'utorrent_2.2.1.exe — A melhor versão, as novas são lixo com propaganda')"
             ondblclick="openInstaller('utorrent')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> utorrent_2.2.1.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">1.3 MB</div>
@@ -2914,14 +2882,14 @@
           </div>
           <div class="xp-file"
             onclick="selFile(this,'WindowsXP_Royale_Noir_theme.zip — O tema mais bonito do XP, fight me')">
-            <div class="xp-file-name"><span><img src="src/img/system/arquivo-bloqueado.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/arquivo-bloqueado.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> WindowsXP_Royale_Noir_theme.zip</div>
             <div style="font-size:11px;color:#556">Arquivo ZIP</div>
             <div style="font-size:10px;color:#556">4.1 MB</div>
             <div style="font-size:10px;color:#556">15/01/2007</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'php_manual_completo_pt-BR.pdf — Minha bíblia sagrada')">
-            <div class="xp-file-name"><span><img src="src/img/system/bloco-de-notas-icon.png"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
                   style="width:16px;height:16px;vertical-align:middle"></span> php_manual_completo_pt-BR.pdf</div>
             <div style="font-size:11px;color:#556">Documento PDF</div>
             <div style="font-size:10px;color:#556">8.2 MB</div>
@@ -2930,7 +2898,7 @@
           <div class="xp-file"
             onclick="selFile(this,'MSN_Plus_4.81_setup.exe — Pra ter nudge infinito e nicks coloridos')"
             ondblclick="openInstaller('MSN_Plus')">
-            <div class="xp-file-name"><span><img src="src/img/system/msn-icon.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/msn-icon.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> MSN_Plus_4.81_setup.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">5.6 MB</div>
@@ -2939,7 +2907,7 @@
           <div class="xp-file"
             onclick="selFile(this,'Ares_Galaxy_2.1.7.exe — Quando o LimeWire dava vírus, usava o Ares')"
             ondblclick="openInstaller('Ares')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> Ares_Galaxy_2.1.7.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">2.9 MB</div>
@@ -2947,14 +2915,14 @@
           </div>
           <div class="xp-file" onclick="selFile(this,'Internet_Download_Manager_5.18.exe — Aquele popup em TODO site')"
             ondblclick="openInstaller('Internet_Download')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> Internet_Download_Manager_5.18.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">3.7 MB</div>
             <div style="font-size:10px;color:#556">09/05/2007</div>
           </div>
           <div class="xp-file" onclick="dlVirusAlert()" style="color:#c00">
-            <div class="xp-file-name"><span><img src="src/img/system/file-bat.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/file-bat.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> <span
                 style="color:#c00">limewire_pro_CRACK_GRATIS.exe</span></div>
             <div style="font-size:11px;color:#c00">Aplicativo</div>
@@ -2962,7 +2930,7 @@
             <div style="font-size:10px;color:#c00">???</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'foto_edmundo_praia.jpg — 😍')">
-            <div class="xp-file-name"><span><img src="src/img/system/minhas-imagens.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/minhas-imagens.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> foto_edmundo_praia.jpg</div>
             <div style="font-size:11px;color:#556">Imagem JPEG</div>
             <div style="font-size:10px;color:#556">2.8 MB</div>
@@ -2970,7 +2938,7 @@
           </div>
           <div class="xp-file" onclick="selFile(this,'docker_desktop_installer.exe — Memória RAM? Nunca nem vi.')"
             ondblclick="openInstaller('docker')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> docker_desktop_installer.exe</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">512 MB</div>
@@ -2978,7 +2946,7 @@
           </div>
           <div class="xp-file"
             onclick="selFile(this,'laravel_11_docs_offline.zip — Docs offline pra não depender de net')">
-            <div class="xp-file-name"><span><img src="src/img/system/arquivo-bloqueado.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/arquivo-bloqueado.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> laravel_11_docs_offline.zip</div>
             <div style="font-size:11px;color:#556">Arquivo ZIP</div>
             <div style="font-size:10px;color:#556">42 MB</div>
@@ -2995,7 +2963,7 @@
     <!-- WINDOW: PROJETOS DE DESENVOLVIMENTO (Explorer) -->
     <div class="xp-win" id="win-dev-projects" style="width:600px;height:420px;top:60px;left:130px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-dev-projects')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/pasta-vazia.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/pasta-vazia.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Projetos de Desenvolvimento — Windows Explorer</span>
         <div class="xp-wbtns">
@@ -3085,7 +3053,7 @@
     <!-- WINDOW: TODO LIST (Bloco de Notas) -->
     <div class="xp-win" id="win-todo-doc" style="width:480px;top:90px;left:170px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-todo-doc')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">TODO_vida_2025.txt — Bloco de Notas</span>
         <div class="xp-wbtns">
@@ -3160,7 +3128,7 @@ IDÉIAS ALEATÓRIAS QUE NÃO FORAM A LUGAR NENHUM:
     <!-- WINDOW: PLANO SAAS MILHÃO (WordPad) -->
     <div class="xp-win" id="win-saas-plan" style="width:580px;top:65px;left:150px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-saas-plan')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">PlanoNegociosMilhao_v7_DEFINITIVO.doc — WordPad</span>
         <div class="xp-wbtns">
@@ -3296,7 +3264,7 @@ IDÉIAS ALEATÓRIAS QUE NÃO FORAM A LUGAR NENHUM:
     <!-- WINDOW: MESTRE OFICINA (diário de bordo) -->
     <div class="xp-win" id="win-mestre-oficina" style="width:540px;top:60px;left:155px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-mestre-oficina')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">mestre_oficina_LANÇADO.txt — Bloco de Notas</span>
         <div class="xp-wbtns">
@@ -3384,7 +3352,7 @@ PRÓXIMO CAPÍTULO:
     <!-- WINDOW: CARTA PRO EU DO FUTURO -->
     <div class="xp-win" id="win-carta-futuro" style="width:500px;top:80px;left:185px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-carta-futuro')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">carta_pro_meu_eu_de_2035.txt — Bloco de Notas</span>
         <div class="xp-wbtns">
@@ -3438,7 +3406,7 @@ reescreve tudo. Por favor. Eu te imploro.</textarea>
     <!-- WINDOW: PRIMEIRO SITE 2012 (HTML retrô) -->
     <div class="xp-win" id="win-primeiro-site" style="width:600px;height:470px;top:46px;left:130px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-primeiro-site')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/chrome-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/chrome-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">primeiro_site.html (2012)</span>
         <div class="xp-wbtns">
@@ -3523,7 +3491,7 @@ reescreve tudo. Por favor. Eu te imploro.</textarea>
     <!-- WINDOW: README.md (Notepad++) -->
     <div class="xp-win" id="win-readme" style="width:580px;height:460px;top:55px;left:135px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-readme')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">README.md — Notepad++</span>
         <div class="xp-wbtns">
@@ -3659,7 +3627,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- WINDOW: docker-compose.yml (Notepad++) -->
     <div class="xp-win" id="win-compose" style="width:560px;height:450px;top:65px;left:145px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-compose')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">docker-compose.yml — Notepad++</span>
         <div class="xp-wbtns">
@@ -3823,7 +3791,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
   <!-- MSN NOTIFICATION POPUP -->
   <div id="msn-notif" onclick="msnNotifClick()">
     <div id="msn-notif-hd">
-      <span id="msn-notif-hd-lbl"><img src="src/img/system/msn-icon.ico"
+      <span id="msn-notif-hd-lbl"><img loading="lazy" src="src/img/system/msn-icon.ico"
           style="width:14px;height:14px;vertical-align:middle"> MSN Messenger</span>
       <span id="msn-notif-close" onclick="event.stopPropagation();msnNotifClose()">✕</span>
     </div>
@@ -3839,7 +3807,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
   <!-- WINDOWS MEDIA PLAYER -->
   <div id="wmp" class="xp-win" style="display:none;top:80px;left:180px;">
     <div class="xp-titlebar" onmousedown="startDrag(event,'wmp')">
-      <span class="xp-titlebar-ico"><img src="src/img/system/media-player-icon.png"
+      <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/media-player-icon.png"
           style="width:16px;height:16px"></span>
       <span class="xp-titlebar-txt" id="wmp-title-txt">Windows Media Player</span>
       <div class="xp-wbtns">
@@ -3911,7 +3879,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
   <!-- WORDPAD CV -->
   <div id="win-cv" class="xp-win" style="display:none;top:55px;left:150px;">
     <div class="xp-titlebar" onmousedown="startDrag(event,'win-cv')">
-      <span class="xp-titlebar-ico"><img src="src/img/system/meus-documentos-icon.ico"
+      <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/meus-documentos-icon.ico"
           style="width:16px;height:16px;vertical-align:middle"></span>
       <span class="xp-titlebar-txt">Curriculo.rtf — WordPad</span>
       <div class="xp-wbtns">
@@ -3980,7 +3948,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
 
         <div class="cv-name">Matheus Teixeira dos Santos</div>
         <div class="cv-contact">
-          São Paulo &nbsp;·&nbsp; (21) 994282445 &nbsp;·&nbsp; contato.matheusteixeira@gmail.com<br>
+          São Paulo &nbsp;·&nbsp; contato.matheusteixeira@gmail.com<br>
           <a href="https://matheusteixeira.com.br" target="_blank">matheusteixeira.com.br</a>
           &nbsp;·&nbsp;
           <a href="https://linkedin.com/in/aeusteixeira" target="_blank">LinkedIn</a>
@@ -4012,8 +3980,8 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
         <div class="cv-section">Experiência Profissional</div>
 
         <div class="cv-entry">
-          <div class="cv-entry-hd"><span>Mestre Oficina</span><span class="cv-entry-date">12/2025 – atual</span></div>
-          <div class="cv-entry-role">Fundador &amp; Desenvolvedor</div>
+          <div class="cv-entry-hd"><span>Mestre Oficina</span><span class="cv-entry-date">10/2025 – atual</span></div>
+          <div class="cv-entry-role">Fundador &amp; CTO</div>
           <ul class="cv-list">
             <li>SaaS para gestão de oficinas mecânicas, desenvolvido do zero;</li>
             <li>Arquitetura, modelagem de banco de dados, segurança e padrões de código;</li>
@@ -4182,17 +4150,17 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
 
     <!-- TASKBAR -->
     <div id="taskbar" style="display:none">
-      <div id="start-btn" onclick="toggleStartMenu()"><img src="src/img/system/win-xp-logo.png"
+      <div id="start-btn" onclick="toggleStartMenu()"><img loading="lazy" src="src/img/system/win-xp-logo.png"
           style="height:18px;vertical-align:middle;margin-right:3px"> start</div>
       <div class="tb-sep"></div>
       <div id="tb-items"></div>
       <div id="tray">
-        <span class="tray-ico" id="vol-ico" onclick="toggleVolPopup(event)"><img src="src/img/system/volume.png" style="width:14px;height:14px;vertical-align:middle;"></span>
-        <span class="tray-ico" title="CD-ROM (D:)" onclick="openWindow('win-cdrom')" style="cursor:pointer;"><img
+        <span class="tray-ico" id="vol-ico" onclick="toggleVolPopup(event)"><img loading="lazy" src="src/img/system/volume.png" style="width:14px;height:14px;vertical-align:middle;"></span>
+        <span class="tray-ico" title="CD-ROM (D:)" onclick="openWindow('win-cdrom')" style="cursor:pointer;"><img loading="lazy"
             src="src/img/system/cd-dvd.ico" style="width:14px;height:14px;vertical-align:middle;"></span>
-        <span class="tray-ico" title="avast! Antivírus" onclick="openApp('win-avast')" style="cursor:pointer;"><img
+        <span class="tray-ico" title="avast! Antivírus" onclick="openApp('win-avast')" style="cursor:pointer;"><img loading="lazy"
             src="src/img/system/avast-icon.svg" style="width:15px;height:15px;vertical-align:middle;"></span>
-        <span class="tray-ico"><img src="src/img/system/network.png" style="width:14px;height:14px;vertical-align:middle;"></span>
+        <span class="tray-ico"><img loading="lazy" src="src/img/system/network.png" style="width:14px;height:14px;vertical-align:middle;"></span>
         <div id="tray-clock">00:00</div>
       </div>
       <!-- VOLUME POPUP -->
@@ -4207,7 +4175,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- START MENU (estilo Windows XP) -->
     <div id="start-menu">
       <div class="sm-header">
-        <div class="sm-avatar"><img src="src/img/matheus.jpg" alt="Matheus"></div>
+        <div class="sm-avatar"><img loading="lazy" src="src/img/matheus.jpg" alt="Matheus"></div>
         <div>
           <div class="sm-name">Matheus Teixeira</div>
         </div>
@@ -4215,31 +4183,31 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
       <div class="sm-cols">
         <!-- COLUNA ESQUERDA: programas fixos + frequentes -->
         <div class="sm-left">
-          <div class="sm-item sm-item-pin" onclick="openFromMenu('win-about')"><span class="sm-item-ico"><img
+          <div class="sm-item sm-item-pin" onclick="openFromMenu('win-about')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/chrome-icon.png"></span>
             <div><b>Google Chrome</b><br><span class="sm-item-desc">Navegador de Internet</span></div>
           </div>
-          <div class="sm-item sm-item-pin" onclick="closeStartMenu();toggleMSN()"><span class="sm-item-ico"><img
+          <div class="sm-item sm-item-pin" onclick="closeStartMenu();toggleMSN()"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/msn-icon.ico"></span>
             <div><b>MSN Messenger</b><br><span class="sm-item-desc">Mensageiro Instantâneo</span></div>
           </div>
           <div class="sm-sep"></div>
-          <div class="sm-item" onclick="openFromMenu('win-notepad')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-notepad')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/bloco-de-notas-icon.png"></span> Bloco de Notas</div>
-          <div class="sm-item" onclick="openFromMenu('win-paint')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-paint')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/paint.webp"></span> Paint</div>
-          <div class="sm-item" onclick="closeStartMenu();toggleWMP()"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="closeStartMenu();toggleWMP()"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/media-player-icon.png"></span> Windows Media Player</div>
-          <div class="sm-item" onclick="openFromMenu('win-calc')"><span class="sm-item-ico"><img src="src/img/system/calc.png"></span> Calculadora</div>
-          <div class="sm-item" onclick="openFromMenu('win-npp')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-calc')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/calc.png"></span> Calculadora</div>
+          <div class="sm-item" onclick="openFromMenu('win-npp')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/bloco-de-notas-icon.png"></span> Notepad++</div>
-          <div class="sm-item" onclick="openFromMenu('win-mine')"><span class="sm-item-ico"><img src="src/img/system/minesweeper.png"></span> Campo Minado</div>
-          <div class="sm-item" onclick="openFromMenu('win-pinball')"><span class="sm-item-ico"><img src="src/img/system/pinball.png"></span> Pinball</div>
-          <div class="sm-item" onclick="openFromMenu('win-minecraft')"><span class="sm-item-ico"><img src="src/img/minecfrat.webp" alt="" style="width:16px;height:16px;vertical-align:middle;"></span> Minecraft</div>
+          <div class="sm-item" onclick="openFromMenu('win-mine')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/minesweeper.png"></span> Campo Minado</div>
+          <div class="sm-item" onclick="openFromMenu('win-pinball')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/pinball.png"></span> Pinball</div>
+          <div class="sm-item" onclick="openFromMenu('win-minecraft')"><span class="sm-item-ico"><img loading="lazy" src="src/img/minecfrat.webp" alt="" style="width:16px;height:16px;vertical-align:middle;"></span> Minecraft</div>
           <div class="sm-item" onclick="openFromMenu('win-solitaire');closeStartMenu();solNewGame()"><span
-              class="sm-item-ico"><img src="src/img/system/solitaire.png"></span> Paciência</div>
-          <div class="sm-item" onclick="openFromMenu('win-limewire')"><span class="sm-item-ico"><img src="src/img/system/limewire.png"></span> LimeWire</div>
-          <div class="sm-item" onclick="openFromMenu('win-defrag')"><span class="sm-item-ico"><img
+              class="sm-item-ico"><img loading="lazy" src="src/img/system/solitaire.png"></span> Paciência</div>
+          <div class="sm-item" onclick="openFromMenu('win-limewire')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/limewire.png"></span> LimeWire</div>
+          <div class="sm-item" onclick="openFromMenu('win-defrag')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/desfragmentador.ico"></span> Desfragmentador</div>
           <div class="sm-sep"></div>
           <div class="sm-item sm-item-all"
@@ -4249,40 +4217,40 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
         </div>
         <!-- COLUNA DIREITA: locais do sistema -->
         <div class="sm-right">
-          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-mydocs')"><span class="sm-item-ico"><img
+          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-mydocs')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/meus-documentos-icon.ico"></span> Meus Documentos</div>
-          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-cv')"><span class="sm-item-ico"><img
+          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-cv')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/wordpad.webp"></span> Currículo</div>
-          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-sysprop')"><span class="sm-item-ico"><img
+          <div class="sm-item sm-item-bold" onclick="openFromMenu('win-sysprop')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/meu-computador.webp"></span> Meu Computador</div>
           <div class="sm-sep"></div>
-          <div class="sm-item" onclick="openFromMenu('win-ctrlpanel')"><span class="sm-item-ico"><img src="src/img/system/control-panel.png"></span> Painel de
+          <div class="sm-item" onclick="openFromMenu('win-ctrlpanel')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/control-panel.png"></span> Painel de
             Controle</div>
-          <div class="sm-item" onclick="openFromMenu('win-printer-queue')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-printer-queue')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/impressora.ico"></span> Impressoras</div>
           <div class="sm-sep"></div>
-          <div class="sm-item" onclick="openFromMenu('win-sobre-matheus')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-sobre-matheus')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/bloco-de-notas-icon.png"></span> Sobre o Matheus</div>
-          <div class="sm-item" onclick="openFromMenu('win-taskmgr')"><span class="sm-item-ico"><img src="src/img/system/task-manager.png"></span> Gerenciador de
+          <div class="sm-item" onclick="openFromMenu('win-taskmgr')"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/task-manager.png"></span> Gerenciador de
             Tarefas</div>
-          <div class="sm-item" onclick="openFromMenu('win-cmd')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-cmd')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/file-bat.ico"></span> Prompt de Comando</div>
-          <div class="sm-item" onclick="openFromMenu('win-recycle')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-recycle')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/lixeira-icon.webp"></span> Lixeira</div>
           <div class="sm-sep"></div>
-          <div class="sm-item" onclick="closeStartMenu();triggerScreensaver()"><span class="sm-item-ico"><img src="src/img/system/display-properties.png"></span>
+          <div class="sm-item" onclick="closeStartMenu();triggerScreensaver()"><span class="sm-item-ico"><img loading="lazy" src="src/img/system/display-properties.png"></span>
             Protetor de Tela</div>
-          <div class="sm-item" onclick="openFromMenu('win-about-xp')"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="openFromMenu('win-about-xp')"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/win-xp-logo.png"></span> Sobre o Windows</div>
           <div class="sm-sep"></div>
-          <div class="sm-item" onclick="closeStartMenu();openRun()"><span class="sm-item-ico"><img
+          <div class="sm-item" onclick="closeStartMenu();openRun()"><span class="sm-item-ico"><img loading="lazy"
                 src="src/img/system/executar.ico"></span> Executar...</div>
         </div>
       </div>
       <div class="sm-footer">
-        <div class="sm-foot-btn" onclick="closeStartMenu();doLogoff()"><img src="src/img/system/logout.ico"
+        <div class="sm-foot-btn" onclick="closeStartMenu();doLogoff()"><img loading="lazy" src="src/img/system/logout.ico"
             style="width:14px;height:14px;vertical-align:middle;margin-right:4px;">Fazer logoff</div>
-        <div class="sm-foot-btn" onclick="doShutdown()"><img src="src/img/system/desligar.ico"
+        <div class="sm-foot-btn" onclick="doShutdown()"><img loading="lazy" src="src/img/system/desligar.ico"
             style="width:14px;height:14px;vertical-align:middle;margin-right:4px;">Desligar computador</div>
       </div>
     </div>
@@ -4296,18 +4264,18 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
 
     <!-- CONTEXT MENU -->
     <div id="ctxmenu">
-      <div class="ctx-item" onclick="ctxRefresh()"><span class="ctx-ico"><img src="src/img/system/executar.ico"></span>
+      <div class="ctx-item" onclick="ctxRefresh()"><span class="ctx-ico"><img loading="lazy" src="src/img/system/executar.ico"></span>
         Atualizar</div>
       <div class="ctx-sep"></div>
-      <div class="ctx-item ctx-has-sub"><span class="ctx-ico"><img src="src/img/system/pasta-vazia.ico"></span> Novo
+      <div class="ctx-item ctx-has-sub"><span class="ctx-ico"><img loading="lazy" src="src/img/system/pasta-vazia.ico"></span> Novo
         <span class="ctx-sub">▶</span>
         <div class="ctx-submenu">
-          <div class="ctx-item" onclick="ctxNewFolder()"><span class="ctx-ico"><img
+          <div class="ctx-item" onclick="ctxNewFolder()"><span class="ctx-ico"><img loading="lazy"
                 src="src/img/system/pasta-vazia.ico"></span> Pasta</div>
           <div class="ctx-sep"></div>
-          <div class="ctx-item" onclick="ctxNewNote()"><span class="ctx-ico"><img
+          <div class="ctx-item" onclick="ctxNewNote()"><span class="ctx-ico"><img loading="lazy"
                 src="src/img/system/bloco-de-notas-icon.png"></span> Documento de Texto</div>
-          <div class="ctx-item" onclick="ctxNewWordpad()"><span class="ctx-ico"><img
+          <div class="ctx-item" onclick="ctxNewWordpad()"><span class="ctx-ico"><img loading="lazy"
                 src="src/img/system/wordpad.webp"></span> Documento do WordPad</div>
         </div>
       </div>
@@ -4318,14 +4286,14 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
       <div class="ctx-item" onclick="ctxPaste()"><span class="ctx-ico">📋</span> Colar</div>
       <div class="ctx-item ctx-disabled"><span class="ctx-ico">↩️</span> Desfazer</div>
       <div class="ctx-sep"></div>
-      <div class="ctx-item" onclick="openFromCtx('win-sysprop')"><span class="ctx-ico"><img
+      <div class="ctx-item" onclick="openFromCtx('win-sysprop')"><span class="ctx-ico"><img loading="lazy"
             src="src/img/system/meu-computador.webp"></span> Propriedades</div>
     </div>
 
     <!-- WINDOW: NOTEPAD++ -->
     <div class="xp-win" id="win-npp" style="width:800px;height:560px;top:40px;left:60px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-npp')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">index.html - Notepad++</span>
         <div class="xp-wbtns">
@@ -4624,7 +4592,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <div class="xp-win" id="win-cmd" style="width:600px;height:380px;top:70px;left:130px;display:none">
       <div class="xp-titlebar" style="background:linear-gradient(180deg,#444,#222)"
         onmousedown="startDrag(event,'win-cmd')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/file-bat.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/file-bat.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Prompt de Comando</span>
         <div class="xp-wbtns">
@@ -4868,7 +4836,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
         style="padding:20px;font-family:Tahoma,Arial,sans-serif;font-size:12px;background:#fff;height:calc(100% - 28px);">
         <div
           style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #ddd;padding-bottom:16px;margin-bottom:16px;">
-          <img src="src/img/matheus.jpg" alt="Matheus"
+          <img loading="lazy" src="src/img/matheus.jpg" alt="Matheus"
             style="width:64px;height:64px;border-radius:50%;border:3px solid #0055a5;object-fit:cover;">
           <div>
             <div style="font-size:16px;font-weight:700;color:#00008b;">Matheus Teixeira</div>
@@ -4896,7 +4864,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- SOBRE O WINDOWS -->
     <div class="xp-win" id="win-about-xp" style="width:380px;height:280px;top:120px;left:220px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-about-xp')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/win-xp-logo.png" style="width:16px;height:16px"></span>
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/win-xp-logo.png" style="width:16px;height:16px"></span>
         <span class="xp-titlebar-txt">Sobre o Windows</span>
         <div class="xp-wbtns">
           <div class="xp-wbtn wcls" onclick="closeWin('win-about-xp')">✕</div>
@@ -4941,7 +4909,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- WINDOW: IMPRESSORA -->
     <div class="xp-win" id="win-printer-queue" style="width:520px;height:280px;top:120px;left:160px;display:none;">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-printer-queue')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/impressora.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/impressora.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">HP Deskjet 3050 — Fila de Impressão</span>
         <div class="xp-wbtns">
@@ -5007,7 +4975,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- WINDOW: CD-ROM AUTORUN -->
     <div class="xp-win" id="win-cdrom" style="width:380px;height:220px;top:140px;left:200px;display:none;">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-cdrom')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/cd-dvd.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/cd-dvd.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">CD-ROM Removível (D:)</span>
         <div class="xp-wbtns">
@@ -5059,7 +5027,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- WINDOW: SOBRE O MATHEUS -->
     <div class="xp-win" id="win-sobre-matheus" style="width:560px;height:520px;top:40px;left:120px;display:none;">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-sobre-matheus')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/bloco-de-notas-icon.png"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
             style="width:16px;height:16px"></span>
         <span class="xp-titlebar-txt">sobre_o_matheus.txt — Bloco de Notas</span>
         <div class="xp-wbtns">
@@ -5333,7 +5301,7 @@ Sem `node_modules` de 300 MB. <span style="color:#f44747">Glorioso.</span>
     <!-- VIRUS.BAT — NOTEPAD PREVIEW -->
     <div class="xp-win" id="win-virus-src" style="display:none;width:520px;height:340px;top:60px;left:140px;">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-virus-src')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/file-bat.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/file-bat.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">virus.bat — Bloco de Notas</span>
         <div class="xp-wbtns">
@@ -5506,7 +5474,7 @@ pause</pre>
     <!-- DESFRAGMENTADOR -->
     <div class="xp-win" id="win-defrag" style="display:none;width:520px;height:400px;top:50px;left:120px;">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-defrag')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/desfragmentador.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/desfragmentador.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Desfragmentador de Disco</span>
         <div class="xp-wbtns">
@@ -5539,7 +5507,7 @@ pause</pre>
     <!-- PEN DRIVE (E:) -->
     <div class="xp-win" id="win-pendrive" style="width:520px;height:340px;top:90px;left:180px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-pendrive')">
-        <span class="xp-titlebar-ico"><img src="src/img/system/pasta-vazia.ico"
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/system/pasta-vazia.ico"
             style="width:16px;height:16px;vertical-align:middle"></span>
         <span class="xp-titlebar-txt">Disco removível (E:) — Windows Explorer</span>
         <div class="xp-wbtns">
@@ -5563,7 +5531,7 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'trabalho_final_v3_FINAL_AGORA_VAI.doc — A versão final de verdade. Prometo.')">
-            <div class="xp-file-name"><span><img src="src/img/system/wordpad.webp"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/wordpad.webp"
                   style="width:16px;height:16px;vertical-align:middle"></span> trabalho_final_v3_FINAL_AGORA_VAI.doc
             </div>
             <div style="font-size:11px;color:#556">Documento</div>
@@ -5572,7 +5540,7 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'musicas_pen_carla.wma — Obrigado Carla pelo pendrive emprestado')">
-            <div class="xp-file-name"><span><img src="src/img/system/musica-icon.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/musica-icon.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> musicas_pen_carla.wma</div>
             <div style="font-size:11px;color:#556">Áudio WMA</div>
             <div style="font-size:10px;color:#556">3.2 MB</div>
@@ -5580,7 +5548,7 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'Apresentação_escola_2007.ppt — 15 slides e 12 são só GIF animado')">
-            <div class="xp-file-name"><span><img src="src/img/system/bloco-de-notas-icon.png"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/bloco-de-notas-icon.png"
                   style="width:16px;height:16px;vertical-align:middle"></span> Apresentação_escola_2007.ppt</div>
             <div style="font-size:11px;color:#556">Apresentação</div>
             <div style="font-size:10px;color:#556">1.8 MB</div>
@@ -5588,7 +5556,7 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'fotos_churrasco_familia — Nenhuma foto saiu boa. Todas borradas.')">
-            <div class="xp-file-name"><span><img src="src/img/system/minhas-imagens.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/minhas-imagens.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> fotos_churrasco_familia</div>
             <div style="font-size:11px;color:#556">Pasta</div>
             <div style="font-size:10px;color:#556">—</div>
@@ -5596,21 +5564,21 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'curriculum_matheus_2007.doc — Primeira versão do currículo. Objetivo: aprender coisas novas.')">
-            <div class="xp-file-name"><span><img src="src/img/system/wordpad.webp"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/wordpad.webp"
                   style="width:16px;height:16px;vertical-align:middle"></span> curriculum_matheus_2007.doc</div>
             <div style="font-size:11px;color:#556">Documento</div>
             <div style="font-size:10px;color:#556">89 KB</div>
             <div style="font-size:10px;color:#556">10/03/2007</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'AUTORUN.INF — TODO pendrive tinha esse arquivo misterioso')">
-            <div class="xp-file-name"><span><img src="src/img/system/file-bat.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/file-bat.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> AUTORUN.INF</div>
             <div style="font-size:11px;color:#556">Informações</div>
             <div style="font-size:10px;color:#556">1 KB</div>
             <div style="font-size:10px;color:#556">01/01/2005</div>
           </div>
           <div class="xp-file" onclick="selFile(this,'meu_site_primeiro.html — O primeiro HTML que escrevi na vida')">
-            <div class="xp-file-name"><span><img src="src/img/system/chrome-icon.png"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/chrome-icon.png"
                   style="width:16px;height:16px;vertical-align:middle"></span> meu_site_primeiro.html</div>
             <div style="font-size:11px;color:#556">Página HTML</div>
             <div style="font-size:10px;color:#556">12 KB</div>
@@ -5618,7 +5586,7 @@ pause</pre>
           </div>
           <div class="xp-file"
             onclick="selFile(this,'joguinhos_java.jar — Esses jogos de celular Nokia rodavam em Java')">
-            <div class="xp-file-name"><span><img src="src/img/system/executar.ico"
+            <div class="xp-file-name"><span><img loading="lazy" src="src/img/system/executar.ico"
                   style="width:16px;height:16px;vertical-align:middle"></span> joguinhos_java.jar</div>
             <div style="font-size:11px;color:#556">Aplicativo</div>
             <div style="font-size:10px;color:#556">320 KB</div>
@@ -5682,7 +5650,7 @@ pause</pre>
     <!-- MINECRAFT 3D WINDOW -->
     <div class="xp-win" id="win-minecraft" style="width:680px;height:540px;top:40px;left:120px;display:none">
       <div class="xp-titlebar" onmousedown="startDrag(event,'win-minecraft')">
-        <span class="xp-titlebar-ico"><img src="src/img/minecfrat.webp" alt="" style="width:16px;height:16px;"></span>
+        <span class="xp-titlebar-ico"><img loading="lazy" src="src/img/minecfrat.webp" alt="" style="width:16px;height:16px;"></span>
         <span class="xp-titlebar-txt">Minecraft 3D — Windows XP Edition Beta 1.7.3</span>
         <div class="xp-wbtns">
           <div class="xp-wbtn wmin" onclick="minimizeWin('win-minecraft')">_</div>
@@ -5693,7 +5661,7 @@ pause</pre>
       <div class="xp-body" style="padding:0;background:#000;overflow:hidden;user-select:none;">
         <!-- Info bar -->
         <div style="background:rgba(0,0,0,0.85);color:#fff;font-family:'Courier New',monospace;font-size:11px;padding:3px 8px;display:flex;gap:12px;align-items:center;">
-          <span><img src="src/img/minecfrat.webp" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;">Minecraft 3D</span>
+          <span><img loading="lazy" src="src/img/minecfrat.webp" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;">Minecraft 3D</span>
           <span id="mc3d-block">Bloco: Grama</span>
           <span style="margin-left:auto;font-size:10px;opacity:0.7;">WASD=andar · ↑↓←→=olhar · Espaço=subir · C=descer · 🖱️clique=capturar mouse · Esq=quebrar · Dir=colocar</span>
         </div>
@@ -5708,9 +5676,10 @@ pause</pre>
       </div>
     </div>
 
-    <script src="src/rocky-anims.js"></script>
-    <script src="src/app.js"></script>
-    <script src="src/apps.js"></script>
+    <script>
+      /* o desktop so e baixado fora do celular; document.write mantem a ordem e o DOMContentLoaded */
+      if (!window.MT_MOBILE) ['rocky-anims', 'app', 'apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+    </script>
 </body>
 
 </html>

@@ -253,7 +253,7 @@ function ieAddrKey(e) {
         p404 = document.createElement('div');
         p404.id = 'gp-404'; p404.className = 'gta-page active';
         p404.style.cssText = 'padding:40px;text-align:center;font-family:Times New Roman,serif;';
-        p404.innerHTML = '<h2 style="color:#c00">O Internet Explorer não pode exibir a página da Web</h2><p style="margin-top:12px;font-size:13px">O endereço <b>' + e.target.value + '</b> não pôde ser encontrado.</p><p style="font-size:12px;color:#555;margin-top:8px">Verifique o endereço digitado e tente novamente.</p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Windows_XP_Internet_Explorer_Error.svg/200px-Windows_XP_Internet_Explorer_Error.svg.png" style="margin-top:16px;opacity:0.4" onerror="this.style.display=\'none\'">';
+        p404.innerHTML = '<h2 style="color:#c00">O Internet Explorer não pode exibir a página da Web</h2><p style="margin-top:12px;font-size:13px">O endereço <b>' + escHtml(e.target.value) + '</b> não pôde ser encontrado.</p><p style="font-size:12px;color:#555;margin-top:8px">Verifique o endereço digitado e tente novamente.</p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Windows_XP_Internet_Explorer_Error.svg/200px-Windows_XP_Internet_Explorer_Error.svg.png" style="margin-top:16px;opacity:0.4" onerror="this.style.display=\'none\'">';
         document.querySelector('#win-about .xp-body').appendChild(p404);
     } else { p404.classList.add('active'); }
     }
@@ -804,7 +804,7 @@ function msnHideTyping() {
 }
 function msnChatSend() {
     const inp = document.getElementById('msn-chat-input');
-    const txt = inp.value.trim(); if (!txt) return;
+    const txt = escHtml(inp.value.trim()); if (!txt) return;
     const msgs = document.getElementById('msn-chat-msgs');
     const b = document.createElement('div'); b.className = 'msn-msg-block';
     b.innerHTML = `<span class="msn-msg-name me-c">Matheus</span> diz:<br>${txt}`;
@@ -1951,7 +1951,7 @@ body {
     <p>
         Trabalho com PHP, Laravel, MySQL e n8n no dia a dia. Experiência
         sólida com automações, integrações com IA, filas assíncronas,
-        Docker e CI/CD. Fundador do Mestre Oficina (SaaS).
+        Docker e CI/CD. Fundador e CTO do Mestre Oficina (SaaS).
     </p>
     <p>
         Quando não estou codando, estou mergulhando, andando de moto
@@ -2989,7 +2989,7 @@ function cmdScroll() {
 }
 
 function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 function cmdPing(host) {
@@ -3441,7 +3441,7 @@ function gmRenderList() {
             <input type="checkbox" class="gm2-chk" onclick="event.stopPropagation()">
             <span class="gm2-star-btn ${e.starred ? 'gm2-starred' : ''}" onclick="event.stopPropagation();gmToggleStar(${e.id})">${e.starred ? '★' : '☆'}</span>
             <span class="gm2-row-from">${e.from.length > 18 ? e.from.slice(0,18) + '…' : e.from}</span>
-            <span class="gm2-row-subj">${e.subj}</span>
+            <span class="gm2-row-subj">${escHtml(e.subj)}</span>
             <span class="gm2-row-date">${e.date}</span>
         </div>`).join('') || '<div style="padding:24px;text-align:center;color:#999;font-size:13px">Nenhuma mensagem aqui.</div>';
 }
@@ -3469,7 +3469,7 @@ function gmOpenEmail(id) {
             <button class="gm2-act-btn" onclick="gmToggleStar(${id})" title="Favoritar">${e.starred ? '★' : '☆'}</button>
         </div>
         <div class="gm2-reader-header">
-            <div class="gm2-reader-subj">${e.subj}</div>
+            <div class="gm2-reader-subj">${escHtml(e.subj)}</div>
             <div class="gm2-reader-meta">
                 <div class="gm2-reader-avatar">${e.from.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
                 <div>
@@ -3478,7 +3478,7 @@ function gmOpenEmail(id) {
                 </div>
             </div>
         </div>
-        <div class="gm2-reader-body">${e.body.replace(/\n/g,'<br>')}</div>
+        <div class="gm2-reader-body">${escHtml(e.body).replace(/\n/g,'<br>')}</div>
         <div class="gm2-reply-bar">
             <button class="gm2-reply-btn" onclick="gmReply(${id})">↩ Responder</button>
             <button class="gm2-reply-btn" onclick="sndClick()">↪ Encaminhar</button>
@@ -3559,9 +3559,9 @@ function gmSearch() {
             <input type="checkbox" class="gm2-chk" onclick="event.stopPropagation()">
             <span class="gm2-star-btn ${e.starred ? 'gm2-starred' : ''}" onclick="event.stopPropagation();gmToggleStar(${e.id})">${e.starred ? '★' : '☆'}</span>
             <span class="gm2-row-from">${e.from.length > 18 ? e.from.slice(0,18) + '…' : e.from}</span>
-            <span class="gm2-row-subj">${e.subj}</span>
+            <span class="gm2-row-subj">${escHtml(e.subj)}</span>
             <span class="gm2-row-date">${e.date}</span>
-        </div>`).join('') || '<div style="padding:20px;text-align:center;color:#999">Nenhum resultado para "' + q + '".</div>';
+        </div>`).join('') || '<div style="padding:20px;text-align:center;color:#999">Nenhum resultado para "' + escHtml(q) + '".</div>';
     sndClick();
 }
 
@@ -4098,6 +4098,7 @@ function chromeTab(n) {
     if (n === 1) bkInit();
     if (n === 2) gmInit();
     if (n === 5) orkutInit();
+    if (n === 6) { const yt = document.querySelector('.yt-player'); if (yt && !yt.src) yt.src = yt.dataset.src; } /* player so carrega ao abrir a aba */
     if (n === 7) twInit();
     if (n === 8) renderHistory();
     sndClick();
@@ -5071,7 +5072,7 @@ const _cmdExtras = {
     Minha mãe me deu um livro de PHP e MySQL e eu criei
     meu primeiro blog nesse Windows XP.
 
-    Hoje sou fundador do Mestre Oficina (SaaS) e atuo como
+    Hoje sou fundador e CTO do Mestre Oficina (SaaS) e atuo como
     consultor independente, trabalhando com Laravel, Docker,
     Python, n8n e integrações com IA.
 `,
@@ -5120,7 +5121,7 @@ const _cmdExtras = {
     2023-24  Agilizza — Dev PHP Pleno
     2024-25  MUPER — Dev PHP Pleno
     2025+    Consultoria independente — PHP · Laravel
-    2025+    Mestre Oficina — Fundador & Desenvolvedor
+    2025+    Mestre Oficina — Fundador & CTO
 
     Formação:
     • ADS — Estácio (2020-2023)
@@ -5133,7 +5134,6 @@ const _cmdExtras = {
     Email:    contato.matheusteixeira@gmail.com
     Site:     matheusteixeira.com.br
     LinkedIn: linkedin.com/in/aeusteixeira
-    Tel:      (21) 99428-2445
 `,
     'limewire': `
     Iniciando LimeWire 4.18.8...
@@ -6672,7 +6672,7 @@ function renderHistory(){
   }
   const v=window.cbVisited||[];
   if(!v.length){ host.innerHTML='<div style="color:#70757a;font-size:13px">Nenhuma página visitada ainda. Abra uma nova guia (+) e navegue!</div>'; return; }
-  host.innerHTML=v.map(h=>'<div class="cb-hist-row" style="display:flex;gap:10px;padding:7px 4px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer" onclick="chromeOpenUrlActive(\''+escHtml(h.url)+'\')">'
+  host.innerHTML=v.map(h=>'<div class="cb-hist-row" style="display:flex;gap:10px;padding:7px 4px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer" data-url="'+escHtml(h.url)+'" onclick="chromeOpenUrlActive(this.dataset.url)">'
     +'<span style="color:#70757a;width:46px;flex:none">'+h.t+'</span>'
     +'<span style="color:#1a0dab;flex:none">'+escHtml(h.host)+'</span>'
     +'<span style="color:#5f6368;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(h.url)+'</span></div>').join('');
