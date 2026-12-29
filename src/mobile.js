@@ -348,5 +348,5 @@
             b.textContent = n; b.setAttribute('aria-label', n + (n === 1 ? ' novidade' : ' novidades'));
         }
     };
-    ['mobile-sons', 'mobile-central', 'conversas', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
+    ['mobile-sons', 'mobile-central', 'conversas', 'ligacoes', 'mobile-social', 'mobile-pou', 'mobile-jogos', 'mobile-apps'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
 })();

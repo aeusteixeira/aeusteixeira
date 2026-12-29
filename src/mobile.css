@@ -135,6 +135,7 @@ html.is-fone #fone {
 .f-call { position: absolute; inset: 24px 0 0; z-index: 7; display: flex; flex-direction: column; color: #fff; background: linear-gradient(180deg, #24452c, #0c1510); animation: fDrop .3s; }
 .f-call header { padding: 26px 12px 8px; text-align: center; } .f-call header b { display: block; font-size: 38px; font-weight: 300; line-height: 1.2; }
 .f-cmid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 12px 24px; } #fone .f-cmid .f-emo { width: 124px; height: 124px; font-size: 72px; border-radius: 22px; background: #2e7d32; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
+.f-cmid p small { display: block; margin-bottom: 4px; font-size: 15px; color: #a9d7b0; } #fone .f-call .f-mute { flex: .6; background: rgba(255, 255, 255, .16); } #fone .f-mute[aria-pressed=true] { color: #111; background: #fff; }
 .f-cmid p { min-height: 84px; max-width: 360px; font-size: 20px; text-align: center; }
 .f-call footer { display: flex; gap: 14px; padding: 18px 18px max(26px, env(safe-area-inset-bottom)); max-width: 460px; width: 100%; margin: 0 auto; } #fone .f-call footer button { flex: 1; min-height: 58px; border-radius: 13px; font-size: 19px; font-weight: bold; color: #fff; }
 #fone .f-no { background: linear-gradient(180deg, #e8635a, #a01a12); } #fone .f-yes { background: linear-gradient(180deg, #5fb84f, #1f7414); }
