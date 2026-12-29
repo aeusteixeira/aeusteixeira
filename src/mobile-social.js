@@ -12,8 +12,8 @@
         ['kris', '📞', 'Atendeu a Kris', 'E ouviu a história do banco de dados'], ['pou', '🤎', 'Pai de Pou', 'Deixou o Pou limpo, cheio e feliz'],
         ['cobra', '🐍', 'Cobra criada', 'Fez 20 pontos na Cobrinha'], ['minado', '🚩', 'Terreno limpo', 'Venceu o Campo Minado'],
         ['mergulho', '🤿', 'Fôlego de mergulhador', 'Voltou à superfície com 60 pontos'], ['curriculo', '📄', 'Leu até o fim', 'Chegou ao final do currículo'],
-        ['xp', '🪟', 'Voltou no tempo', 'Abriu o Windows XP completo'], ['paciencia', '🃏', 'Muita paciência', 'Venceu a Paciência'], ['freecell', '♠️', 'Tudo nas casas', 'Venceu o FreeCell'], ['pinball', '🕹️', 'Cadete espacial', 'Fez 5.000 pontos no Pinball'], ['minecraft', '⛏️', 'Mestre de obras', 'Mexeu em 20 blocos no Minecraft'],
-        ['virus', '💀', 'Hacker de Nova Iguaçu', 'Viu o virus.bat até o fim'], ['hacker', '🟢', 'Pílula vermelha', 'Digitou matrix no Prompt'], ['musica', '🎸', 'O rock acabou?', 'Deu play na música'], ['instalador', '☑️', 'Leu antes de avançar', 'Desmarcou a barra de ferramentas'],
+        ['xp', '🪟', 'Voltou no tempo', 'Abriu a versão de computador'], ['paciencia', '🃏', 'Muita paciência', 'Venceu a Paciência'], ['freecell', '♠️', 'Tudo nas casas', 'Venceu o FreeCell'], ['pinball', '🕹️', 'Cadete espacial', 'Fez 5.000 pontos no Pinball'], ['minecraft', '⛏️', 'Mestre de obras', 'Mexeu em 20 blocos no Minecraft'],
+        ['musica', '🎸', 'O rock acabou?', 'Deu play na música'],
         ['tudo', '🧭', 'Explorador', 'Abriu todos os aplicativos']
     ];
     const read = k => { try { const v = JSON.parse(store(local, k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
@@ -28,7 +28,6 @@
         const w = queue.shift(); F.sfx('conquista'); F.buzz(80); banner(`<span class="f-emo">${w[1]}</span>`, 'Conquista: ' + w[2], w[3], 'conquistas'); if (queue.length) setTimeout(showWin, 1500);
     }
     F.opened = id => {
-        F.recent = [id, ...F.recent.filter(k => k !== id)].slice(0, 12);
         const seen = read('mt_fone_vistos'); if (!seen.includes(id)) { seen.push(id); store(local, 'mt_fone_vistos', JSON.stringify(seen)); }
         if (F.openable().every(k => APPS[k].folderOf || seen.includes(k))) F.win('tudo');
     };

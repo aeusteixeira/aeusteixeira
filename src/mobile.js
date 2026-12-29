@@ -5,7 +5,7 @@
     App novo: acrescente em APPS (aqui ou pelos arquivos abaixo, via FONE.APPS) e em GRID ou DOCK.
     O endereço vira #id. Com quiet: true, notificações esperam a pessoa sair do app.
     mobile-social.js: mensagens, notificações, chamada, conquistas. mobile-pou.js: o Pou. mobile-jogos.js: jogos. mobile-sons.js: sons.
-    mobile-central.js: central que desce do topo. mobile-apps.js: apps vindos do Windows e pastas (código em
+    mobile-central.js: central que desce do topo. mobile-apps.js: lista dos apps e pastas (código em
     mobile-xp.js e mobile-cartas.js, com os textos de dados.js, baixados só quando um deles abre).
 ══════════════════════════════════════ */
 (function () {
@@ -149,7 +149,7 @@
             <a class="f-btn" href="${LINKEDIN}" ${ext}>Ver no LinkedIn</a>`); return () => { el.onscroll = null; }; } }
     };
     /* se um dos arquivos extras não carregar, os apps dele somem e o resto funciona */
-    const GRID = ['sobre', 'orkut', 'twitter', 'email', 'musica', 'fotos', 'camera', 'documentos', 'blog', 'notas', 'relogio', 'pou', 'jogos', 'internet', 'utilitarios', 'conquistas', 'ajustes'];
+    const GRID = ['sobre', 'orkut', 'twitter', 'email', 'musica', 'fotos', 'camera', 'notas', 'blog', 'relogio', 'pou', 'jogos', 'internet', 'utilitarios', 'conquistas', 'ajustes'];
     const DOCK = ['contato', 'mensagens', 'curriculo', 'projetos'];
 
     /* ── Orkut: lê o conteúdo do Orkut do desktop, que já está no index.html ── */
@@ -231,13 +231,11 @@
                 <button class="f-row" data-a="quieto" role="switch"><span><b>Não perturbe</b><small>Sem notificações nem chamadas</small></span><i class="f-switch"></i></button>
                 <button class="f-row" data-a="lock"><span><b>Bloquear a tela</b></span></button>
                 ${navigator.share ? '<button class="f-row" data-a="share"><span><b>Compartilhar este site</b></span></button>' : ''}
-                <button class="f-row" data-a="xp"><span><b>Abrir o Windows XP completo</b><small>Feito pra computador, fica pequeno aqui</small></span></button></div>
-            <h2>Protetor de tela</h2><div class="f-group">${[['estrelas', 'Campo estelar'], ['canos', 'Canos 3D'], ['matrix', 'Matrix']].map(s => `<button class="f-row" data-s="${s[0]}"><span><b>${s[1]}</b></span></button>`).join('')}</div>
-            <h2>Mais</h2><div class="f-group">${F.installed() ? '' : '<button class="f-row" data-a="cheia"><span><b>Tela cheia</b><small>Esconde a barra do navegador</small></span></button>'}<button class="f-row" data-a="central"><span><b>Central</b><small>Também abre tocando na barra do topo</small></span></button>${row('#ajustes/impressora', 'Impressora', 'Offline')}${row('#ajustes/sistema', 'Sobre o telefone')}</div>`);
+                <button class="f-row" data-a="xp"><span><b>Ver a versão de computador</b><small>É outro site, e fica pequeno aqui</small></span></button></div>
+            <h2>Mais</h2><div class="f-group">${F.installed() ? '' : '<button class="f-row" data-a="cheia"><span><b>Tela cheia</b><small>Esconde a barra do navegador</small></span></button>'}<button class="f-row" data-a="central"><span><b>Central</b><small>Também abre tocando na barra do topo</small></span></button>${row('#ajustes/sistema', 'Sobre o telefone')}</div>`);
         const mark = () => { el.querySelector('[data-a=som]').setAttribute('aria-checked', !!F.sound()); const vb = el.querySelector('[data-a=vibra]'); if (vb) vb.setAttribute('aria-checked', F.vibra()); el.querySelector('[data-a=quieto]').setAttribute('aria-checked', store(local, 'mt_fone_quieto') === '1'); el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wall())); };
         el.onclick = e => {
-            const b = e.target.closest('[data-w],[data-a],[data-s]'); if (!b) return;
-            if (b.dataset.s) return F.saver(b.dataset.s);
+            const b = e.target.closest('[data-w],[data-a]'); if (!b) return;
             if (b.dataset.w) { store(local, 'mt_fone_fundo', b.dataset.w); paint(); mark(); }
             else if (b.dataset.a === 'lock') { go(''); lock(); }
             else if (b.dataset.a === 'som') { F.sound(!F.sound()); mark(); }
@@ -333,7 +331,7 @@
     /* ── o que os outros arquivos do celular usam ── */
     const icon = id => { const a = APPS[id]; return `<a class="f-icon" data-app="${id}" ${a.href ? `href="${a.href}" ${ext}` : `href="#${id}"`}>${tile(a)}${a.name}</a>`; };
     const F = window.FONE = {
-        iconOf: icon, lock, log: [], recent: [], initCentral() { }, central() { }, online: () => true, buzz() { }, vibra: () => false, vibraAsked: () => true, saver() { }, play() { }, full() { }, installed: () => true,
+        iconOf: icon, lock, log: [], initCentral() { }, central() { }, online: () => true, buzz() { }, vibra: () => false, vibraAsked: () => true, full() { }, installed: () => true,
         setWall(k, name, src) { WALLS[k] = [name, src]; store(local, 'mt_fone_fundo', k); store(local, 'mt_fone_fundo_img', JSON.stringify([k, name, src])); paint(); },
         APPS, ICON, G, svg, esc, row, tile, pad, ext, go, session, local, store, EMAIL, LINKEDIN,
         win() { }, opened() { }, start() { }, sfx() { }, sound() { }, soundAsked: () => true,

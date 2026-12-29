@@ -84,27 +84,10 @@
         const o = document.createElement('button'), st = root.querySelector('.f-stage'), wasInert = st.inert; o.className = 'f-over ' + cls; o.innerHTML = html; st.inert = true; root.appendChild(o); o.focus({ preventScroll: true });
         o.close = () => { if (!o.isConnected) return; o.remove(); st.inert = wasInert; if (then) then(); }; o.onclick = o.close; return o;
     };
-    /* ── protetor de tela: estrelas, canos e matrix ── */
-    F.saver = kind => {
-        let raf = 0; const o = F.overlay('f-saver', '<canvas></canvas>', () => cancelAnimationFrame(raf)), c = o.firstChild, W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext('2d');
-        const st = Array.from({ length: 160 }, () => [Math.random() - .5, Math.random() - .5, Math.random()]), drops = Array.from({ length: Math.ceil(W / 15) }, () => Math.random() * -40 | 0), S = 16;
-        let pipes = [], n = 0, last = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const step = t => {
-            if (!still) raf = requestAnimationFrame(step); if (t - last < (kind === 'estrelas' ? 0 : 45)) return; last = t;
-            if (kind === 'estrelas') { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; st.forEach(s => { s[2] -= .006; if (s[2] <= .02) { s[0] = Math.random() - .5; s[1] = Math.random() - .5; s[2] = 1; } const r = (1 - s[2]) * 3; x.fillRect(W / 2 + s[0] / s[2] * W, H / 2 + s[1] / s[2] * H, r, r); }); }
-            else if (kind === 'matrix') { x.fillStyle = 'rgba(0,0,0,.09)'; x.fillRect(0, 0, W, H); x.font = '15px monospace'; drops.forEach((d, i) => { x.fillStyle = Math.random() < .1 ? '#cfc' : '#0f4'; x.fillText(String.fromCharCode(0x30a2 + Math.random() * 80), i * 15, d * 16); drops[i] = d * 16 > H && Math.random() > .96 ? 0 : d + 1; }); }
-            else {
-                if (n++ % 260 === 0) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); pipes = ['#e33', '#3c5', '#48f', '#fc3'].map(k => ({ k, x: Math.random() * W / S | 0, y: Math.random() * H / S | 0, d: Math.random() * 4 | 0 })); }
-                pipes.forEach(p => { if (Math.random() < .2) { p.d = (p.d + (Math.random() < .5 ? 1 : 3)) % 4; x.fillStyle = p.k; x.beginPath(); x.arc(p.x * S + S / 2, p.y * S + S / 2, S * .6, 0, 7); x.fill(); } const v = [[1, 0], [0, 1], [-1, 0], [0, -1]][p.d], a = p.x * S + S / 2, b = p.y * S + S / 2; p.x += v[0]; p.y += v[1]; [[p.k, 10], ['rgba(255,255,255,.45)', 3]].forEach(l => { x.strokeStyle = l[0]; x.lineWidth = l[1]; x.beginPath(); x.moveTo(a, b); x.lineTo(p.x * S + S / 2, p.y * S + S / 2); x.stroke(); }); if (p.x < 0 || p.y < 0 || p.x * S > W || p.y * S > H) { p.x = Math.random() * W / S | 0; p.y = Math.random() * H / S | 0; } });
-            }
-        };
-        if (still) { for (let i = 0; i < 60; i++) step(i * 50); } else raf = requestAnimationFrame(step);
-    };
     /* ── desligar e ligar ── */
-    function power() { F.go(''); F.play('src/sounds/windows-xp-desligando.mp3', .5); F.overlay('f-off', '<span>Telefone desligado<br><br><u>Toque para ligar</u></span>', boot); }
-    function boot() { F.play('src/sounds/windows-xp-startup.mp3', .5); const o = F.overlay('f-boot', '<span><img src="src/img/system/win-xp-logo.png" alt=""><b>Matheus <i>phone</i></b><em></em></span>', F.lock); setTimeout(() => o.close(), 2600); }
+    function power() { F.go(''); F.sfx('fim'); F.overlay('f-off', '<span>Telefone desligado<br><br><u>Toque para ligar</u></span>', boot); }
+    function boot() { const o = F.overlay('f-boot', '<span><b>MT</b><em></em></span>', F.lock); setTimeout(() => { F.sfx('conquista'); o.close(); }, 2200); }
     F.power = power;
-    F.bsod = () => F.overlay('f-bsod', '<span>Foi detectado um problema e o telefone foi desligado para evitar danos.<br><br>SEXTA_FEIRA_DEPLOY_EM_PRODUCAO<br><br>Se esta for a primeira vez que você vê esta tela, reinicie. Se não for, pare de fazer deploy na sexta.<br><br>*** STOP: 0x000000PHP (0xDEADBEEF)<br><br><u>Toque para reiniciar</u></span>', boot);
 
     F.initCentral = r => {
         root = r; const s = root.querySelector('.f-status'); let y0 = null;

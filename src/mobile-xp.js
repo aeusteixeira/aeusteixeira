@@ -1,6 +1,7 @@
 /* ══════════════════════════════════════
-    TELEFONE — apps que vieram do Windows (baixado só quando um deles abre)
-    Os textos vêm de src/dados.js e das janelas que já estão no index.html.
+    TELEFONE — código dos apps (baixado só quando um deles abre)
+    O conteúdo é o mesmo do computador (src/dados.js e index.html), mas a tela é sempre de telefone:
+    nada de ícone, janela ou programa do Windows aqui.
 ══════════════════════════════════════ */
 (function () {
     const F = window.FONE, { XP, esc, pad, store, local, EMAIL } = F;
@@ -8,7 +9,6 @@
     const now = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
     const letter = (n, c) => `<div class="f-av" style="background:${c}">${esc((n || '?')[0].toUpperCase())}</div>`;
     const link = (hash, t, s, pre) => F.row('#' + hash, esc(t), s ? esc(s) : '', '', pre);
-    const sys = f => `<img class="f-ico" src="src/img/system/${f}" alt="">`;
     const quietNode = n => { [n, ...n.querySelectorAll('*')].forEach(e => [...e.attributes].forEach(a => { if (/^on/i.test(a.name)) { e.dataset.on = a.value; e.removeAttribute(a.name); } })); };
     /* pega emprestado um pedaço do desktop e devolve ao fechar */
     const borrow = (node, el) => { const mark = document.createComment(''), css = node.style.cssText; node.before(mark); quietNode(node); el.appendChild(node); return () => { node.style.cssText = css; mark.replaceWith(node); }; };
@@ -27,10 +27,6 @@
         let clean = null; const go = () => { if (clean) clean(); clean = offline(el) ? null : fn(el, sub) || null; };
         go(); document.addEventListener('fone-rede', go); return () => { document.removeEventListener('fone-rede', go); if (clean) clean(); };
     };
-    const virus = name => { F.play('src/sounds/avast-ameaca-detectada.mp3', .7); F.buzz([200, 80, 200]); F.overlay('f-virus', `<span>${sys('avast-icon.svg')}<b>AMEAÇA DETECTADA</b><br>${esc(name)}<br><br>O avast! moveu para o Baú de Vírus. De nada.<br><br><u>Toque para fechar</u></span>`); };
-    /* barra de progresso */
-    const bar = (el, ms, done, label) => { const i = el.querySelector('i'), s = el.querySelector('small'); let p = 0; const t = setInterval(() => { p = Math.min(100, p + Math.random() * 9 + 3); i.style.width = p + '%'; if (s) s.textContent = label(p); if (p >= 100) { clearInterval(t); done(); } }, ms / 14); return t; };
-
     /* ── Orkut: comunidades, com os mesmos votos e respostas salvos do desktop ── */
     XP.comunidade = (el, sub) => {
         const [id, th] = sub.split('~'), c = Object.prototype.hasOwnProperty.call(OK_COMMS, id) && OK_COMMS[id]; if (!c) { F.go('orkut'); return; }
@@ -81,31 +77,28 @@
         el.querySelector('.f-seg').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { box = b.dataset.b; draw(); } }; draw();
     };
 
-    /* ── Navegador ── */
-    const SITES = { matheus: ['matheusteixeira.com.br (2003)', 'A fonte nº 1 sobre mim na internet', 'cpage-0', 900], primeiro: ['primeiro_site.html', 'Feito no Bloco de Notas, em 2012', 'win-primeiro-site', 600], pudim: ['pudim.com.br', 'Um clássico', 'cpage-3', 660], hardware: ['Clube do Hardware', 'Como desinstalar o Baidu?', 'cpage-4', 980], historico: ['Histórico', 'O que eu andei vendo', 'cpage-8', 700] };
+    /* ── Navegador: sites antigos, do tamanho de computador, como era num telefone de 2007 ── */
+    const SITES = { matheus: ['matheusteixeira.com.br', 'A primeira versão, de 2003', 'cpage-0', 900], primeiro: ['meu primeiro site', 'Feito em 2012', 'win-primeiro-site', 600], pudim: ['pudim.com.br', 'Um clássico', 'cpage-3', 660], hardware: ['Clube do Hardware', 'Como desinstalar o Baidu?', 'cpage-4', 980] };
     F.APPS.navegador.title = s => (SITES[s] ? SITES[s][0] : '');
     XP.navegador = needNet((el, sub) => {
         const s = Object.prototype.hasOwnProperty.call(SITES, sub) && SITES[sub];
         if (s) { let n = document.getElementById(s[2]); if (s[2].startsWith('win-')) n = n.querySelector('.xp-body'); return page(el, n, s[3]); }
-        el.innerHTML = pad(`<form class="f-find"><input type="search" placeholder="Pesquisar no Google" aria-label="Pesquisar no Google" required><button>Ir</button></form><h2>Favoritos</h2><div class="f-group">${Object.keys(SITES).map(k => link('navegador/' + k, SITES[k][0], SITES[k][1])).join('')}</div><h2>Também abertos no meu PC</h2><div class="f-group">${link('orkut', 'Orkut', 'Meu perfil')}${link('youtube', 'YouTube', 'Viniccius13')}${link('baixaki', 'Baixaki', 'Downloads de 2010')}${link('email', 'Gmail', 'Caixa de entrada')}${link('twitter', 'Twitter', '@Matheus__1D')}</div>`);
-        el.querySelector('form').onsubmit = e => { e.preventDefault(); const q = e.target.querySelector('input').value.trim(); if (q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); };
+        el.innerHTML = pad(`<form class="f-find"><input type="search" placeholder="Pesquisar ou digitar endereço" aria-label="Pesquisar" required><button>Ir</button></form><h2>Favoritos</h2><div class="f-favs">${Object.keys(SITES).map((k, i) => `<a href="#navegador/${k}"><i style="background:${['#1d3fae', '#0b0b8c', '#8a5a34', '#c4161c'][i]}">${esc(SITES[k][0][0].toUpperCase())}</i>${esc(SITES[k][0])}<small>${esc(SITES[k][1])}</small></a>`).join('')}</div>`);
+        el.querySelector('form').onsubmit = e => { e.preventDefault(); const q = e.target.querySelector('input').value.trim(); if (q) window.open(/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q) ? (/^http/.test(q) ? q : 'https://' + q) : 'https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); };
     });
-    XP.youtube = needNet(el => { const n = document.getElementById('cpage-6'), v = n.querySelector('iframe'); if (v && !v.getAttribute('src')) v.src = v.dataset.src; const off = page(el, n, 1000); return () => { if (v) v.removeAttribute('src'); off(); }; });
 
-    /* ── Baixaki e LimeWire ── */
-    XP.baixaki = needNet(el => {
-        let cat = 'todos', q = '', timers = []; const cats = Object.keys(bkCatNames).filter(c => c === 'todos' || bkSoftware.some(s => s.cat === c));
-        el.innerHTML = pad(`<form class="f-find"><input type="search" placeholder="Buscar programa" aria-label="Buscar programa"></form><div class="f-chips">${cats.map(c => `<button data-c="${c}">${esc(bkCatNames[c].replace(/ \(.*/, '').replace('Todos os programas', 'Todos'))}</button>`).join('')}</div><div class="f-group f-bk"></div>`);
-        const draw = () => { timers.forEach(clearInterval); el.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat)); el.querySelector('.f-bk').innerHTML = bkSoftware.filter(s => (cat === 'todos' || s.cat === cat) && (s.name + s.desc).toLowerCase().includes(q)).map(s => `<div class="f-soft"><span class="f-emo">${s.ico}</span><div><b>${esc(s.name)} ${esc(s.ver)}</b><small>${'★'.repeat(s.rating)} · ${esc(s.size)} · ${esc(s.lic)}</small><p>${esc(s.desc)}</p><div class="f-bar" hidden><i></i><small></small></div><button data-d="${s.id}">Baixar</button></div></div>`).join('') || '<div class="f-text">Nenhum programa encontrado.</div>'; };
-        el.querySelector('form').onsubmit = e => e.preventDefault(); el.querySelector('input').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
-        el.onclick = e => { const c = e.target.closest('[data-c]'), d = e.target.closest('[data-d]'); if (c) { cat = c.dataset.c; draw(); } if (d) { const b = d.parentNode.querySelector('.f-bar'), s = bkSoftware.find(x => x.id === d.dataset.d); d.disabled = true; b.hidden = false; timers.push(bar(b, 3200, () => { d.textContent = 'Instalado ✓ (e a barra do Ask também)'; F.sfx('ponto'); }, p => `${p | 0}% · ${200 + Math.random() * 200 | 0} KB/s`)); } };
-        draw(); return () => timers.forEach(clearInterval);
-    });
-    XP.limewire = needNet(el => {
-        const rows = [...document.querySelectorAll('#limewire-list .lw-item')].map(r => [...r.children].map(c => c.textContent.replace(/\s+/g, ' ').trim())); let timers = [];
-        el.innerHTML = pad(`<div class="f-group f-text">🍋 Resultados para <b>one direction discografia completa</b></div><h2>Toque para baixar</h2><div class="f-group">${rows.map((r, i) => `<button class="f-row" data-i="${i}"><span><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="f-bar" hidden><i></i><small></small></span></span></button>`).join('')}</div>`);
-        el.onclick = e => { const b = e.target.closest('[data-i]'); if (!b || b.disabled) return; b.disabled = true; const n = rows[b.dataset.i][0], p = b.querySelector('.f-bar'); p.hidden = false; timers.push(bar(p, /\.rar/.test(n) ? 9000 : 3500, () => { const bad = /\.exe/.test(n); p.querySelector('small').textContent = bad ? 'Era vírus. Sempre é.' : 'Baixou. Era outra música com o nome trocado.'; if (bad) virus(n); }, v => `${v | 0}% · ${2 + Math.random() * 46 | 0} kb/s`)); };
-        return () => timers.forEach(clearInterval);
+    /* ── YouTube: vídeo em cima, o resto rola embaixo ── */
+    XP.youtube = needNet(el => {
+        const n = document.getElementById('cpage-6'), t = (s, r) => { const e = (r || n).querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+        const vids = [{ id: n.querySelector('iframe').dataset.src.match(/embed\/([\w-]+)/)[1], name: t('.yt-title'), views: t('.yt-views') + ' visualizações' }, ...[...n.querySelectorAll('.yt-related')].map(r => ({ id: (/\/vi\/([\w-]+)/.exec((r.querySelector('img') || {}).src || '') || [])[1], name: t('.yt-related-name', r), views: t('.yt-related-views', r) }))].filter(v => v.id);
+        let on = 0, like = false;
+        el.innerHTML = `<div class="f-yt"><div class="f-ytv"></div><div class="f-ytb"><div class="f-ytinfo"><b></b><small></small><div class="f-ytact"><button data-a="like" aria-pressed="false">👍 Gostei</button><button data-a="open">Abrir no YouTube</button></div></div><div class="f-ytch"><i>V</i><span><b>${esc(t('.yt-channel-name'))}</b><small>${esc(t('.yt-video-count'))}</small></span></div><h2>A seguir</h2><div class="f-ytl"></div><h2>Comentários</h2>${[...n.querySelectorAll('.yt-comment')].map(c => `<div class="f-scrap">${letter(t('.yt-comment-avatar', c), '#7a5bb5')}<div><b>${esc(t('.yt-comment-user', c))}</b> <small>${esc(t('.yt-comment-time', c))}</small><br>${esc(t('.yt-comment-text', c))}</div></div>`).join('')}</div></div>`;
+        const $ = s => el.querySelector(s), draw = () => {
+            const v = vids[on]; $('.f-ytv').innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?playsinline=1" title="${esc(v.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; $('.f-ytinfo b').textContent = v.name; $('.f-ytinfo small').textContent = v.views;
+            $('.f-ytl').innerHTML = vids.map((k, i) => (i === on ? '' : `<button data-v="${i}"><img src="https://i.ytimg.com/vi/${k.id}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(k.name)}</b><small>${esc(k.views)}</small></span></button>`)).join('');
+        };
+        draw(); el.onclick = e => { const v = e.target.closest('[data-v]'), a = e.target.closest('[data-a]'); if (v) { on = +v.dataset.v; like = false; $('[data-a=like]').setAttribute('aria-pressed', 'false'); draw(); $('.f-ytb').scrollTop = 0; } else if (a && a.dataset.a === 'like') { like = !like; a.setAttribute('aria-pressed', like); } else if (a) window.open('https://www.youtube.com/watch?v=' + vids[on].id, '_blank', 'noopener'); };
+        return () => { el.onclick = null; };
     });
 
     /* ── Música: continua tocando ao sair do app ── */
@@ -119,85 +112,80 @@
         draw(); return () => ev.forEach(n => au.removeEventListener(n, draw));
     };
 
-    /* ── Fotos ── */
-    const W = 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-', WP = { ascent: 'Ascensão', autumn: 'Outono', azul: 'Azul', crystal: 'Cristal', follow: 'Siga', friend: 'Amigo', home: 'Casa', radiance: 'Radiância', 'red-moon-desert': 'Deserto', stonehenge: 'Stonehenge', tulips: 'Tulipas', wind: 'Vento', 'windows-xp': 'Windows XP' };
-    const LOST = { familia: ['carla_e_eu_macae.jpg', 'manu_e_matheus.jpg', 'celo_e_matheus.jpg', 'natal_familia_2024.jpg', 'ferias_ilha_grande.jpg', 'churrasco_domingo.jpg', 'aniversario_carla_2023.jpg'], edmundo: ['show_vespas_mandarinas.jpg', 'rua_bento_sp.jpg', 'feijoada_do_edmundo.jpg', 'bar_sagarana_rj.jpg', 'trilha_pedra_bonita.jpg', 'anos_novos_copacabana.jpg'], palestras: ['palestra_senac_php_2024.jpg', 'turma_web_design_senac.jpg', 'workshop_laravel_rj.jpg', 'phpconf_brasil_2024.jpg', 'eu_no_palco_phpconf.jpg', 'certificado_instrutor.jpg'] };
-    const SITEPICS = [['src/img/matheus-240.webp', 'Eu'], ['src/img/twitter/banner.jpg', 'A turma'], ['src/img/orkut/acordar.jpg', 'Eu odeio acordar cedo'], ['src/img/orkut/shampoo.jpg', 'Leio rótulo de shampoo'], ['src/img/twitter/bg.jpg', 'Céu']];
+    /* ── Fotos: o que a câmera tira aparece no rolo, só enquanto o site está aberto ── */
+    const W = 'src/img/wallpapers/windows-xp-desktop-background-wallpaper-', WP = { ascent: 'Montanha', autumn: 'Outono', azul: 'Mar', crystal: 'Cristal', follow: 'Peixes', friend: 'Amigo', home: 'Casa', radiance: 'Lua', 'red-moon-desert': 'Deserto', stonehenge: 'Stonehenge', tulips: 'Tulipas', wind: 'Dunas' };
+    const SITEPICS = [['src/img/matheus-240.webp', 'Eu'], ['src/img/twitter/banner.jpg', 'A turma'], ['src/img/orkut/acordar.jpg', 'Eu odeio acordar cedo'], ['src/img/orkut/shampoo.jpg', 'Leio rótulo de shampoo'], ['src/img/twitter/bg.jpg', 'Céu']], ROLL = [];
+    const albums = () => ({ rolo: ['Rolo da câmera', ROLL.map(s => [s, 'Foto tirada agora'])], minhas: ['Minhas fotos', SITEPICS], fundos: ['Papéis de parede', Object.keys(WP).map(k => [W + k + '-800x600.jpg', WP[k], k])] });
     XP.fotos = (el, sub) => {
-        if (sub === 'fundos' || sub === 'site') {
-            const pics = sub === 'site' ? SITEPICS : Object.keys(WP).map(k => [W + k + '-800x600.jpg', WP[k], k]);
-            el.innerHTML = `<div class="f-shots">${pics.map((p, i) => `<button data-i="${i}" aria-label="${esc(p[1])}"><img src="${p[0]}" alt="" loading="lazy"></button>`).join('')}</div>`;
-            el.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const p = pics[b.dataset.i], o = F.overlay('f-photo', `<img src="${p[0]}" alt="${esc(p[1])}"><span>${esc(p[1])}<br><u>Toque para fechar</u></span>`); if (p[2]) { const u = document.createElement('span'); u.className = 'f-usar'; u.textContent = 'Usar como papel de parede'; o.appendChild(u); o.onclick = ev => { if (ev.target === u) F.setWall('w-' + p[2], p[1], p[0]); o.close(); }; } }; return;
-        }
-        if (Object.prototype.hasOwnProperty.call(LOST, sub)) { el.innerHTML = `<div class="f-shots">${LOST[sub].map(n => `<div class="f-lost"><img src="src/img/system/minhas-imagens.ico" alt=""><small>${n}</small></div>`).join('')}</div><p class="f-hint">Essas ficaram só no meu computador.</p>`; return; }
-        el.innerHTML = pad(`<h2>Álbuns</h2><div class="f-group">${link('fotos/fundos', 'Papéis de parede', '13 fotos', sys('display-properties.png'))}${link('fotos/site', 'Do site', '5 fotos', sys('minhas-imagens.ico'))}</div><h2>Minhas Imagens</h2><div class="f-group">${link('fotos/familia', 'Família', '7 arquivos', sys('pasta-trancada.ico'))}${link('fotos/edmundo', 'Edmundo', '6 arquivos', sys('pasta-trancada.ico'))}${link('fotos/palestras', 'Palestras', '6 arquivos', sys('pasta-trancada.ico'))}</div>`);
-    };
-
-    /* ── Câmera (era a webcam do MSN) ── */
-    XP.camera = el => {
-        let stream = null, timer = 0, dead = false, n = 0;
-        el.innerHTML = '<div class="f-cam"><div class="f-wait"><p style="font-size:46px">📷</p><p>A imagem fica só no seu aparelho. Nada é enviado nem gravado pelo site.</p><button class="f-btn">Abrir a câmera</button></div></div>';
-        const box = el.firstChild, start = () => {
-            const no = () => { if (!dead) box.querySelector('p + p').textContent = 'A câmera não foi liberada. Dá para liberar nas permissões do navegador.'; };
-            if (!navigator.mediaDevices) return no();
-            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(s => {
-                if (dead) return s.getTracks().forEach(t => t.stop()); stream = s;
-                box.innerHTML = '<video playsinline muted autoplay></video><p class="f-say" role="status"></p><button class="f-shoot" aria-label="Tirar foto"></button><a class="f-pic" hidden download="foto.jpg" aria-label="Baixar a foto"><img alt="Última foto"></a>';
-                const v = box.querySelector('video'), who = Object.keys(CONVERSAS).filter(k => k !== 'Galera'); v.srcObject = s; v.play().catch(() => { });
-                const talk = () => { box.querySelector('.f-say').textContent = who[Math.random() * who.length | 0] + ': ' + _webcamReactions[n++ % _webcamReactions.length].msg; timer = setTimeout(talk, 5000); }; timer = setTimeout(talk, 1200);
-                box.querySelector('.f-shoot').onclick = () => { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; const x = c.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(v, 0, 0); const a = box.querySelector('.f-pic'); a.href = a.firstChild.src = c.toDataURL('image/jpeg', .9); a.hidden = false; F.sfx('tecla'); };
-            }).catch(no);
+        const A = albums(), al = Object.prototype.hasOwnProperty.call(A, sub) && A[sub];
+        if (!al) { el.innerHTML = `<div class="f-albums">${Object.keys(A).map(k => `<a href="#fotos/${k}"><span ${A[k][1].length ? `style="background-image:url('${A[k][1][0][0]}')"` : ''}></span><b>${A[k][0]}</b><small>${A[k][1].length}</small></a>`).join('')}</div>`; return; }
+        const pics = al[1]; if (!pics.length) { el.innerHTML = '<div class="f-wait"><p><b>Nenhuma foto ainda</b></p><p>As fotos que você tirar na Câmera aparecem aqui.</p><a class="f-btn" href="#camera">Abrir a câmera</a></div>'; return; }
+        el.innerHTML = `<div class="f-shots">${pics.map((p, i) => `<button data-i="${i}" aria-label="${esc(p[1])}"><img src="${p[0]}" alt="" loading="lazy"></button>`).join('')}</div>`;
+        el.onclick = e => {
+            const b = e.target.closest('[data-i]'); if (!b) return; let i = +b.dataset.i, x0 = null; const o = document.createElement('div'); o.className = 'f-view';
+            const draw = () => { const p = pics[i]; o.innerHTML = `<header><button data-k="x">Fechar</button><b>${i + 1} de ${pics.length}</b>${p[2] ? '<button data-k="use">Usar de fundo</button>' : p[0].startsWith('data:') ? `<a href="${p[0]}" download="foto.jpg">Salvar</a>` : '<i></i>'}</header><img src="${p[0]}" alt="${esc(p[1])}" draggable="false"><footer><button data-k="-1" aria-label="Anterior" ${i ? '' : 'disabled'}>◀</button><span>${esc(p[1])}</span><button data-k="1" aria-label="Próxima" ${i < pics.length - 1 ? '' : 'disabled'}>▶</button></footer>`; };
+            const step = d => { if (pics[i + d]) { i += d; draw(); } }; o.onpointerdown = ev => { x0 = ev.clientX; }; o.onpointerup = ev => { if (x0 !== null && Math.abs(ev.clientX - x0) > 45) step(ev.clientX < x0 ? 1 : -1); x0 = null; };
+            o.onclick = ev => { ev.stopPropagation(); const k = (ev.target.closest('[data-k]') || { dataset: {} }).dataset.k; if (k === 'x') { o.remove(); b.focus({ preventScroll: true }); } else if (k === 'use') { F.setWall('w-' + pics[i][2], pics[i][1], pics[i][0]); ev.target.closest('button').textContent = 'Pronto ✓'; } else if (k) step(+k); };
+            draw(); el.appendChild(o); o.querySelector('button').focus({ preventScroll: true });
         };
-        box.querySelector('button').onclick = start; return () => { dead = true; clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); };
     };
 
-    /* ── Documentos ── */
-    const DOCS = { sobre: ['sobre_o_matheus.txt', 'win-sobre-matheus'], carta: ['Carta_Apresentacao.rtf', 'win-carta-edmundo'], mestre: ['mestre_oficina_LANÇADO.txt', 'win-mestre-oficina'], todo: ['TODO_vida_2025.txt', 'win-todo-doc'], plano: ['PlanoNegociosMilhao_v7_DEFINITIVO.doc', 'win-saas-plan'], futuro: ['carta_pro_meu_eu_de_2035.txt', 'win-carta-futuro'], receita: ['receitas_bacalhau_mae.txt'], readme: ['README.md', 'win-readme'], compose: ['docker-compose.yml', 'win-compose'], virus: ['virus.bat', 'win-virus-src'] };
-    F.docTitle = s => (DOCS[s] ? DOCS[s][0] : { downloads: 'Downloads', pendrive: 'Pendrive (E:)' }[s]);
-    const files = win => [...document.querySelectorAll(`#${win} .xp-file`)].map(r => ({ t: [...r.children].map(c => c.textContent.replace(/\s+/g, ' ').trim()), on: r.getAttribute('ondblclick') || '', tip: ((/ — (.*)'\)/.exec(r.getAttribute('onclick') || '') || [])[1] || '').replace(/\\'/g, "'") }));
-    const docText = id => {
-        if (id === 'receita') return `<pre>${esc(RECEITA_MAE)}</pre>`; const w = document.getElementById(DOCS[id][1]), ta = w.querySelector('textarea'), code = w.querySelector('.npp-code');
-        const flow = t => t.replace(/([^\n]{30,})\n(?=[a-zà-ú(])|([^\n]{29,}[\wà-ú,])\n(?=[A-ZÀ-Ú])/g, '$1$2 '); /* no celular a linha quebra sozinha */
-        if (ta) return `<pre>${esc(flow(ta.value))}</pre>`; if (code) return `<pre class="is-code">${esc(code.textContent)}</pre>`;
-        const free = [...w.children].find(c => /pre-wrap/.test(c.getAttribute('style') || '')); if (free) return `<pre>${esc(flow(free.textContent.replace(/^ {8}/gm, '').trim()))}</pre>`;
-        const c = w.cloneNode(true); c.querySelectorAll('[class*=titlebar],[class*=menubar],[class*=toolbar],[class*=fmtbar],[class$=-menu],[class*=ruler],[class*=status],script').forEach(x => x.remove()); quietNode(c); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); return `<div class="f-paper">${c.innerHTML}</div>`;
+    /* ── Câmera ── */
+    XP.camera = el => {
+        let stream = null, dead = false, face = 'environment', busy = false;
+        el.innerHTML = '<div class="f-cam"><div class="f-wait"><p>A imagem fica só no seu aparelho. O site não envia nem guarda nada.</p><button class="f-btn">Permitir a câmera</button></div></div>';
+        const box = el.firstChild, off = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+        const no = () => { if (dead) return; const p = box.querySelector('.f-wait p'); if (p) p.textContent = 'A câmera não foi liberada. Dá para liberar nas permissões do navegador.'; };
+        const start = () => {
+            if (busy) return; if (!navigator.mediaDevices) return no(); busy = true; off();
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: face, width: { ideal: 1280 } }, audio: false }).then(s => {
+                busy = false; if (dead) return s.getTracks().forEach(t => t.stop()); stream = s;
+                if (!box.querySelector('video')) ui(); const v = box.querySelector('video'); v.classList.toggle('is-self', face === 'user'); v.srcObject = s; v.play().catch(() => { });
+            }).catch(() => { busy = false; no(); });
+        };
+        const last = () => { const a = box.querySelector('.f-pic'); a.style.backgroundImage = ROLL.length ? `url('${ROLL[0]}')` : ''; };
+        const ui = () => {
+            box.innerHTML = '<div class="f-lens"><video playsinline muted autoplay></video><i></i></div><div class="f-camode">FOTO</div><div class="f-cambar"><a class="f-pic" href="#fotos/rolo" aria-label="Ver as fotos"></a><button class="f-shoot" aria-label="Tirar foto"></button><button class="f-flip" aria-label="Virar a câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 0 1 6.700 5H21l-3.500 4L14 10h2.500A5 5 0 0 0 8 8.800L6.500 7.300A7 7 0 0 1 12 5zM6.500 10l3.500 4H7.500a5 5 0 0 0 8.500 1.200l1.500 1.500A7 7 0 0 1 5.300 14H3z"/></svg></button></div>'; last();
+            box.querySelector('.f-flip').onclick = () => { face = face === 'user' ? 'environment' : 'user'; start(); };
+            box.querySelector('.f-shoot').onclick = () => { const v = box.querySelector('video'); if (!v.videoWidth) return; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = v.videoWidth; c.height = v.videoHeight; if (face === 'user') { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(v, 0, 0); ROLL.unshift(c.toDataURL('image/jpeg', .85)); ROLL.length = Math.min(ROLL.length, 12); last(); F.sfx('foto'); const f = box.querySelector('.f-lens i'); f.classList.remove('is-on'); void f.offsetWidth; f.classList.add('is-on'); };
+        };
+        box.querySelector('button').onclick = start; return () => { dead = true; off(); };
     };
-    XP.documentos = (el, sub) => {
-        const m = /^(dl|pen)-(\d+)$/.exec(sub), list = m && files(m[1] === 'dl' ? 'win-downloads' : 'win-pendrive'); if (m && list[m[2]]) return install(el, list[m[2]].t[0], m[1]);
-        if (sub === 'downloads' || sub === 'pendrive') { const dl = sub === 'downloads', l = files(dl ? 'win-downloads' : 'win-pendrive'); el.innerHTML = pad(`<div class="f-group">${l.map((r, i) => (/\.(exe|msi)$/i.test(r.t[0]) ? link(`documentos/${dl ? 'dl' : 'pen'}-${i}`, r.t[0], r.tip || r.t.slice(2).join(' · ')) : `<button class="f-row" data-i="${i}"><span><b>${esc(r.t[0])}</b><small>${esc(r.tip || r.t.slice(1).join(' · '))}</small></span></button>`)).join('')}</div><p class="f-hint">Os .exe abrem o instalador. Com calma no "Avançar".</p>`); el.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const n = l[b.dataset.i].t[0]; /virus|crack|keygen|\.scr/i.test(n + l[b.dataset.i].on) ? virus(n) : F.overlay('f-photo', `<span>${esc(n)}<br><br>${/\.(zip|rar|7z)$/i.test(n) ? 'O período de avaliação do WinRAR terminou há 7.300 dias. Mas pode continuar usando.' : 'O telefone não tem programa para abrir este arquivo de 2007.'}<br><br><u>Toque para fechar</u></span>`); }; return; }
-        if (sub === 'virus') { el.innerHTML = pad(`<div class="f-doc">${docText('virus')}</div><button class="f-btn f-danger">Executar (eu tinha 12 anos)</button>`); el.querySelector('.f-danger').onclick = runVirus; return; }
-        if (Object.prototype.hasOwnProperty.call(DOCS, sub)) { el.innerHTML = pad(`<div class="f-doc">${docText(sub)}</div>`); return; }
-        const it = (k, i) => link('documentos/' + k, DOCS[k][0], '', sys(i)), n = 'bloco-de-notas-icon.png', w = 'wordpad.webp';
-        el.innerHTML = pad(`<h2>Meus documentos</h2><div class="f-group">${it('sobre', n)}${it('mestre', n)}${it('carta', w)}${it('futuro', n)}${it('todo', n)}${it('plano', w)}${it('receita', n)}</div><h2>Desenvolvimento</h2><div class="f-group">${link('projetos', 'Projetos', 'Mestre Oficina e outros', sys('pasta-vazia.ico'))}${it('readme', n)}${it('compose', n)}${link('navegador/primeiro', 'primeiro_site.html', '', sys('chrome-icon.png'))}${it('virus', 'file-bat.ico')}</div><h2>Outros lugares</h2><div class="f-group">${link('documentos/downloads', 'Downloads', 'KaZaA, eMule, Nero…', sys('pasta-vazia.ico'))}${link('documentos/pendrive', 'Pendrive (E:)', 'Trabalhos de 2007', sys('disco-local-icon.ico'))}${link('fotos', 'Minhas Imagens', '', sys('minhas-imagens.ico'))}${link('musica', 'Minhas Músicas', '', sys('minhas-musicas.ico'))}</div>`);
-    };
-    /* instalador next, next, next */
-    function install(el, file, from) {
-        const key = Object.keys(_installerData).find(k => file.includes(k)) || (file.includes('Internet_Download') ? 'IDM' : ''), d = _installerData[key] || { name: file.replace(/\.\w+$/, ''), bloat: 'Ask Toolbar' }; let step = 0, bloat = true, t = 0;
-        const S = [`<h2>Bem-vindo</h2><p>Este assistente vai instalar o <b>${esc(d.name)}</b>.</p><p>Feche todos os outros programas antes de continuar. Ninguém faz isso, mas fica o aviso.</p>`, '<h2>Contrato de licença</h2><p>1. Você não vai ler este contrato.<br>2. Ninguém nunca leu.<br>3. Tudo bem.</p><label><input type="radio" checked> Eu aceito os termos</label>', `<h2>Componentes adicionais</h2><label><input type="checkbox" class="f-bloat" checked> Instalar ${esc(d.bloat)}</label><label><input type="checkbox" checked disabled> Trocar a página inicial</label><p>(Recomendado: desmarque tudo. Mas quem lê isso?)</p>`, '<h2>Instalando…</h2><div class="f-bar"><i></i><small></small></div>'];
-        const draw = () => {
-            const end = step === 4; el.innerHTML = pad(`<div class="f-group f-text f-inst">${end ? `<h2>Pronto!</h2><p>${esc(d.name)} instalado.</p><p>${bloat ? `Junto vieram: <b>${esc(d.bloat)}</b>. Era só desmarcar…` : 'E sem nenhuma barra de ferramentas. Você leu! Parabéns.'}</p>` : S[step]}</div>${step === 3 ? '' : `<button class="f-btn">${end ? 'Concluir' : 'Avançar'}</button>`}`);
-            const c = el.querySelector('.f-bloat'); if (c) c.onchange = () => { bloat = c.checked; }; if (step === 3) t = bar(el.querySelector('.f-bar'), 2600, () => { step = 4; if (!bloat) F.win('instalador'); draw(); }, p => `${p | 0}% · copiando system32…`); else el.querySelector('.f-btn').onclick = () => { if (end) F.go('documentos/' + (from === 'dl' ? 'downloads' : 'pendrive')); else { step++; draw(); } };
-        }; draw(); return () => clearInterval(t);
-    }
-    /* a história real do virus.bat, no ritmo do original, um pouco mais rápido */
-    function runVirus() { const ts = [], o = F.overlay('f-dos', '<pre></pre>', () => ts.forEach(clearTimeout)), p = o.firstChild; o.onclick = null; VIRUS_LINES.forEach(l => ts.push(setTimeout(() => { p.insertAdjacentHTML('beforeend', l.txt.replace('Clique em qualquer lugar', 'Toque') + '\n'); o.scrollTop = o.scrollHeight; }, l.t * .7))); const x = document.createElement('span'); x.className = 'f-skip'; x.textContent = 'Fechar'; o.appendChild(x); x.onclick = o.close; ts.push(setTimeout(() => { F.win('virus'); o.onclick = o.close; }, 28000 * .7)); }
 
     /* ── Blog, notas, relógio ── */
     XP.blog = el => { const g = (p, s) => { const n = p.querySelector(s); return n ? n.textContent.replace(/\s+/g, ' ').replace('📄', '').trim() : ''; }; el.innerHTML = pad([...document.querySelectorAll('#win-blog .blog-post')].map(p => `<article class="f-group f-text f-post"><small>${esc(g(p, '.blog-cat'))} · ${esc(g(p, '.blog-date'))}</small><h2>${esc(g(p, '.blog-post-title'))}</h2>${[...p.querySelectorAll('.blog-body p')].map(x => `<p>${esc(x.textContent.replace(/\s+/g, ' ').trim())}</p>`).join('')}</article>`).join('')); };
-    XP.notas = el => { const K = 'mt_fone_nota'; el.innerHTML = '<div class="f-notepad"><textarea aria-label="Nota" placeholder="Escreva aqui. Fica salvo só neste aparelho."></textarea></div>'; const t = el.querySelector('textarea'); t.value = store(local, K) || ''; t.oninput = () => store(local, K, t.value); };
+    /* notas do Matheus (só leitura) e as de quem visita, salvas no aparelho */
+    const NOTES = { sobre: ['Sobre mim', 'win-sobre-matheus'], futuro: ['Carta pro meu eu de 2035', 'win-carta-futuro'], mestre: ['O Mestre Oficina nasceu', 'win-mestre-oficina'], todo: ['Coisas pra fazer na vida', 'win-todo-doc'], receita: ['Bacalhau da mãe'], plano: ['Ideia de 1 milhão', 'win-saas-plan'] };
+    F.noteTitle = s => (NOTES[s] ? NOTES[s][0] : s ? 'Nota' : '');
+    const noteText = k => {
+        const w = k !== 'receita' && document.getElementById(NOTES[k][1]), ta = w && w.querySelector('textarea'), free = w && [...w.children].find(c => /pre-wrap/.test(c.getAttribute('style') || ''));
+        const line = b => { const c = b.cloneNode(true); c.querySelectorAll('br').forEach(x => x.replaceWith('\u0001')); return c.textContent.replace(/\s+/g, ' ').replace(/ ?\u0001 ?/g, '\n').trim(); };
+        const raw = !w ? RECEITA_MAE : ta ? ta.value : free ? free.textContent : [...w.querySelectorAll('h1,h2,h3,p,li,tr')].map(b => (b.tagName === 'TR' ? [...b.children].map(line).join(' · ') : (b.tagName === 'LI' ? '• ' : /^H/.test(b.tagName) ? '\n' : '') + line(b))).join('\n');
+        /* sem nome de arquivo, recuo nem linha de enfeite; a quebra de linha fica por conta da tela */
+        return raw.replace(/^[ \t]+/gm, '').replace(/^[\w-]+\.(txt|doc|rtf)\s*$/gim, '').replace(/^[=\-_─═]{5,}[ \t]*$/gm, '').replace(/([^\n]{28,})\n(?=[a-zà-ú(])|([^\n]{29,}[\wà-ú,])\n(?=[A-ZÀ-Ú])/g, '$1$2 ').replace(/^\[ \]/gm, '☐').replace(/^\[x\]/gim, '☑').replace(/\n{3,}/g, '\n\n').trim();
+    };
+    XP.notas = (el, sub) => {
+        const K = 'mt_fone_notas', old = store(local, 'mt_fone_nota'); let mine = read(K, []).filter(n => n && typeof n.t === 'string'); if (old) { mine.unshift({ t: old, d: now() }); save(K, mine); store(local, 'mt_fone_nota', null); }
+        const first = t => t.trim().split('\n')[0].slice(0, 60) || 'Nota vazia';
+        if (Object.prototype.hasOwnProperty.call(NOTES, sub)) { el.innerHTML = `<div class="f-notepad"><div class="f-paper2">${esc(noteText(sub))}</div></div>`; return; }
+        const m = /^n(\d+)$/.exec(sub);
+        if (m && mine[m[1]]) { const n = mine[m[1]]; el.innerHTML = '<div class="f-notepad"><textarea aria-label="Nota" placeholder="Escreva aqui"></textarea><button class="f-del">Apagar nota</button></div>'; const t = el.querySelector('textarea'); t.value = n.t; t.oninput = () => { n.t = t.value; n.d = now(); save(K, mine); }; if (!n.t) t.focus({ preventScroll: true }); el.querySelector('.f-del').onclick = () => { mine.splice(m[1], 1); save(K, mine); F.go('notas'); }; return () => { const l = read(K, []); if (l[m[1]] && l[m[1]].t === '') { l.splice(m[1], 1); save(K, l); } }; }
+        el.innerHTML = `<div class="f-notepad"><button class="f-new">＋ Nova nota</button><div class="f-notelist">${mine.map((n, i) => `<a href="#notas/n${i}"><b>${esc(first(n.t))}</b><small>${esc(n.d || '')}</small></a>`).join('')}</div><h2>Do Matheus</h2><div class="f-notelist">${Object.keys(NOTES).map(k => `<a href="#notas/${k}"><b>${NOTES[k][0]}</b><small>${esc(noteText(k).replace(/\s+/g, ' ').slice(0, 60))}…</small></a>`).join('')}</div></div>`;
+        el.querySelector('.f-new').onclick = () => { mine.push({ t: '', d: now() }); save(K, mine); F.go('notas/n' + (mine.length - 1)); };
+    };
     XP.relogio = el => {
         const sky = [['⛅', 24, 'Parcialmente nublado', 18, 27], ['☁️', 22, 'Nublado', 17, 24], ['☀️', 27, 'Ensolarado', 19, 30], ['🌧️', 21, 'Pancadas de chuva', 16, 23]], w = sky[new Date().getDate() % 4], days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], d0 = new Date().getDay();
         el.innerHTML = pad(`<div class="f-watch"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="#fff" stroke="#8a95a6" stroke-width="7"/>${Array.from({ length: 12 }, (_, i) => `<line x1="100" y1="15" x2="100" y2="${i % 3 ? 23 : 30}" stroke="#222" stroke-width="${i % 3 ? 2 : 5}" transform="rotate(${i * 30} 100 100)"/>`).join('')}<line class="h" x1="100" y1="108" x2="100" y2="52" stroke="#111" stroke-width="8"/><line class="m" x1="100" y1="110" x2="100" y2="28" stroke="#111" stroke-width="5"/><line class="s" x1="100" y1="116" x2="100" y2="24" stroke="#c81e1e" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="#c81e1e"/></svg><b role="timer"></b><span></span></div>
             <h2>Cronômetro</h2><div class="f-group f-crono"><output>00:00,0</output><button data-c="go">Iniciar</button><button data-c="zero">Zerar</button></div>
-            <h2>São Paulo</h2><div class="f-group f-sky"><span>${w[0]}</span><b>${w[1]}°</b><div>${w[2]}<small>Mín ${w[3]}° · Máx ${w[4]}°</small></div></div><div class="f-group f-week">${[1, 2, 3].map(i => { const x = sky[(new Date().getDate() + i) % 4]; return `<div>${days[(d0 + i) % 7]}<span>${x[0]}</span>${x[4]}°</div>`; }).join('')}</div><p class="f-hint">Previsão de enfeite, igual à do Windows. Melhor olhar pela janela.</p>`);
+            <h2>São Paulo</h2><div class="f-group f-sky"><span>${w[0]}</span><b>${w[1]}°</b><div>${w[2]}<small>Mín ${w[3]}° · Máx ${w[4]}°</small></div></div><div class="f-group f-week">${[1, 2, 3].map(i => { const x = sky[(new Date().getDate() + i) % 4]; return `<div>${days[(d0 + i) % 7]}<span>${x[0]}</span>${x[4]}°</div>`; }).join('')}</div><p class="f-hint">Previsão de enfeite. Melhor olhar pela janela.</p>`);
         const $ = s => el.querySelector(s); let from = 0, sum = 0; const out = $('output');
         const tick = () => { const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60; [['h', h * 30], ['m', m * 6], ['s', s * 6]].forEach(x => $('.' + x[0]).setAttribute('transform', `rotate(${x[1]} 100 100)`)); $('[role=timer]').textContent = d.toLocaleTimeString('pt-BR'); $('.f-watch span').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); const v = sum + (from ? Date.now() - from : 0); out.textContent = `${String(v / 6e4 | 0).padStart(2, '0')}:${String(v / 1000 % 60 | 0).padStart(2, '0')},${v / 100 % 10 | 0}`; };
         el.querySelector('.f-crono').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c === 'go') { if (from) { sum += Date.now() - from; from = 0; } else from = Date.now(); } else { sum = 0; if (from) from = Date.now(); } $('[data-c=go]').textContent = from ? 'Parar' : 'Iniciar'; tick(); };
         tick(); const t = setInterval(tick, 100); return () => clearInterval(t);
     };
 
-    /* ── Paint ── */
-    XP.paint = el => {
+    /* ── Desenho ── */
+    XP.desenho = el => {
         const C = ['#000000', '#7f7f7f', '#ffffff', '#d21f1f', '#f28c1c', '#ffe13a', '#2fa33a', '#1c9bd8', '#2b3fc4', '#8a34b8', '#f58ab8', '#7a4a22'];
         el.innerHTML = `<div class="f-paint"><canvas aria-label="Área de desenho"></canvas><div class="f-inks">${C.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Cor ${c}"></button>`).join('')}</div><div class="f-tools"><button data-s="4">Fino</button><button data-s="14">Grosso</button><button data-s="34">Rolo</button><button data-a="undo">Desfazer</button><button data-a="new">Limpar</button><button data-a="save">Salvar</button></div></div>`;
         const c = el.querySelector('canvas'), x = c.getContext('2d', { willReadFrequently: true }); let ink = C[0], size = 4, last = null; const undo = [];
@@ -219,44 +207,9 @@
         };
         return () => { dead = true; stop(); if (url) URL.revokeObjectURL(url); };
     };
-    XP.caracteres = el => { const L = '♥♡★☆☺☻♪♫☼☾☁☂☃✿❀✌☎✉✔✘◄►▲▼◆●■□←→↑↓↔∞√πΩ≈≠±×÷©®™§¶†‡°ªº¿¡«»€£¥¢ßñçãõæøåツシ亗꧁꧂ღ'; el.innerHTML = pad(`<div class="f-find"><input aria-label="Texto montado" placeholder="Toque nos símbolos"><button>Copiar</button></div><div class="f-chars">${[...L].map(c => `<button>${c}</button>`).join('')}</div><p class="f-hint">Para fazer nick igual aos do MSN.</p>`); const i = el.querySelector('input'); el.querySelector('.f-chars').onclick = e => { if (e.target.tagName === 'BUTTON') i.value += e.target.textContent; }; el.querySelector('.f-find button').onclick = e => { const b = e.target, ok = () => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1200); }; i.select(); navigator.clipboard ? navigator.clipboard.writeText(i.value).then(ok, () => { }) : document.execCommand('copy') && ok(); }; };
-
-    /* ── Prompt de comando: mesmas respostas do desktop ── */
-    XP.terminal = el => {
-        let cwd = 'C:\\Users\\Matheus'; const app = (h, t) => () => { setTimeout(() => F.go(h), 700); return t; };
-        const MY = { cls: () => { log.innerHTML = ''; return ''; }, exit: app('', 'Saindo...'), limewire: app('limewire', _cmdExtras.limewire), defrag: app('defrag', _cmdExtras.defrag), pinball: app('pinball', 'Iniciando 3D Pinball...'), bsod: () => { setTimeout(F.bsod, 700); return _cmdExtras.bsod; }, shutdown: () => { setTimeout(F.power, 900); return 'Desligando o sistema...'; }, matrix: () => { setTimeout(() => F.saver('matrix'), 700); F.win('hacker'); return 'Wake up, Neo...'; } };
-        el.innerHTML = `<div class="f-cmd"><div class="f-out" aria-live="polite"></div><div class="f-chips">${['help', 'about', 'skills', 'projects', 'neofetch', 'dir', 'git log', 'npm install', 'matrix', 'bsod'].map(c => `<button data-k="${c}">${c}</button>`).join('')}</div><form><label>&gt;<input aria-label="Comando" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label></form></div>`;
-        const log = el.querySelector('.f-out'), add = h => { if (h) log.insertAdjacentHTML('beforeend', `<div>${h}</div>`); log.scrollTop = log.scrollHeight; };
-        const run = v => {
-            const low = v.toLowerCase().trim(); add(`<i>${esc(cwd)}&gt;</i> ${esc(v)}`); if (!low) return;
-            if (low === 'dir' || low === 'ls') return add((cmdFs[cwd] || ['[pasta vazia]']).map(f => `${f.includes('.') ? '         ' : '&lt;DIR&gt;    '}${esc(f)}`).join('\n'));
-            if (low === 'cd ..') { cwd = cwd.includes('\\') ? cwd.replace(/\\[^\\]*$/, '') : cwd; return add(esc(cwd)); }
-            if (low.startsWith('cd ')) { const n = Object.keys(cmdFs).find(k => k.toLowerCase() === (cwd + '\\' + low.slice(3).trim()).toLowerCase()); if (n) cwd = n; return add(n ? esc(cwd) : 'O sistema não pode encontrar o caminho especificado.'); }
-            if (low.startsWith('ping ')) { const h = esc(v.trim().slice(5)); return add(F.online() ? Array(4).fill().map(() => `Resposta de ${h}: bytes=32 tempo=${18 + Math.random() * 6 | 0}ms TTL=56`).join('\n') : 'Esgotado o tempo limite do pedido. (modo avião?)'); }
-            const h = Object.prototype.hasOwnProperty.call(MY, low) ? MY[low] : Object.prototype.hasOwnProperty.call(cmdHandlers, low) ? cmdHandlers[low] : null; add(h ? h() : `'${esc(v)}' não é reconhecido como um comando. Tente help.`);
-        };
-        add('Microsoft Windows XP [versão 5.1.2600], edição de bolso\nDigite help ou toque num comando.'); el.querySelector('form').onsubmit = e => { e.preventDefault(); const i = e.target.querySelector('input'); run(i.value); i.value = ''; }; el.querySelector('.f-chips').onclick = e => { const b = e.target.closest('button'); if (b) run(b.dataset.k); };
-    };
-    /* ── Tarefas, desfragmentador, antivírus, lixeira ── */
-    let dead = [];
-    XP.tarefas = el => { const draw = () => { el.querySelector('.f-group').innerHTML = tmProcesses.filter(p => !dead.includes(p.pid)).map(p => `<div class="f-row"><span><b>${esc(p.name)}</b><small>${esc(p.desc)}</small></span><small>${Math.max(0, p.cpu + (p.cpu ? Math.random() * 5 - 2 | 0 : 0))}%</small><button data-p="${p.pid}" aria-label="Finalizar ${esc(p.name)}">✕</button></div>`).join(''); }; el.innerHTML = pad('<h2>Processos</h2><div class="f-group f-procs"></div>'); draw(); el.onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const p = tmProcesses.find(x => x.pid === +b.dataset.p); if (p.pid < 5) return F.bsod(); dead.push(p.pid); if (p.name === 'stress.exe') F.overlay('f-photo', '<span>Você encerrou MATHEUS_TRABALHO_SEMANA.exe.<br><br>Obrigado. De verdade.<br><br><u>Toque para fechar</u></span>'); draw(); }; const t = setInterval(draw, 2500); return () => clearInterval(t); };
-    XP.defrag = el => {
-        el.innerHTML = pad('<h2>Disco local (C:)</h2><div class="f-group f-text"><div class="f-blocks"></div><p class="f-dst">72,8 GB, 42% livre</p></div><button class="f-btn">Desfragmentar</button><p class="f-hint">🟥 fragmentado · 🟦 contíguo · 🟩 sistema · ⬜ livre. Hipnótico desde 1995.</p>');
-        const box = el.querySelector('.f-blocks'), b = el.querySelector('button'), s = el.querySelector('.f-dst'), N = 240; let t = 0; const fill = () => { box.innerHTML = Array.from({ length: N }, (_, i) => `<i class="${i > N * .58 ? '' : Math.random() < .35 ? 'r' : Math.random() < .1 ? 'g' : 'b'}"></i>`).join(''); }; fill();
-        b.onclick = () => { fill(); b.disabled = true; let i = 0; const end = N * .58 | 0; t = setInterval(() => { box.children[i].className = i % 11 ? 'b' : 'g'; i++; s.textContent = `Desfragmentando… ${i / end * 100 | 0}%`; if (i >= end) { clearInterval(t); b.disabled = false; s.textContent = 'Pronto! Seu telefone está exatamente igual.'; F.sfx('venceu'); } }, 45); }; return () => clearInterval(t);
-    };
-    XP.antivirus = el => {
-        const files = ['kernel32.dll', 'explorer.exe', 'msnmsgr.exe', 'orkut_visitantes.exe', 'Avril_Lavigne-Girlfriend.mp3.exe', 'foto_da_festa.jpg.scr', 'winamp.exe', 'trabalho_geografia.doc', 'crack_windows_xp.exe', 'saves_gta_sa', 'curriculo.rtf']; let t = 0;
-        el.innerHTML = pad(`<div class="f-group f-text f-shield">${sys('avast-icon.svg')}<b>Protegido</b><p>O banco de dados de vírus foi atualizado.</p><div class="f-bar" hidden><i></i><small></small></div></div><button class="f-btn">Escanear agora</button><h2>Baú de vírus</h2><div class="f-group f-vault"><div class="f-text">Vazio. Por enquanto.</div></div>`);
-        const b = el.querySelector('button'), p = el.querySelector('.f-bar'); b.onclick = () => { b.disabled = true; p.hidden = false; t = bar(p, 4500, () => { const bad = files.filter(f => /\.(mp3\.exe|jpg\.scr)$|crack/.test(f)); el.querySelector('.f-vault').innerHTML = bad.map(f => `<div class="f-row"><span><b>${f}</b><small>Win32:Trojan-gen</small></span></div>`).join(''); el.querySelector('.f-shield b').textContent = bad.length + ' ameaças removidas'; b.disabled = false; virus(bad[0]); }, v => 'C:\\' + files[Math.min(files.length - 1, v / 100 * files.length | 0)]); }; return () => clearInterval(t);
-    };
-    XP.lixeira = el => { const draw = () => { const l = F.recent.filter(k => k !== 'lixeira' && !F.APPS[k].folderOf); el.innerHTML = pad(l.length ? `<h2>Apps que você fechou</h2><div class="f-group">${l.map(k => link(k, F.APPS[k].name, 'Toque para restaurar', F.tile(F.APPS[k]))).join('')}</div><button class="f-btn">Esvaziar a lixeira</button>` : '<div class="f-wait"><p style="font-size:46px">🗑️</p><p>Lixeira vazia</p></div>'); const b = el.querySelector('.f-btn'); if (b) b.onclick = () => { F.recent.length = 0; draw(); }; }; draw(); };
-    XP.clippy = el => { let i = Math.random() * clippyPhrases.length | 0; el.innerHTML = '<div class="f-clippy"><p role="status"></p><button aria-label="Falar com o Clippy"><span class="f-clip"></span></button><small>Toque nele</small></div>'; const say = () => { el.querySelector('p').textContent = clippyPhrases[i++ % clippyPhrases.length].replace('no desktop', 'aqui no telefone'); }; el.querySelector('button').onclick = say; say(); };
     /* ── páginas de Ajustes ── */
-    XP.ajuste = (el, sub) => {
-        const t = s => [...document.querySelectorAll(s)].map(n => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-        if (sub === 'impressora') { el.innerHTML = pad('<div class="f-group"><div class="f-row"><span><b>HP Deskjet 3050</b><small>⚠️ Offline desde 2006</small></span></div><div class="f-row"><span><b>Curriculo_MatheusT_2006.doc</b><small>Erro — 3 páginas na fila há 20 anos</small></span></div></div><button class="f-btn">Tentar imprimir</button><p class="f-hint"></p>'); let n = 0; const M = ['Não é possível conectar à impressora.', 'Acabou o ciano. Você queria imprimir em preto, mas acabou o ciano.', 'Atolou papel. Não tem papel.', 'Já tentou desligar e ligar? Eu também.']; el.querySelector('button').onclick = () => { el.querySelector('.f-hint').textContent = M[n++ % M.length]; F.sfx('dano'); }; return; }
-        const rows = [['Modelo', 'Matheus phone, edição 2007'], ['Sistema', t('#win-sysprop .xp-body b')[0] || 'Windows XP de bolso'], ['Processador', 'PHP 8.3 @ 3.2 GHz'], ['Memória', '8 anos de experiência'], ['Armazenamento', '40 GB, sendo 38 de MP3'], ['Tela', `${innerWidth} × ${innerHeight}`], ['Hora local', now()]];
+    XP.ajuste = el => {
+        const rows = [['Modelo', 'Matheus phone, edição 2007'], ['Sistema', 'MT OS 1.0'], ['Processador', 'PHP 8.3 @ 3.2 GHz'], ['Memória', '8 anos de experiência'], ['Armazenamento', '8 GB, sendo 7 de música'], ['Tela', `${innerWidth} × ${innerHeight}`], ['Operadora', 'MT, sinal forte desde 2003']];
         el.innerHTML = pad(`<div class="f-group">${rows.map(r => `<div class="f-dl"><small>${r[0]}</small>${esc(r[1])}</div>`).join('')}</div><div class="f-group f-text" style="margin-top:14px">Feito por Matheus Teixeira em HTML, CSS e JavaScript puro, sem framework.</div>`);
     };
 })();
