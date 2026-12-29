@@ -271,7 +271,8 @@ html.is-fone #fone {
 @keyframes fShine { from { background-position: 125% 0; } to { background-position: -25% 0; } }
 #fone .f-thumb { position: absolute; left: 4px; top: 4px; width: 68px; height: 50px; border-radius: 11px; font-size: 28px; line-height: 1; color: #555; background: linear-gradient(180deg, #fff, #c9c9c9 50%, #b2b2b2 51%, #dcdcdc); touch-action: none; }
 
-@media (max-height: 720px) and (orientation: portrait) { .f-app:has(.f-ipod) .f-nav, .f-clist p, .f-cnow span { display: none; } .f-ipod { padding: 6px 8px; gap: 8px; } .f-ips { min-height: 0; } .f-wheel { width: 172px; height: 172px; } }
+@media (max-height: 820px) and (orientation: portrait) { .f-app:has(.f-ipod) .f-nav { display: none; } .f-ipod { gap: 10px; padding: 8px 10px 10px; } .f-ips { min-height: 0; } .f-wheel { width: 23vh; height: 23vh; } }
+@media (max-height: 680px) and (orientation: portrait) { .f-clist p, .f-cnow span { display: none; } .f-ipod { padding: 6px 8px; gap: 8px; } .f-wheel { width: 156px; height: 156px; } }
 @media (max-height: 600px) and (orientation: portrait) { .f-wheel { width: 154px; height: 154px; } }
 @media (max-height: 500px) {
     .f-ipod { flex-direction: row; align-items: center; padding: 6px 66px 6px 8px; } .f-ips { height: 100%; min-height: 0; display: grid; grid-template: 1fr auto / 54% 1fr; } .f-ctv { height: auto; min-height: 200px; } .f-cnow { grid-row: 2; } .f-clist { grid-area: 1 / 2 / 3 / 3; } .f-wheel { width: 176px; height: 176px; }

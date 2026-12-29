@@ -112,7 +112,7 @@
             L.innerHTML = alb ? `<p>${esc(alb.nome)}</p>` + alb.faixas.map((f, i) => `<button data-i="${i}">${alb === now && i === n ? '<i>♪</i>' : `<i>${i + 1}</i>`}<b>${esc(f[0])}${f[3] ? `<small>${esc(f[3])}</small>` : ''}</b><small>${t(f[2])}</small></button>`).join('') : '<p>Discos</p>' + DISCOS.map((a, i) => `<button data-i="${i}" class="f-calb"><img src="${a.capa}" alt=""><b>${esc(a.nome)}<small>${a.ano} · ${a.faixas.length} músicas</small></b></button>`).join('');
             mark();
         };
-        const mark = () => { const b = L.querySelectorAll('button'); b.forEach((e, i) => e.classList.toggle('is-sel', i === sel)); const e = b[sel]; if (e) { const y = e.offsetTop - L.offsetTop; if (y < L.scrollTop + 26) L.scrollTop = y - 26; else if (y + e.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = y + e.offsetHeight - L.clientHeight; } };
+        const mark = () => { const b = L.querySelectorAll('button'); b.forEach((e, i) => e.classList.toggle('is-sel', i === sel)); const e = b[sel]; if (e) { const y = e.offsetTop, h = (L.querySelector('p') || {}).offsetHeight || 0; if (y < L.scrollTop + h) L.scrollTop = y - h; else if (y + e.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = y + e.offsetHeight - L.clientHeight; } };
         const info = () => { $('.f-cnow b').textContent = now.faixas[n][0]; say(who()); tm[0].textContent = '0:00'; tm[1].textContent = t(now.faixas[n][2]); r.value = 0; };
         const who = () => { const f = now.faixas[n]; return f[3] || (now.nome === now.artista ? now.nome + ', ' + now.ano : now.artista + ' · ' + now.nome); };
         const icon = on => $('.f-pp').setAttribute('aria-label', on ? 'Pausar' : 'Tocar');
