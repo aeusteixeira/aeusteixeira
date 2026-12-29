@@ -2,7 +2,9 @@
     TELEFONE — sistema de celular estilo 2007
     Carregado no <head>: decide antes de tudo se mostra o telefone ou o desktop.
     No celular, app.js e apps.js nem são baixados (ver fim do index.html).
-    App novo: acrescente em APPS e, se for o caso, em DOCK. O endereço vira #id.
+    App novo: acrescente em APPS (aqui ou pelos arquivos abaixo, via FONE.APPS) e em GRID ou DOCK.
+    O endereço vira #id. Com quiet: true, notificações esperam a pessoa sair do app.
+    mobile-social.js: mensagens, notificações, chamada, conquistas e Rocky. mobile-jogos.js: jogos. mobile-sons.js: sons.
 ══════════════════════════════════════ */
 (function () {
     const KEY = 'mt_force_desktop';
@@ -77,16 +79,6 @@
             text: 'Sistema de gestão feito na BPO Innova, integrado aos robôs do Orquestrador.', list: ['Clientes e contratos', 'SLAs', 'Demandas operacionais'], tags: ['PHP', 'Laravel'] }
     };
 
-    /* ── conversa ── */
-    const CHAT = [
-        ['O que você faz?', ['Sou fundador e CTO do Mestre Oficina, um SaaS para oficinas automotivas.', 'Também faço projetos e consultoria em PHP e Laravel.']],
-        ['Há quanto tempo programa?', ['Trabalho com desenvolvimento há mais de 8 anos. O Laravel eu estudo desde 2016.', 'Mas a culpa é da Carly: aos 12 anos vi ela fazer um site no iCarly e quis fazer também.']],
-        ['Em que pode me ajudar?', ['Back-end PHP e Laravel, APIs e integrações, automação com n8n, IA em processos e revisão de arquitetura.']],
-        ['Por que um celular de 2007?', ['Porque no computador este site é um Windows XP. O telefone tinha que combinar 😄']],
-        ['Bora conversar?', [`Bora! Me escreve: <a href="mailto:${EMAIL}">${EMAIL}</a>`, `Ou me chama no <a href="${LINKEDIN}" ${ext}>LinkedIn</a>.`]]
-    ];
-    const chatLog = [['', 'Oi! Aqui é o Matheus 👋'], ['', 'Escolhe uma pergunta aí embaixo.']];
-
     /* ── aplicativos ── open(el, sub) pode devolver uma função de limpeza ── */
     const APPS = {
         sobre: { name: 'Sobre mim', icon: ICON.pessoa, color: G('#c9a27a', '#7a4d27'), open: el => { el.innerHTML = pad(`
@@ -113,15 +105,14 @@
             } },
 
         orkut: { name: 'Orkut', icon: ICON.orkut, color: G('#f279b9', '#c4267e'), needsDom: true, open: openOrkut },
-        cobrinha: { name: 'Cobrinha', icon: ICON.cobra, color: G('#93c94c', '#3c6b14'), open: openSnake },
         calculadora: { name: 'Calculadora', icon: ICON.calc, color: G('#77777c', '#222225'), open: openCalc },
         listas: { name: 'Listas', icon: ICON.lista, color: G('#f2cf4a', '#b5820a'), open: openLists },
         linkedin: { name: 'LinkedIn', icon: ICON.in, color: G('#3d8fd1', '#0b5a94'), href: LINKEDIN },
         github: { name: 'GitHub', icon: ICON.git, color: G('#5b626c', '#16191d'), href: GITHUB },
-        xp: { name: 'Windows XP', icon: '<img src="src/img/system/win-xp-logo.png" alt="">', color: G('#ffffff', '#b9cdee'), run: () => setForced(true) },
+        xp: { name: 'Windows XP', icon: '<img src="src/img/system/win-xp-logo.png" alt="">', color: G('#ffffff', '#b9cdee'), run: () => { F.win('xp'); setForced(true); } },
         ajustes: { name: 'Ajustes', icon: ICON.engrenagem, color: G('#a9b0ba', '#4c545f'), open: openSettings },
 
-        contato: { name: 'Contato', icon: ICON.carta, color: G('#6cc1ff', '#1364c9'), open: el => {
+        contato: { name: 'Contato', icon: ICON.carta, color: G('#6cc1ff', '#1364c9'), quiet: true, open: el => {
             el.innerHTML = pad(`
                 <h2>Escreva pra mim</h2>
                 <form><div class="f-group"><input class="f-field" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" maxlength="80">
@@ -135,8 +126,7 @@
                 location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Contato pelo site' + (nome ? ' — ' + nome : ''))}&body=${encodeURIComponent(f.msg.value.trim() + (nome ? '\n\n' + nome : ''))}`;
             };
         } },
-        mensagens: { name: 'Mensagens', icon: ICON.balao, color: G('#8fe36a', '#2f9a14'), title: () => 'Matheus', open: openChat },
-        curriculo: { name: 'Currículo', icon: ICON.folha, color: G('#e2726a', '#9c1f1a'), open: el => { el.innerHTML = pad(`
+        curriculo: { name: 'Currículo', icon: ICON.folha, color: G('#e2726a', '#9c1f1a'), quiet: true, open: el => { el.onscroll = () => { if (el.scrollTop + el.clientHeight > el.scrollHeight - 40) F.win('curriculo'); }; el.innerHTML = pad(`
             <h2>Experiência</h2><div class="f-group">
                 ${job('Fundador &amp; CTO', 'Mestre Oficina · 10/2025 – atual', 'Visão técnica, arquitetura, desenvolvimento, integrações, automações e infraestrutura da plataforma.')}
                 ${job('Desenvolvedor PHP Pleno', 'MUPER · 08/2024 – 10/2025', 'APIs REST, automações com n8n, integração de IA, mentoria e revisão de código.')}
@@ -151,30 +141,11 @@
                 ${job('Técnico em Informática', 'Senac RJ · 2017 – 2018')}
                 ${job('Técnico em Manutenção e Suporte em Informática', 'SENAI Vicente de Carvalho · 2017')}</div>
             <h2>Certificações</h2><div class="f-group f-text">Introduction to Cybersecurity<br>Scrum Fundamentals Certified</div>
-            <a class="f-btn" href="${LINKEDIN}" ${ext}>Ver no LinkedIn</a>`); } }
+            <a class="f-btn" href="${LINKEDIN}" ${ext}>Ver no LinkedIn</a>`); return () => { el.onscroll = null; }; } }
     };
+    /* se um dos arquivos extras não carregar, os apps dele somem e o resto funciona */
+    const GRID = ['sobre', 'orkut', 'rocky', 'conquistas', 'mergulho', 'minado', 'cobrinha', 'calculadora', 'listas', 'linkedin', 'github', 'xp', 'ajustes'];
     const DOCK = ['contato', 'mensagens', 'curriculo', 'projetos'];
-
-    /* ── Mensagens ── */
-    function openChat(el) {
-        el.innerHTML = `<div class="f-chat"><div class="f-log" aria-live="polite"><small>Respostas automáticas. Pra falar comigo de verdade, toca em "Bora conversar?"</small></div><div class="f-asks">${CHAT.map((c, i) => `<button data-i="${i}">${c[0]}</button>`).join('')}</div></div>`;
-        const log = el.querySelector('.f-log'); let timer = 0, wait = [];
-        const bub = (who, html) => { const b = document.createElement('div'); b.className = 'f-bub ' + who; b.innerHTML = html; log.appendChild(b); log.scrollTop = log.scrollHeight; return b; };
-        const flush = () => { clearTimeout(timer); timer = 0; const d = log.querySelector('.f-dots'); if (d) d.remove(); };
-        const next = () => {
-            if (!wait.length) return;
-            const d = bub('f-dots', '<i></i><i></i><i></i>'); d.setAttribute('aria-hidden', 'true');
-            timer = setTimeout(() => { flush(); const t = wait.shift(); chatLog.push(['', t]); bub('', t); next(); }, 850);
-        };
-        chatLog.forEach(m => bub(m[0], m[1]));
-        el.querySelector('.f-asks').onclick = e => {
-            const b = e.target.closest('button'); if (!b) return;
-            flush(); wait.splice(0).forEach(t => { chatLog.push(['', t]); bub('', t); });
-            const c = CHAT[b.dataset.i]; chatLog.push(['me', c[0]]); bub('me', c[0]);
-            wait = c[1].slice(); next();
-        };
-        return () => { flush(); wait.forEach(t => chatLog.push(['', t])); };
-    }
 
     /* ── Orkut: lê o conteúdo do Orkut do desktop, que já está no index.html ── */
     function openOrkut(el) {
@@ -222,52 +193,7 @@
             }
             out.textContent = cur; out.style.fontSize = cur.length > 9 ? '34px' : '';
         };
-        el.querySelector('.f-keys').onclick = e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); };
-    }
-
-    /* ── Cobrinha ── */
-    function openSnake(el) {
-        const N = 16, S = 20, BEST = 'mt_fone_cobra';
-        el.innerHTML = `<div class="f-snake"><p><span>Pontos: <b class="f-pts">0</b></span><span>Recorde: <b class="f-best">${parseInt(store(local, BEST), 10) || 0}</b></span></p>
-            <div class="f-board"><canvas width="${N * S}" height="${N * S}" aria-label="Tabuleiro da cobrinha"></canvas><button class="f-play">Toque para jogar</button></div>
-            <div class="f-pad4"><button data-d="0,-1" aria-label="Cima">▲</button><button data-d="-1,0" aria-label="Esquerda">◀</button><button data-d="0,1" aria-label="Baixo">▼</button><button data-d="1,0" aria-label="Direita">▶</button></div></div>`;
-        const $ = s => el.querySelector(s), ctx = $('canvas').getContext('2d'), play = $('.f-play');
-        let body, dir, queue, food, pts, timer = 0, touch = null;
-        const put = () => { do food = [Math.random() * N | 0, Math.random() * N | 0]; while (body.some(b => b[0] === food[0] && b[1] === food[1])); };
-        const draw = () => {
-            ctx.clearRect(0, 0, N * S, N * S); ctx.fillStyle = '#1d2e10';
-            body.forEach(b => ctx.fillRect(b[0] * S + 1, b[1] * S + 1, S - 2, S - 2));
-            ctx.fillStyle = '#a3141e'; ctx.beginPath(); ctx.arc((food[0] + .5) * S, (food[1] + .5) * S, S / 2 - 2, 0, 7); ctx.fill();
-        };
-        const reset = () => { body = [[6, 8], [5, 8], [4, 8]]; dir = [1, 0]; queue = []; pts = 0; put(); draw(); $('.f-pts').textContent = 0; };
-        const stop = msg => { clearTimeout(timer); timer = 0; play.textContent = msg; play.hidden = false; };
-        const step = () => {
-            if (queue.length) dir = queue.shift();
-            const h = [body[0][0] + dir[0], body[0][1] + dir[1]], ate = h[0] === food[0] && h[1] === food[1];
-            const rest = ate ? body : body.slice(0, -1);
-            if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N || rest.some(b => b[0] === h[0] && b[1] === h[1])) {
-                if (pts > (parseInt(store(local, BEST), 10) || 0)) { store(local, BEST, String(pts)); $('.f-best').textContent = pts; }
-                return stop(`Fim! ${pts} ponto${pts === 1 ? '' : 's'}. Toque para jogar de novo`);
-            }
-            body = [h, ...rest]; if (ate) { pts++; $('.f-pts').textContent = pts; put(); }
-            draw(); timer = setTimeout(step, Math.max(80, 190 - pts * 4));
-        };
-        const turn = (x, y) => { const l = queue[queue.length - 1] || dir; if (timer && queue.length < 2 && l[0] !== -x && l[1] !== -y && (l[0] !== x || l[1] !== y)) queue.push([x, y]); };
-        play.onclick = () => { reset(); play.hidden = true; timer = setTimeout(step, 250); };
-        $('.f-pad4').onpointerdown = e => { const b = e.target.closest('button'); if (b) turn(...b.dataset.d.split(',').map(Number)); };
-        const board = $('.f-board');
-        board.onpointerdown = e => { touch = [e.clientX, e.clientY]; };
-        board.onpointermove = e => {
-            if (!touch) return; const x = e.clientX - touch[0], y = e.clientY - touch[1];
-            if (Math.max(Math.abs(x), Math.abs(y)) < 22) return;
-            Math.abs(x) > Math.abs(y) ? turn(Math.sign(x), 0) : turn(0, Math.sign(y)); touch = [e.clientX, e.clientY];
-        };
-        board.onpointerup = board.onpointercancel = () => { touch = null; };
-        const key = e => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (d) { e.preventDefault(); turn(...d); } };
-        const hide = () => { if (document.hidden && timer) stop('Pausou. Toque para jogar de novo'); };
-        document.addEventListener('keydown', key); document.addEventListener('visibilitychange', hide);
-        reset();
-        return () => { clearTimeout(timer); document.removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hide); };
+        el.querySelector('.f-keys').onclick = e => { const b = e.target.closest('button'); if (b) { press(b.dataset.k); F.sfx('tecla'); } };
     }
 
     /* ── Listas: ficam só no aparelho de quem visita ── */
@@ -287,16 +213,20 @@
     function openSettings(el) {
         el.innerHTML = pad(`
             <h2>Papel de parede</h2><div class="f-group f-walls">${Object.keys(WALLS).map(k => `<button data-w="${k}" aria-label="${WALLS[k][0]}" style="background-image:url('${WALLS[k][1]}')"></button>`).join('')}</div>
-            <h2>Telefone</h2><div class="f-group"><button class="f-row" data-a="lock"><span><b>Bloquear a tela</b></span></button>
+            <h2>Telefone</h2><div class="f-group"><button class="f-row" data-a="som" role="switch"><span><b>Sons</b><small>Mensagens, ligação, teclas e jogos</small></span><i class="f-switch"></i></button>
+                <button class="f-row" data-a="quieto" role="switch"><span><b>Não perturbe</b><small>Sem notificações nem chamadas</small></span><i class="f-switch"></i></button>
+                <button class="f-row" data-a="lock"><span><b>Bloquear a tela</b></span></button>
                 ${navigator.share ? '<button class="f-row" data-a="share"><span><b>Compartilhar este site</b></span></button>' : ''}
                 <button class="f-row" data-a="xp"><span><b>Abrir o Windows XP completo</b><small>Feito pra computador, fica pequeno aqui</small></span></button></div>
             <h2>Sobre</h2><div class="f-group f-text">Feito por Matheus Teixeira em HTML, CSS e JavaScript puro.</div>`);
-        const mark = () => el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wall()));
+        const mark = () => { el.querySelector('[data-a=som]').setAttribute('aria-checked', !!F.sound()); el.querySelector('[data-a=quieto]').setAttribute('aria-checked', store(local, 'mt_fone_quieto') === '1'); el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wall())); };
         el.onclick = e => {
             const b = e.target.closest('[data-w],[data-a]'); if (!b) return;
             if (b.dataset.w) { store(local, 'mt_fone_fundo', b.dataset.w); paint(); mark(); }
             else if (b.dataset.a === 'lock') { go(''); lock(); }
-            else if (b.dataset.a === 'xp') setForced(true);
+            else if (b.dataset.a === 'som') { F.sound(!F.sound()); mark(); }
+            else if (b.dataset.a === 'quieto') { store(local, 'mt_fone_quieto', store(local, 'mt_fone_quieto') === '1' ? null : '1'); mark(); }
+            else if (b.dataset.a === 'xp') APPS.xp.run();
             else navigator.share({ title: 'Matheus Teixeira', url: 'https://matheusteixeira.com.br/' }).catch(() => { });
         };
         mark();
@@ -342,7 +272,7 @@
         app = { id, el, clean: null };
         const fill = () => { if (app && app.el === el) { app.clean = a.open(main, sub) || null; main.scrollTop = 0; } };
         if (a.needsDom && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill, { once: true }); else fill();
-        if (id === 'mensagens') { const b = homeEl.querySelector('.f-badge'); if (b) b.remove(); }
+        F.opened(id);
         main.focus({ preventScroll: true });
     }
 
@@ -356,22 +286,22 @@
         const th = l.querySelector('.f-thumb'), label = l.querySelector('.f-slide span'); let x0 = null, x = 0;
         const max = () => th.parentNode.clientWidth - th.offsetWidth - 8;
         const move = v => { x = Math.max(0, Math.min(max(), v)); th.style.transform = `translateX(${x}px)`; label.style.opacity = 1 - x / max() * 1.6; };
-        const open = hash => { store(session, 'mt_fone_aberto', '1'); $('.f-stage').inert = false; l.classList.add('is-open'); l.inert = true; setTimeout(() => l.remove(), 310); if (hash) go(hash); };
+        const open = hash => { F.sfx('abrir'); store(session, 'mt_fone_aberto', '1'); $('.f-stage').inert = false; l.classList.add('is-open'); l.inert = true; setTimeout(() => l.remove(), 310); if (hash) go(hash); };
         th.onpointerdown = e => { x0 = e.clientX; th.style.transition = 'none'; th.setPointerCapture(e.pointerId); };
         th.onpointermove = e => { if (x0 !== null) move(e.clientX - x0); };
         th.onpointerup = th.onpointercancel = () => { if (x0 === null) return; x0 = null; if (x > max() * .8) return open(); th.style.transition = 'transform .2s'; move(0); };
         th.onclick = e => { if (e.detail === 0) open(); }; /* teclado e leitor de tela */
-        l.querySelector('.f-notif').onclick = () => open('mensagens');
+        l.querySelector('.f-notif').onclick = () => open('mensagens/matheus');
     }
     const clock = () => { const t = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); root.querySelectorAll('.f-clock').forEach(c => { c.textContent = t; }); };
 
     /* chamado pelo index.html logo depois do <div id="fone"> */
     window.foneStart = function () {
         root = document.getElementById('fone');
-        const icon = id => { const a = APPS[id]; return `<a class="f-icon" data-app="${id}" ${a.href ? `href="${a.href}" ${ext}` : `href="#${id}"`}>${tile(a)}${id === 'mensagens' ? '<span class="f-badge" aria-label="1 mensagem nova">1</span>' : ''}${a.name}</a>`; };
+        const icon = id => { const a = APPS[id]; return `<a class="f-icon" data-app="${id}" ${a.href ? `href="${a.href}" ${ext}` : `href="#${id}"`}>${tile(a)}${a.name}</a>`; };
         root.innerHTML = `<div class="f-status"><span>MT 3G</span><time class="f-clock"></time><span class="f-bat" aria-hidden="true"><i></i></span></div>
-            <div class="f-stage"><div class="f-home"><nav class="f-grid" aria-label="Aplicativos">${Object.keys(APPS).filter(k => !DOCK.includes(k)).map(icon).join('')}</nav>
-                <div class="f-dockwrap"><nav class="f-dock" aria-label="Principais">${DOCK.map(icon).join('')}</nav></div></div></div>`;
+            <div class="f-stage"><div class="f-home"><nav class="f-grid" aria-label="Aplicativos">${GRID.filter(k => APPS[k]).map(icon).join('')}</nav>
+                <div class="f-dockwrap"><nav class="f-dock" aria-label="Principais">${DOCK.filter(k => APPS[k]).map(icon).join('')}</nav></div></div></div>`;
         homeEl = $('.f-home');
         homeEl.addEventListener('click', e => { const i = e.target.closest('[data-app]'); if (i && APPS[i.dataset.app].run) { e.preventDefault(); APPS[i.dataset.app].run(); } });
         paint(); clock(); setInterval(clock, 10000);
@@ -379,5 +309,23 @@
         /* link direto (#curriculo) pula a tela bloqueada */
         if (!parse()[0] && store(session, 'mt_fone_aberto') !== '1') lock();
         sync();
+        F.start(root);
     };
+
+    /* ── o que os outros arquivos do celular usam ── */
+    const F = window.FONE = {
+        APPS, ICON, G, svg, esc, row, tile, pad, ext, go, session, local, store, EMAIL, LINKEDIN,
+        win() { }, opened() { }, start() { }, sfx() { }, sound() { }, soundAsked: () => true,
+        openable: () => Object.keys(APPS).filter(k => APPS[k].open),
+        current: () => (app ? parse() : ['', '']),
+        /* dá para interromper a pessoa agora? */
+        free: () => !document.hidden && !$('.f-lock') && !$('.f-call') && !$('.f-banner') && !(app && APPS[app.id].quiet) && store(local, 'mt_fone_quieto') !== '1',
+        badge(id, n) {
+            const i = homeEl.querySelector(`[data-app="${id}"]`); if (!i) return;
+            let b = i.querySelector('.f-badge'); if (!n) { if (b) b.remove(); return; }
+            if (!b) { b = document.createElement('span'); b.className = 'f-badge'; i.appendChild(b); }
+            b.textContent = n; b.setAttribute('aria-label', n + (n === 1 ? ' novidade' : ' novidades'));
+        }
+    };
+    ['mobile-sons', 'conversas', 'mobile-social', 'mobile-jogos'].forEach(f => document.write('<script src="src/' + f + '.js"><\/script>'));
 })();
